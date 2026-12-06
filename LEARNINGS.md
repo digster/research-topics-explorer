@@ -78,9 +78,10 @@ a one-way row, since it is valid CSV that produces a warning-free `data.js`.
 Because the graph is symmetric, `inDegree` and `outDegree` (emitted by
 `parse.mjs`) are the **same number**, so the old `inDegree + outDegree` idiom
 double-counts every topic. Worse, both count **slots, not distinct targets**,
-and 26 rows name one topic through two raw labels ("AI" *and* "machine
+and 39 rows name one topic through two raw labels ("AI" *and* "machine
 learning" both resolve to Machine Learning) — one relationship, two slots
-(30 extra slots in all; it was 12 before the v10 chip-resolve pass).
+(47 extra slots in all; it was 12 before the two chip-resolve passes of
+2026-12-06).
 
 `index.html` therefore derives `NEIGHBOURS` / `DEGREE` at boot (distinct
 neighbours per topic) and every view that ranks or sizes by connectedness reads
@@ -94,11 +95,12 @@ neighbours against the visible set.
 every relationship is drawn **twice**: the stacked strokes read heavier than a
 single edge, and `d3.forceLink` applies its pull once per copy, contracting the
 layout that was deliberately loosened (distance 110, strength 0.3) to spread
-the hub cluster. After the v10 chip-resolve pass, 2056 directed edges →
-**1013** drawn lines (2002 → 995 when v10 was added; 1520 → 754 before v10).
+the hub cluster. After the two chip-resolve passes, 2167 directed edges →
+**1060** drawn lines (2056 → 1013 after the first pass, 2002 → 995 when v10 was
+added, 1520 → 754 before v10).
 
-Note the dedup also absorbs the 30 duplicate-target slots, which is why the
-line count is `(edges − 30) / 2` rather than `edges / 2`. To check a change,
+Note the dedup also absorbs the 47 duplicate-target slots, which is why the
+line count is `(edges − 47) / 2` rather than `edges / 2`. To check a change,
 count unordered `source|target` pairs in `DATA.edges` and compare with the
 graph's `line` elements.
 
@@ -137,7 +139,10 @@ of this dataset (the v6 source note says so outright), but connection labels
 still name them. So an unresolved slot is *not* evidence of a missing topic.
 
 Measured on 2026-12-06 (before v10), the 263 unresolved slots split three
-ways. After v10 and its chip-resolve pass, 227 remain: 143 + 65 + **19**.
+ways, as below. Two resolve passes later the same day, **160 remain: 147
+knowledge-repo pointers + 13 broad fields**, and the "already in this CSV"
+bucket is empty (see the two subsections below). The 147 vs 143 is a
+re-measure label by label in context, not new data.
 
 - **143 point into the knowledge repo** — `architecture`, `evolution`,
   `economics`, `theory of computation`, `filmmaking`, `music theory`,
@@ -145,7 +150,8 @@ ways. After v10 and its chip-resolve pass, 227 remain: 143 + 65 + **19**.
   finished work, not gaps. Do not propose them as new topics.
 - **65 name a topic that already exists in this CSV** under another label
   (`dsp`, `cryptography`, `psychoacoustics`, `borges`, …). A curation fix:
-  fill the `connects_to_ids` slot and add the back-link.
+  fill the `connects_to_ids` slot and add the back-link. *Done — 67 slots on
+  re-measure; see "Aliases of existing topics were resolved" below.*
 - **55 are in neither.** Only these suggest a missing topic — `software
   architecture`, `design` / `industrial design`, `physics`, `organizational
   design`, `philosophy of language`, …
@@ -180,9 +186,40 @@ the same day: each slot's id was filled **in place**, raw labels unchanged.
   on Quantum Computing, where it points at *Quantum Mechanics (as physics)*
   (v7) — the physics that row actually means.
 
-The 19 slots still in neither are mostly broad fields or one-offs (`biology`,
-`geology`, `education`, `life sciences`, `survival skills`, …) with no single
-topic to point at.
+### Aliases of existing topics were resolved (67 slots)
+
+A second pass the same day filled every slot whose label names a topic that is
+already in this CSV under another phrasing: `dsp` ×10 (incl. `DSP (v5)`, `DSP
+(image processing)`), `geometry & topology` / `topology` ×6, `rhetoric &
+narrative` / `narrative (v5)` ×5, `notation systems` / `writing systems &
+notation` ×4, `psychoacoustics` ×4, `memory & mnemonics` ×3, `cryptography` ×3,
+`logic & formal semantics` ×3, people and books by short name (`borges`,
+`escher`, `xenakis`, `minsky`, `SICP (Group B)`, `GEB (Group B)`), and one-offs
+(`chemistry`, `fluid dynamics`, `epidemiology`, `graphic design`, …).
+
+- **50 new relationships, 17 second labels.** 44 back-links were appended to
+  the targets; the other 6 new relationships were three pairs that resolved
+  each other in the same pass (DSP ↔ Computer Graphics, DSP ↔ Musical
+  Acoustics, Escher ↔ GEB), so neither side needed a tail slot. Compute
+  back-links **after** all fills, or you'll append duplicates for such pairs.
+- **Suffixes are source-note pointers.** `(v5)`, `(v6)`, `(Group B)`,
+  `(below)` refer to where the topic sat in the original notes. Strip them to
+  find the target, but confirm it exists here. One judgement call:
+  `Stewart Brand (Group B)` on *Finite and Infinite Games* → *How Buildings
+  Learn* — Group B is "Specific Books & Seminal Texts" and that is Brand's only
+  entry in it.
+- **Context beats string match.** `multi-agent simulation` (on Artificial Life
+  it means MiroFish), `distributed systems` (DDIA), `generative art`
+  (Algorithmic Art & Creative Coding), `economics (energy flows)` and
+  `architecture (acoustic space)` all point into the knowledge repo and stay
+  faded. `developmental biology` sits on the Evo-Devo row itself, so resolving
+  it would be a self-link.
+
+The **13** slots still in neither are broad fields or one-offs with no single
+topic to point at: `biology`, `psychology`, `nlp`, `computer science`,
+`numerical methods`, `geology`, `education`, `life sciences`, `nanotechnology`,
+`survival skills`, `observation as method`, `all scientific domains`,
+`developmental biology`. Leave them faded unless a topic for one is added.
 
 ## Adding a batch of rows (how v10 was done)
 
