@@ -119,3 +119,33 @@ topic additions; reserve a new tag for an actual batch.
 verifying in-browser, clear the search (and `STATE.selectedId`, which
 re-highlights and dims the graph on render) before concluding a view is
 broken.
+
+## Faded chips are mostly not gaps — this dataset is the backlog for `digster/knowledge`
+
+The topics here are the ones **not yet written up** in the knowledge base
+(<https://github.com/digster/knowledge>, the rendered mirror of the Obsidian
+`knowledge` folder). Topics that already live there were deliberately left out
+of this dataset (the v6 source note says so outright), but connection labels
+still name them. So an unresolved slot is *not* evidence of a missing topic.
+
+Measured on 2026-12-06, the 263 unresolved slots split three ways:
+
+- **143 point into the knowledge repo** — `architecture`, `evolution`,
+  `economics`, `theory of computation`, `filmmaking`, `music theory`,
+  `probability`, `relativity`, `christopher alexander`, `ddia`, … These are
+  finished work, not gaps. Do not propose them as new topics.
+- **65 name a topic that already exists in this CSV** under another label
+  (`dsp`, `cryptography`, `psychoacoustics`, `borges`, …). A curation fix:
+  fill the `connects_to_ids` slot and add the back-link.
+- **55 are in neither.** Only these suggest a missing topic — `software
+  architecture`, `design` / `industrial design`, `physics`, `organizational
+  design`, `philosophy of language`, …
+
+Before suggesting topics, list the folder names under `docs/` in the knowledge
+repo and exclude them. Two more exclusions:
+
+- **15 v5 topics exist in both places** (Cybernetics, Complex Systems, Systems
+  Thinking, Game Theory, …) — written up since they were listed here.
+- **20 topics were pruned on purpose** in June 2026 (mostly crafts and niche
+  arts: Luthiery, Ceramics, Comics, Oulipo, Tuning Systems, …). They survive
+  only in `research-topics.csv.old.csv`; don't re-propose them.
