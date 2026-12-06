@@ -5,9 +5,11 @@ editing the data pipeline.
 
 ## `research-topics.csv` has mixed line endings
 
-The **header row is CRLF-terminated** (`…,source_date\r\n`) while the great
-majority of records end with a bare `\n`, and the file's final record ends
-with `\n`.
+The **header row and almost every v5–v8 record are CRLF-terminated**
+(`…,source_date\r\n`), while the **v9 and v10 records end with a bare `\n`**
+(as does the file's final record). Corrected 2026-12-06: this note used to say
+most records were LF; it is the other way round, about 172 CRLF lines to the
+LF-terminated recent cohorts.
 
 Consequences when appending or rewriting rows with a script:
 
@@ -20,12 +22,14 @@ Consequences when appending or rewriting rows with a script:
   (`else if (c !== "\r") field += c;`), so a misaligned row will parse
   *cleanly* and produce a wrong `data.js` with **zero warnings**. The parser
   will not catch this for you.
-- Append new records with `\n`, not `\r\n`, so the diff stays a clean
-  one-line addition and the file doesn't get more mixed than it already is.
+- Append new records with `\n`, not `\r\n`, to match the v9/v10 rows and keep
+  the diff a clean one-line-per-row addition.
 
 A cheap guard that catches the whole class of problem: build the row as an
 object, then assert the header's column set and the object's key set match
-**exactly** (no missing, no extra) before serializing in header order.
+**exactly** (no missing, no extra) before serializing in header order. The
+test suite now backs this up: *"every CSV record has exactly as many fields
+as the header"* fails on a short or long row and names it.
 
 ## Editing the CSV is always a two-file change
 
@@ -89,10 +93,11 @@ neighbours against the visible set.
 every relationship is drawn **twice**: the stacked strokes read heavier than a
 single edge, and `d3.forceLink` applies its pull once per copy, contracting the
 layout that was deliberately loosened (distance 110, strength 0.3) to spread
-the hub cluster. 1520 directed edges → **754** drawn lines.
+the hub cluster. As of v10, 2002 directed edges → **995** drawn lines (it was
+1520 → 754 before v10).
 
-Note the dedup also absorbs the duplicate-raw-label rows, which is why 754 is
-lower than `edges.length / 2` (760).
+Note the dedup also absorbs the 12 duplicate-raw-label edges, which is why the
+line count is `(edges − 12) / 2` rather than `edges / 2`.
 
 ## Each version cohort has its own field dialect
 
@@ -149,3 +154,39 @@ repo and exclude them. Two more exclusions:
 - **20 topics were pruned on purpose** in June 2026 (mostly crafts and niche
   arts: Luthiery, Ceramics, Comics, Oulipo, Tuning Systems, …). They survive
   only in `research-topics.csv.old.csv`; don't re-propose them.
+
+### Some "neither" chips now have a v10 topic
+
+The 2026-12-06 split above was measured *before* the v10 batch. v10 added
+topics that 36 of the 55 "in neither" slots name — `software architecture` (9),
+`design` (5), `physics` (5), `organizational design` (4), `philosophy of
+language`, `art history`, `industrial design`, `bounded rationality`, `craft
+practice`, … These were **left unresolved on purpose** when v10 was added, so
+that change only appended rows and back-links. Resolving them is a separate
+curation pass: fill the slot's id, and add the back-link where the v10 row does
+not already link to that row (most already do, through v10's own links).
+
+## Adding a batch of rows (how v10 was done)
+
+v10 added 34 rows plus 214 back-links spread over 128 existing rows. What made
+that safe, and is worth repeating for the next batch:
+
+- **Author links as target ids only**, and derive each raw label from the
+  target's `name`. A label can then never disagree with the id it pairs with.
+- **Edit existing rows by byte offset, not by substring search.** A tokenizer
+  that records each field's `[start, end)` lets you splice just the
+  `connects_to_raw` / `connects_to_ids` cells (adjacent columns) from the end of
+  the file backwards. Quoting, CRLF endings, and multi-line descriptions around
+  them are untouched by construction; preserve the cell's original quoting.
+- **Verify against a backup, field by field**: every non-connection field of
+  every old row identical, every old slot still in its position, appended ids
+  all from the new batch. Then `git diff --numstat` should read exactly
+  `+(edited rows + new rows) / −(edited rows)` — 162/128 for v10.
+- **Follow the newest cohort's link style.** v8–v10 rows link only to topics
+  that exist in this dataset; the v5–v7 habit of naming broad fields (and
+  knowledge-repo topics) as unresolved labels was not continued, so v10 added
+  no faded chips.
+- The three batch-guard tests (field count, version-prefixed ids, one label per
+  version/group) plus the mutual-connection test cover the mistakes a batch
+  script is most likely to make. Run `node --test parse.test.mjs` before
+  committing.
