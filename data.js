@@ -11,11 +11,11 @@ window.RESEARCH_DATA = {
       "v9": 32,
       "v10": 34
     },
-    "edges": 2002,
-    "unresolvedConnections": 263,
+    "edges": 2056,
+    "unresolvedConnections": 227,
     "disciplines": 10,
     "unresolvedDisciplines": 0,
-    "generatedAt": "2026-12-06T21:40:38.772Z"
+    "generatedAt": "2026-12-06T21:49:42.670Z"
   },
   "topics": [
     {
@@ -65,7 +65,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "organizational design",
-          "targetId": null
+          "targetId": "v10-organizational-design"
         },
         {
           "raw": "artificial life",
@@ -141,7 +141,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 23,
-      "outDegree": 22
+      "outDegree": 23
     },
     {
       "id": "v5-information-theory",
@@ -840,7 +840,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "software architecture",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "mathematical physics",
@@ -879,8 +879,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-analogy-and-structure-mapping"
         }
       ],
-      "inDegree": 12,
-      "outDegree": 12
+      "inDegree": 13,
+      "outDegree": 13
     },
     {
       "id": "v5-cognitive-science-and-perception",
@@ -925,7 +925,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "design",
-          "targetId": null
+          "targetId": "v10-design-theory-and-industrial-design"
         },
         {
           "raw": "psychoacoustics",
@@ -1068,8 +1068,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-herbert-simon"
         }
       ],
-      "inDegree": 38,
-      "outDegree": 38
+      "inDegree": 39,
+      "outDegree": 39
     },
     {
       "id": "v5-distributed-cognition-and-the-extended-mind",
@@ -1115,7 +1115,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "organizational design",
-          "targetId": null
+          "targetId": "v10-organizational-design"
         },
         {
           "raw": "AI agents",
@@ -1154,8 +1154,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-polynesian-wayfinding"
         }
       ],
-      "inDegree": 14,
-      "outDegree": 14
+      "inDegree": 15,
+      "outDegree": 15
     },
     {
       "id": "v5-ecological-psychology-and-affordance-theory",
@@ -1209,7 +1209,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "design theory",
-          "targetId": null
+          "targetId": "v10-design-theory-and-industrial-design"
         },
         {
           "raw": "Enactivism & Enactive Cognition",
@@ -1236,8 +1236,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-polynesian-wayfinding"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 12
+      "inDegree": 12,
+      "outDegree": 13
     },
     {
       "id": "v5-artificial-life-and-self-organization",
@@ -1378,7 +1378,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "organizational design",
-          "targetId": null
+          "targetId": "v10-organizational-design"
         },
         {
           "raw": "AI agents",
@@ -1458,7 +1458,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 22,
-      "outDegree": 22
+      "outDegree": 23
     },
     {
       "id": "v5-semiotics-structuralism-and-the-science-of-signs",
@@ -1508,7 +1508,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "philosophy of language",
-          "targetId": null
+          "targetId": "v10-philosophy-of-language"
         },
         {
           "raw": "anthropology",
@@ -1604,7 +1604,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 26,
-      "outDegree": 27
+      "outDegree": 28
     },
     {
       "id": "v5-philosophy-of-mathematics",
@@ -1920,7 +1920,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "design",
-          "targetId": null
+          "targetId": "v10-design-theory-and-industrial-design"
         },
         {
           "raw": "aesthetics",
@@ -2011,8 +2011,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-nagarjuna-and-madhyamaka"
         }
       ],
-      "inDegree": 26,
-      "outDegree": 26
+      "inDegree": 27,
+      "outDegree": 27
     },
     {
       "id": "v5-epistemology-and-philosophy-of-knowledge",
@@ -2693,7 +2693,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "philosophy of language",
-          "targetId": null
+          "targetId": "v10-philosophy-of-language"
         },
         {
           "raw": "machine learning",
@@ -2761,7 +2761,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 19,
-      "outDegree": 20
+      "outDegree": 21
     },
     {
       "id": "v5-rhetoric-narrative-theory-and-story-systems",
@@ -2994,7 +2994,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "design",
-          "targetId": null
+          "targetId": "v10-design-theory-and-industrial-design"
         },
         {
           "raw": "Memory, Mnemonic Systems & Externalized Knowledge",
@@ -3017,8 +3017,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-electronics-and-the-semiconductor"
         }
       ],
-      "inDegree": 9,
-      "outDegree": 10
+      "inDegree": 10,
+      "outDegree": 11
     },
     {
       "id": "v5-generative-music-and-algorithmic-composition",
@@ -3059,7 +3059,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "software architecture",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "game design",
@@ -3098,8 +3098,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-science-of-creativity"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 11
+      "inDegree": 12,
+      "outDegree": 12
     },
     {
       "id": "v5-typography-and-graphic-design-history",
@@ -3269,15 +3269,15 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "physics",
-          "targetId": null
+          "targetId": "v10-classical-mechanics-and-electromagnetism"
         },
         {
           "raw": "design",
-          "targetId": null
+          "targetId": "v10-design-theory-and-industrial-design"
         },
         {
           "raw": "art history",
-          "targetId": null
+          "targetId": "v10-art-history"
         },
         {
           "raw": "Edward Tufte",
@@ -3288,8 +3288,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-art-history"
         }
       ],
-      "inDegree": 4,
-      "outDegree": 4
+      "inDegree": 6,
+      "outDegree": 7
     },
     {
       "id": "v5-cartography-and-data-visualization",
@@ -3670,7 +3670,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "systems design",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "HCI",
@@ -3682,7 +3682,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "software architecture",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "biomimicry",
@@ -3694,7 +3694,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "organizational design",
-          "targetId": null
+          "targetId": "v10-organizational-design"
         },
         {
           "raw": "Metaphor Theory & Conceptual Blending",
@@ -3741,8 +3741,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-death-and-life-of-great-american-cities"
         }
       ],
-      "inDegree": 14,
-      "outDegree": 14
+      "inDegree": 15,
+      "outDegree": 17
     },
     {
       "id": "v5-geometry-topology-and-spatial-computation",
@@ -3780,7 +3780,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "physics",
-          "targetId": null
+          "targetId": "v10-classical-mechanics-and-electromagnetism"
         },
         {
           "raw": "architecture",
@@ -3819,8 +3819,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-henri-poincare"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 11
+      "inDegree": 12,
+      "outDegree": 12
     },
     {
       "id": "v5-biomimicry-and-nature-inspired-design",
@@ -4383,7 +4383,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "design",
-          "targetId": null
+          "targetId": "v10-design-theory-and-industrial-design"
         },
         {
           "raw": "epistemology",
@@ -4402,8 +4402,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-goodharts-law-and-the-limits-of-metrics"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v5-operations-research-and-optimization",
@@ -4529,7 +4529,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "electronics",
-          "targetId": null
+          "targetId": "v10-electronics-and-the-semiconductor"
         },
         {
           "raw": "Electronics & the Semiconductor",
@@ -4537,7 +4537,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 3,
-      "outDegree": 3
+      "outDegree": 4
     },
     {
       "id": "v5-compiler-design-and-programming-language-theory",
@@ -4575,7 +4575,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "software engineering",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "Type Theory & Homotopy Type Theory",
@@ -4610,8 +4610,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-panini-and-generative-grammar"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 10
+      "inDegree": 11,
+      "outDegree": 11
     },
     {
       "id": "v5-quantum-computing-and-quantum-information",
@@ -4648,7 +4648,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "physics",
-          "targetId": null
+          "targetId": "v7-quantum-mechanics-as-physics"
         },
         {
           "raw": "complexity theory",
@@ -4684,7 +4684,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 8,
-      "outDegree": 8
+      "outDegree": 9
     },
     {
       "id": "v5-robotics-and-embodied-intelligence",
@@ -4803,7 +4803,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "physics",
-          "targetId": null
+          "targetId": "v10-classical-mechanics-and-electromagnetism"
         },
         {
           "raw": "economics (energy flows)",
@@ -4867,7 +4867,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 15,
-      "outDegree": 15
+      "outDegree": 16
     },
     {
       "id": "v5-machine-learning-and-statistical-learning-theory",
@@ -5300,7 +5300,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "physics",
-          "targetId": null
+          "targetId": "v10-classical-mechanics-and-electromagnetism"
         },
         {
           "raw": "nanotechnology",
@@ -5339,8 +5339,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-electronics-and-the-semiconductor"
         }
       ],
-      "inDegree": 9,
-      "outDegree": 9
+      "inDegree": 10,
+      "outDegree": 10
     },
     {
       "id": "v5-evolutionary-developmental-biology-evo-devo",
@@ -5923,7 +5923,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Software Architecture",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "Functional Programming & Lambda Calculus",
@@ -5946,8 +5946,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-recursion-and-self-reference"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v6-knowledge-graphs-ontologies-and-the-semantic-web",
@@ -6448,7 +6448,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Software Architecture",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "Microservices",
@@ -6467,8 +6467,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-recursion-and-self-reference"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v6-neuroethology",
@@ -7773,7 +7773,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Software Architecture",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "Building Microservices",
@@ -7793,7 +7793,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 3,
-      "outDegree": 3
+      "outDegree": 4
     },
     {
       "id": "v7-leslie-lamport",
@@ -8320,7 +8320,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Industrial Design",
-          "targetId": null
+          "targetId": "v10-design-theory-and-industrial-design"
         },
         {
           "raw": "Design Theory & Industrial Design",
@@ -8328,7 +8328,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 4,
-      "outDegree": 4
+      "outDegree": 5
     },
     {
       "id": "v7-tadao-ando",
@@ -8494,7 +8494,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Art History",
-          "targetId": null
+          "targetId": "v10-art-history"
         },
         {
           "raw": "Observation as Method",
@@ -8506,7 +8506,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 1,
-      "outDegree": 1
+      "outDegree": 2
     },
     {
       "id": "v7-g-del-escher-bach-an-eternal-golden-braid",
@@ -8674,7 +8674,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Bounded Rationality",
-          "targetId": null
+          "targetId": "v10-herbert-simon"
         },
         {
           "raw": "Software Architecture",
@@ -8694,7 +8694,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 7,
-      "outDegree": 7
+      "outDegree": 8
     },
     {
       "id": "v7-the-mythical-man-month",
@@ -8725,7 +8725,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Software Architecture",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "Collective Intelligence (v5)",
@@ -8741,7 +8741,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 3,
-      "outDegree": 3
+      "outDegree": 4
     },
     {
       "id": "v7-domain-driven-design",
@@ -8772,7 +8772,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Software Architecture",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "Compiler Design (v5)",
@@ -8784,7 +8784,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 2,
-      "outDegree": 2
+      "outDegree": 3
     },
     {
       "id": "v7-zen-and-the-art-of-motorcycle-maintenance",
@@ -8815,7 +8815,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Craft Practice",
-          "targetId": null
+          "targetId": "v10-tacit-knowledge-and-expertise"
         },
         {
           "raw": "Phenomenology (v5)",
@@ -8827,7 +8827,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 3,
-      "outDegree": 3
+      "outDegree": 4
     },
     {
       "id": "v7-finite-and-infinite-games",
@@ -9003,7 +9003,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Software Architecture",
-          "targetId": null
+          "targetId": "v10-software-architecture"
         },
         {
           "raw": "Christopher Alexander",
@@ -9014,8 +9014,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-death-and-life-of-great-american-cities"
         }
       ],
-      "inDegree": 2,
-      "outDegree": 2
+      "inDegree": 3,
+      "outDegree": 3
     },
     {
       "id": "v7-on-growth-and-form",
@@ -9174,7 +9174,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Industrial Design",
-          "targetId": null
+          "targetId": "v10-design-theory-and-industrial-design"
         },
         {
           "raw": "Materials Science (v5)",
@@ -9189,8 +9189,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-modularity-and-near-decomposability"
         }
       ],
-      "inDegree": 5,
-      "outDegree": 5
+      "inDegree": 6,
+      "outDegree": 6
     },
     {
       "id": "v7-japanese-joinery-and-traditional-woodworking",
@@ -9223,7 +9223,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Craft Mastery",
-          "targetId": null
+          "targetId": "v10-tacit-knowledge-and-expertise"
         },
         {
           "raw": "Japanese Aesthetics (Group D)",
@@ -9235,7 +9235,7 @@ window.RESEARCH_DATA = {
         }
       ],
       "inDegree": 2,
-      "outDegree": 2
+      "outDegree": 3
     },
     {
       "id": "v7-calligraphy-chinese-japanese-islamic-and-latin-traditions-in-comparison",
@@ -9667,7 +9667,7 @@ window.RESEARCH_DATA = {
           "targetId": "v10-nagarjuna-and-madhyamaka"
         }
       ],
-      "inDegree": 8,
+      "inDegree": 9,
       "outDegree": 8
     },
     {
@@ -13307,10 +13307,34 @@ window.RESEARCH_DATA = {
         {
           "raw": "Modularity & Near-Decomposability",
           "targetId": "v10-modularity-and-near-decomposability"
+        },
+        {
+          "raw": "Category Theory & Abstract Algebra",
+          "targetId": "v5-category-theory-and-abstract-algebra"
+        },
+        {
+          "raw": "Generative Music & Algorithmic Composition",
+          "targetId": "v5-generative-music-and-algorithmic-composition"
+        },
+        {
+          "raw": "Compiler Design & Programming Language Theory",
+          "targetId": "v5-compiler-design-and-programming-language-theory"
+        },
+        {
+          "raw": "Type Theory & Homotopy Type Theory",
+          "targetId": "v6-type-theory-and-homotopy-type-theory"
+        },
+        {
+          "raw": "Functional Programming & Lambda Calculus",
+          "targetId": "v6-functional-programming-and-lambda-calculus"
+        },
+        {
+          "raw": "How Buildings Learn",
+          "targetId": "v7-how-buildings-learn"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 19,
+      "outDegree": 14
     },
     {
       "id": "v10-large-language-models-and-transformers",
@@ -13431,10 +13455,38 @@ window.RESEARCH_DATA = {
         {
           "raw": "Tacit Knowledge & Expertise",
           "targetId": "v10-tacit-knowledge-and-expertise"
+        },
+        {
+          "raw": "Cognitive Science & Perception",
+          "targetId": "v5-cognitive-science-and-perception"
+        },
+        {
+          "raw": "Ecological Psychology & Affordance Theory",
+          "targetId": "v5-ecological-psychology-and-affordance-theory"
+        },
+        {
+          "raw": "Eastern Philosophy",
+          "targetId": "v5-eastern-philosophy"
+        },
+        {
+          "raw": "History of Computing & The Personal Computer Revolution",
+          "targetId": "v5-history-of-computing-and-the-personal-computer-revolution"
+        },
+        {
+          "raw": "Color Science & Theory",
+          "targetId": "v5-color-science-and-theory"
+        },
+        {
+          "raw": "Measurement Theory, Metrology & Representation",
+          "targetId": "v5-measurement-theory-metrology-and-representation"
+        },
+        {
+          "raw": "Horology & Mechanical Watchmaking",
+          "targetId": "v7-horology-and-mechanical-watchmaking"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 16,
+      "outDegree": 15
     },
     {
       "id": "v10-classical-mechanics-and-electromagnetism",
@@ -13503,10 +13555,22 @@ window.RESEARCH_DATA = {
         {
           "raw": "The Structure of Scientific Revolutions",
           "targetId": "v10-the-structure-of-scientific-revolutions"
+        },
+        {
+          "raw": "Color Science & Theory",
+          "targetId": "v5-color-science-and-theory"
+        },
+        {
+          "raw": "Geometry, Topology & Spatial Computation",
+          "targetId": "v5-geometry-topology-and-spatial-computation"
+        },
+        {
+          "raw": "Materials Science, Metamaterials & Programmable Matter",
+          "targetId": "v5-materials-science-metamaterials-and-programmable-matter"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 11
+      "inDegree": 15,
+      "outDegree": 14
     },
     {
       "id": "v10-tacit-knowledge-and-expertise",
@@ -13573,7 +13637,7 @@ window.RESEARCH_DATA = {
           "targetId": "v10-design-theory-and-industrial-design"
         }
       ],
-      "inDegree": 10,
+      "inDegree": 12,
       "outDegree": 10
     },
     {
@@ -13637,7 +13701,7 @@ window.RESEARCH_DATA = {
           "targetId": "v10-constructed-languages"
         }
       ],
-      "inDegree": 9,
+      "inDegree": 11,
       "outDegree": 9
     },
     {
@@ -13704,10 +13768,18 @@ window.RESEARCH_DATA = {
         {
           "raw": "Goodhart's Law & the Limits of Metrics",
           "targetId": "v10-goodharts-law-and-the-limits-of-metrics"
+        },
+        {
+          "raw": "Distributed Cognition & The Extended Mind",
+          "targetId": "v5-distributed-cognition-and-the-extended-mind"
+        },
+        {
+          "raw": "Pattern Languages, Design Methods & Morphological Analysis",
+          "targetId": "v5-pattern-languages-design-methods-and-morphological-analysis"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 10
+      "inDegree": 14,
+      "outDegree": 12
     },
     {
       "id": "v10-human-physiology-and-homeostasis",
@@ -14131,7 +14203,7 @@ window.RESEARCH_DATA = {
           "targetId": "v10-classical-mechanics-and-electromagnetism"
         }
       ],
-      "inDegree": 9,
+      "inDegree": 10,
       "outDegree": 9
     },
     {
@@ -14541,7 +14613,7 @@ window.RESEARCH_DATA = {
           "targetId": "v6-memory-mnemonic-systems-and-externalized-knowledge"
         }
       ],
-      "inDegree": 8,
+      "inDegree": 10,
       "outDegree": 8
     },
     {
@@ -14883,7 +14955,7 @@ window.RESEARCH_DATA = {
           "targetId": "v10-organizational-design"
         }
       ],
-      "inDegree": 7,
+      "inDegree": 8,
       "outDegree": 7
     },
     {
@@ -15285,6 +15357,11 @@ window.RESEARCH_DATA = {
       "source": "v5-cybernetics-and-control-theory",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "AI"
+    },
+    {
+      "source": "v5-cybernetics-and-control-theory",
+      "target": "v10-organizational-design",
+      "raw": "organizational design"
     },
     {
       "source": "v5-cybernetics-and-control-theory",
@@ -15983,6 +16060,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-category-theory-and-abstract-algebra",
+      "target": "v10-software-architecture",
+      "raw": "software architecture"
+    },
+    {
+      "source": "v5-category-theory-and-abstract-algebra",
       "target": "v5-mathematical-physics-and-symmetry",
       "raw": "mathematical physics"
     },
@@ -16045,6 +16127,11 @@ window.RESEARCH_DATA = {
       "source": "v5-cognitive-science-and-perception",
       "target": "v5-human-computer-interaction-and-interface-design",
       "raw": "HCI"
+    },
+    {
+      "source": "v5-cognitive-science-and-perception",
+      "target": "v10-design-theory-and-industrial-design",
+      "raw": "design"
     },
     {
       "source": "v5-cognitive-science-and-perception",
@@ -16243,6 +16330,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-distributed-cognition-and-the-extended-mind",
+      "target": "v10-organizational-design",
+      "raw": "organizational design"
+    },
+    {
+      "source": "v5-distributed-cognition-and-the-extended-mind",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "AI agents"
     },
@@ -16315,6 +16407,11 @@ window.RESEARCH_DATA = {
       "source": "v5-ecological-psychology-and-affordance-theory",
       "target": "v5-robotics-and-embodied-intelligence",
       "raw": "embodied intelligence"
+    },
+    {
+      "source": "v5-ecological-psychology-and-affordance-theory",
+      "target": "v10-design-theory-and-industrial-design",
+      "raw": "design theory"
     },
     {
       "source": "v5-ecological-psychology-and-affordance-theory",
@@ -16443,6 +16540,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-collective-intelligence-and-coordination-systems",
+      "target": "v10-organizational-design",
+      "raw": "organizational design"
+    },
+    {
+      "source": "v5-collective-intelligence-and-coordination-systems",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "AI agents"
     },
@@ -16550,6 +16652,11 @@ window.RESEARCH_DATA = {
       "source": "v5-semiotics-structuralism-and-the-science-of-signs",
       "target": "v5-linguistics-and-natural-language-structure",
       "raw": "NLP"
+    },
+    {
+      "source": "v5-semiotics-structuralism-and-the-science-of-signs",
+      "target": "v10-philosophy-of-language",
+      "raw": "philosophy of language"
     },
     {
       "source": "v5-semiotics-structuralism-and-the-science-of-signs",
@@ -16920,6 +17027,11 @@ window.RESEARCH_DATA = {
       "source": "v5-eastern-philosophy",
       "target": "v5-systems-thinking-and-system-dynamics",
       "raw": "systems thinking"
+    },
+    {
+      "source": "v5-eastern-philosophy",
+      "target": "v10-design-theory-and-industrial-design",
+      "raw": "design"
     },
     {
       "source": "v5-eastern-philosophy",
@@ -17633,6 +17745,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-logic-formal-semantics-and-model-theory",
+      "target": "v10-philosophy-of-language",
+      "raw": "philosophy of language"
+    },
+    {
+      "source": "v5-logic-formal-semantics-and-model-theory",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "machine learning"
     },
@@ -17873,6 +17990,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-history-of-computing-and-the-personal-computer-revolution",
+      "target": "v10-design-theory-and-industrial-design",
+      "raw": "design"
+    },
+    {
+      "source": "v5-history-of-computing-and-the-personal-computer-revolution",
       "target": "v6-memory-mnemonic-systems-and-externalized-knowledge",
       "raw": "Memory, Mnemonic Systems & Externalized Knowledge"
     },
@@ -17905,6 +18027,11 @@ window.RESEARCH_DATA = {
       "source": "v5-generative-music-and-algorithmic-composition",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "AI"
+    },
+    {
+      "source": "v5-generative-music-and-algorithmic-composition",
+      "target": "v10-software-architecture",
+      "raw": "software architecture"
     },
     {
       "source": "v5-generative-music-and-algorithmic-composition",
@@ -18045,6 +18172,21 @@ window.RESEARCH_DATA = {
       "source": "v5-color-science-and-theory",
       "target": "v5-cognitive-science-and-perception",
       "raw": "cognitive science"
+    },
+    {
+      "source": "v5-color-science-and-theory",
+      "target": "v10-classical-mechanics-and-electromagnetism",
+      "raw": "physics"
+    },
+    {
+      "source": "v5-color-science-and-theory",
+      "target": "v10-design-theory-and-industrial-design",
+      "raw": "design"
+    },
+    {
+      "source": "v5-color-science-and-theory",
+      "target": "v10-art-history",
+      "raw": "art history"
     },
     {
       "source": "v5-color-science-and-theory",
@@ -18333,6 +18475,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-pattern-languages-design-methods-and-morphological-analysis",
+      "target": "v10-software-architecture",
+      "raw": "systems design"
+    },
+    {
+      "source": "v5-pattern-languages-design-methods-and-morphological-analysis",
       "target": "v5-human-computer-interaction-and-interface-design",
       "raw": "HCI"
     },
@@ -18343,8 +18490,18 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-pattern-languages-design-methods-and-morphological-analysis",
+      "target": "v10-software-architecture",
+      "raw": "software architecture"
+    },
+    {
+      "source": "v5-pattern-languages-design-methods-and-morphological-analysis",
       "target": "v5-biomimicry-and-nature-inspired-design",
       "raw": "biomimicry"
+    },
+    {
+      "source": "v5-pattern-languages-design-methods-and-morphological-analysis",
+      "target": "v10-organizational-design",
+      "raw": "organizational design"
     },
     {
       "source": "v5-pattern-languages-design-methods-and-morphological-analysis",
@@ -18415,6 +18572,11 @@ window.RESEARCH_DATA = {
       "source": "v5-geometry-topology-and-spatial-computation",
       "target": "v5-computer-graphics-and-computational-imaging",
       "raw": "computer graphics"
+    },
+    {
+      "source": "v5-geometry-topology-and-spatial-computation",
+      "target": "v10-classical-mechanics-and-electromagnetism",
+      "raw": "physics"
     },
     {
       "source": "v5-geometry-topology-and-spatial-computation",
@@ -18868,6 +19030,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-measurement-theory-metrology-and-representation",
+      "target": "v10-design-theory-and-industrial-design",
+      "raw": "design"
+    },
+    {
+      "source": "v5-measurement-theory-metrology-and-representation",
       "target": "v5-epistemology-and-philosophy-of-knowledge",
       "raw": "epistemology"
     },
@@ -18964,6 +19131,11 @@ window.RESEARCH_DATA = {
     {
       "source": "v5-digital-signal-processing-dsp",
       "target": "v10-electronics-and-the-semiconductor",
+      "raw": "electronics"
+    },
+    {
+      "source": "v5-digital-signal-processing-dsp",
+      "target": "v10-electronics-and-the-semiconductor",
       "raw": "Electronics & the Semiconductor"
     },
     {
@@ -18975,6 +19147,11 @@ window.RESEARCH_DATA = {
       "source": "v5-compiler-design-and-programming-language-theory",
       "target": "v5-logic-formal-semantics-and-model-theory",
       "raw": "logic"
+    },
+    {
+      "source": "v5-compiler-design-and-programming-language-theory",
+      "target": "v10-software-architecture",
+      "raw": "software engineering"
     },
     {
       "source": "v5-compiler-design-and-programming-language-theory",
@@ -19020,6 +19197,11 @@ window.RESEARCH_DATA = {
       "source": "v5-quantum-computing-and-quantum-information",
       "target": "v5-information-theory",
       "raw": "Information theory"
+    },
+    {
+      "source": "v5-quantum-computing-and-quantum-information",
+      "target": "v7-quantum-mechanics-as-physics",
+      "raw": "physics"
     },
     {
       "source": "v5-quantum-computing-and-quantum-information",
@@ -19135,6 +19317,11 @@ window.RESEARCH_DATA = {
       "source": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
       "target": "v5-complex-systems-and-chaos-theory",
       "raw": "complex systems"
+    },
+    {
+      "source": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
+      "target": "v10-classical-mechanics-and-electromagnetism",
+      "raw": "physics"
     },
     {
       "source": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
@@ -19550,6 +19737,11 @@ window.RESEARCH_DATA = {
       "source": "v5-materials-science-metamaterials-and-programmable-matter",
       "target": "v5-biomimicry-and-nature-inspired-design",
       "raw": "biomimicry"
+    },
+    {
+      "source": "v5-materials-science-metamaterials-and-programmable-matter",
+      "target": "v10-classical-mechanics-and-electromagnetism",
+      "raw": "physics"
     },
     {
       "source": "v5-materials-science-metamaterials-and-programmable-matter",
@@ -19983,6 +20175,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-type-theory-and-homotopy-type-theory",
+      "target": "v10-software-architecture",
+      "raw": "Software Architecture"
+    },
+    {
+      "source": "v6-type-theory-and-homotopy-type-theory",
       "target": "v6-functional-programming-and-lambda-calculus",
       "raw": "Functional Programming & Lambda Calculus"
     },
@@ -20305,6 +20502,11 @@ window.RESEARCH_DATA = {
       "source": "v6-functional-programming-and-lambda-calculus",
       "target": "v5-compiler-design-and-programming-language-theory",
       "raw": "Compiler Design"
+    },
+    {
+      "source": "v6-functional-programming-and-lambda-calculus",
+      "target": "v10-software-architecture",
+      "raw": "Software Architecture"
     },
     {
       "source": "v6-functional-programming-and-lambda-calculus",
@@ -20993,6 +21195,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-rich-hickey",
+      "target": "v10-software-architecture",
+      "raw": "Software Architecture"
+    },
+    {
+      "source": "v7-rich-hickey",
       "target": "v7-structure-and-interpretation-of-computer-programs-sicp",
       "raw": "Structure and Interpretation of Computer Programs (SICP)"
     },
@@ -21174,6 +21381,11 @@ window.RESEARCH_DATA = {
     {
       "source": "v7-dieter-rams",
       "target": "v10-design-theory-and-industrial-design",
+      "raw": "Industrial Design"
+    },
+    {
+      "source": "v7-dieter-rams",
+      "target": "v10-design-theory-and-industrial-design",
       "raw": "Design Theory & Industrial Design"
     },
     {
@@ -21215,6 +21427,11 @@ window.RESEARCH_DATA = {
       "source": "v7-louis-kahn",
       "target": "v7-frank-lloyd-wright",
       "raw": "Frank Lloyd Wright"
+    },
+    {
+      "source": "v7-leonardo-da-vinci",
+      "target": "v10-art-history",
+      "raw": "Art History"
     },
     {
       "source": "v7-leonardo-da-vinci",
@@ -21298,6 +21515,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-the-sciences-of-the-artificial",
+      "target": "v10-herbert-simon",
+      "raw": "Bounded Rationality"
+    },
+    {
+      "source": "v7-the-sciences-of-the-artificial",
       "target": "v10-software-architecture",
       "raw": "Software Architecture"
     },
@@ -21318,6 +21540,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-the-mythical-man-month",
+      "target": "v10-software-architecture",
+      "raw": "Software Architecture"
+    },
+    {
+      "source": "v7-the-mythical-man-month",
       "target": "v5-collective-intelligence-and-coordination-systems",
       "raw": "Collective Intelligence (v5)"
     },
@@ -21333,6 +21560,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-domain-driven-design",
+      "target": "v10-software-architecture",
+      "raw": "Software Architecture"
+    },
+    {
+      "source": "v7-domain-driven-design",
       "target": "v5-compiler-design-and-programming-language-theory",
       "raw": "Compiler Design (v5)"
     },
@@ -21345,6 +21577,11 @@ window.RESEARCH_DATA = {
       "source": "v7-zen-and-the-art-of-motorcycle-maintenance",
       "target": "v5-eastern-philosophy",
       "raw": "Eastern Philosophy"
+    },
+    {
+      "source": "v7-zen-and-the-art-of-motorcycle-maintenance",
+      "target": "v10-tacit-knowledge-and-expertise",
+      "raw": "Craft Practice"
     },
     {
       "source": "v7-zen-and-the-art-of-motorcycle-maintenance",
@@ -21453,6 +21690,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-how-buildings-learn",
+      "target": "v10-software-architecture",
+      "raw": "Software Architecture"
+    },
+    {
+      "source": "v7-how-buildings-learn",
       "target": "v10-the-death-and-life-of-great-american-cities",
       "raw": "The Death and Life of Great American Cities"
     },
@@ -21523,6 +21765,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-horology-and-mechanical-watchmaking",
+      "target": "v10-design-theory-and-industrial-design",
+      "raw": "Industrial Design"
+    },
+    {
+      "source": "v7-horology-and-mechanical-watchmaking",
       "target": "v5-materials-science-metamaterials-and-programmable-matter",
       "raw": "Materials Science (v5)"
     },
@@ -21535,6 +21782,11 @@ window.RESEARCH_DATA = {
       "source": "v7-horology-and-mechanical-watchmaking",
       "target": "v10-modularity-and-near-decomposability",
       "raw": "Modularity & Near-Decomposability"
+    },
+    {
+      "source": "v7-japanese-joinery-and-traditional-woodworking",
+      "target": "v10-tacit-knowledge-and-expertise",
+      "raw": "Craft Mastery"
     },
     {
       "source": "v7-japanese-joinery-and-traditional-woodworking",
@@ -23977,6 +24229,36 @@ window.RESEARCH_DATA = {
       "raw": "Modularity & Near-Decomposability"
     },
     {
+      "source": "v10-software-architecture",
+      "target": "v5-category-theory-and-abstract-algebra",
+      "raw": "Category Theory & Abstract Algebra"
+    },
+    {
+      "source": "v10-software-architecture",
+      "target": "v5-generative-music-and-algorithmic-composition",
+      "raw": "Generative Music & Algorithmic Composition"
+    },
+    {
+      "source": "v10-software-architecture",
+      "target": "v5-compiler-design-and-programming-language-theory",
+      "raw": "Compiler Design & Programming Language Theory"
+    },
+    {
+      "source": "v10-software-architecture",
+      "target": "v6-type-theory-and-homotopy-type-theory",
+      "raw": "Type Theory & Homotopy Type Theory"
+    },
+    {
+      "source": "v10-software-architecture",
+      "target": "v6-functional-programming-and-lambda-calculus",
+      "raw": "Functional Programming & Lambda Calculus"
+    },
+    {
+      "source": "v10-software-architecture",
+      "target": "v7-how-buildings-learn",
+      "raw": "How Buildings Learn"
+    },
+    {
       "source": "v10-large-language-models-and-transformers",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "Machine Learning & Statistical Learning Theory"
@@ -24062,6 +24344,41 @@ window.RESEARCH_DATA = {
       "raw": "Tacit Knowledge & Expertise"
     },
     {
+      "source": "v10-design-theory-and-industrial-design",
+      "target": "v5-cognitive-science-and-perception",
+      "raw": "Cognitive Science & Perception"
+    },
+    {
+      "source": "v10-design-theory-and-industrial-design",
+      "target": "v5-ecological-psychology-and-affordance-theory",
+      "raw": "Ecological Psychology & Affordance Theory"
+    },
+    {
+      "source": "v10-design-theory-and-industrial-design",
+      "target": "v5-eastern-philosophy",
+      "raw": "Eastern Philosophy"
+    },
+    {
+      "source": "v10-design-theory-and-industrial-design",
+      "target": "v5-history-of-computing-and-the-personal-computer-revolution",
+      "raw": "History of Computing & The Personal Computer Revolution"
+    },
+    {
+      "source": "v10-design-theory-and-industrial-design",
+      "target": "v5-color-science-and-theory",
+      "raw": "Color Science & Theory"
+    },
+    {
+      "source": "v10-design-theory-and-industrial-design",
+      "target": "v5-measurement-theory-metrology-and-representation",
+      "raw": "Measurement Theory, Metrology & Representation"
+    },
+    {
+      "source": "v10-design-theory-and-industrial-design",
+      "target": "v7-horology-and-mechanical-watchmaking",
+      "raw": "Horology & Mechanical Watchmaking"
+    },
+    {
       "source": "v10-classical-mechanics-and-electromagnetism",
       "target": "v5-mathematical-physics-and-symmetry",
       "raw": "Mathematical Physics & Symmetry"
@@ -24115,6 +24432,21 @@ window.RESEARCH_DATA = {
       "source": "v10-classical-mechanics-and-electromagnetism",
       "target": "v10-the-structure-of-scientific-revolutions",
       "raw": "The Structure of Scientific Revolutions"
+    },
+    {
+      "source": "v10-classical-mechanics-and-electromagnetism",
+      "target": "v5-color-science-and-theory",
+      "raw": "Color Science & Theory"
+    },
+    {
+      "source": "v10-classical-mechanics-and-electromagnetism",
+      "target": "v5-geometry-topology-and-spatial-computation",
+      "raw": "Geometry, Topology & Spatial Computation"
+    },
+    {
+      "source": "v10-classical-mechanics-and-electromagnetism",
+      "target": "v5-materials-science-metamaterials-and-programmable-matter",
+      "raw": "Materials Science, Metamaterials & Programmable Matter"
     },
     {
       "source": "v10-tacit-knowledge-and-expertise",
@@ -24260,6 +24592,16 @@ window.RESEARCH_DATA = {
       "source": "v10-organizational-design",
       "target": "v10-goodharts-law-and-the-limits-of-metrics",
       "raw": "Goodhart's Law & the Limits of Metrics"
+    },
+    {
+      "source": "v10-organizational-design",
+      "target": "v5-distributed-cognition-and-the-extended-mind",
+      "raw": "Distributed Cognition & The Extended Mind"
+    },
+    {
+      "source": "v10-organizational-design",
+      "target": "v5-pattern-languages-design-methods-and-morphological-analysis",
+      "raw": "Pattern Languages, Design Methods & Morphological Analysis"
     },
     {
       "source": "v10-human-physiology-and-homeostasis",

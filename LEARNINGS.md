@@ -78,8 +78,9 @@ a one-way row, since it is valid CSV that produces a warning-free `data.js`.
 Because the graph is symmetric, `inDegree` and `outDegree` (emitted by
 `parse.mjs`) are the **same number**, so the old `inDegree + outDegree` idiom
 double-counts every topic. Worse, both count **slots, not distinct targets**,
-and 12 rows name one topic through two raw labels ("AI" *and* "machine
-learning" both resolve to Machine Learning) — one relationship, two slots.
+and 26 rows name one topic through two raw labels ("AI" *and* "machine
+learning" both resolve to Machine Learning) — one relationship, two slots
+(30 extra slots in all; it was 12 before the v10 chip-resolve pass).
 
 `index.html` therefore derives `NEIGHBOURS` / `DEGREE` at boot (distinct
 neighbours per topic) and every view that ranks or sizes by connectedness reads
@@ -93,11 +94,13 @@ neighbours against the visible set.
 every relationship is drawn **twice**: the stacked strokes read heavier than a
 single edge, and `d3.forceLink` applies its pull once per copy, contracting the
 layout that was deliberately loosened (distance 110, strength 0.3) to spread
-the hub cluster. As of v10, 2002 directed edges → **995** drawn lines (it was
-1520 → 754 before v10).
+the hub cluster. After the v10 chip-resolve pass, 2056 directed edges →
+**1013** drawn lines (2002 → 995 when v10 was added; 1520 → 754 before v10).
 
-Note the dedup also absorbs the 12 duplicate-raw-label edges, which is why the
-line count is `(edges − 12) / 2` rather than `edges / 2`.
+Note the dedup also absorbs the 30 duplicate-target slots, which is why the
+line count is `(edges − 30) / 2` rather than `edges / 2`. To check a change,
+count unordered `source|target` pairs in `DATA.edges` and compare with the
+graph's `line` elements.
 
 ## Each version cohort has its own field dialect
 
@@ -133,7 +136,8 @@ The topics here are the ones **not yet written up** in the knowledge base
 of this dataset (the v6 source note says so outright), but connection labels
 still name them. So an unresolved slot is *not* evidence of a missing topic.
 
-Measured on 2026-12-06, the 263 unresolved slots split three ways:
+Measured on 2026-12-06 (before v10), the 263 unresolved slots split three
+ways. After v10 and its chip-resolve pass, 227 remain: 143 + 65 + **19**.
 
 - **143 point into the knowledge repo** — `architecture`, `evolution`,
   `economics`, `theory of computation`, `filmmaking`, `music theory`,
@@ -155,16 +159,30 @@ repo and exclude them. Two more exclusions:
   arts: Luthiery, Ceramics, Comics, Oulipo, Tuning Systems, …). They survive
   only in `research-topics.csv.old.csv`; don't re-propose them.
 
-### Some "neither" chips now have a v10 topic
+### 36 "neither" chips were resolved to v10 topics
 
-The 2026-12-06 split above was measured *before* the v10 batch. v10 added
-topics that 36 of the 55 "in neither" slots name — `software architecture` (9),
-`design` (5), `physics` (5), `organizational design` (4), `philosophy of
-language`, `art history`, `industrial design`, `bounded rationality`, `craft
-practice`, … These were **left unresolved on purpose** when v10 was added, so
-that change only appended rows and back-links. Resolving them is a separate
-curation pass: fill the slot's id, and add the back-link where the v10 row does
-not already link to that row (most already do, through v10's own links).
+v10 added topics that 36 of the 55 "in neither" slots name — `software
+architecture` (9), `design` (5), `physics` (5), `organizational design` (4),
+`philosophy of language`, `art history`, `industrial design`, `bounded
+rationality`, `craft practice`, … They were left alone when v10 was added (so
+that change only appended rows and back-links) and resolved in a separate pass
+the same day: each slot's id was filled **in place**, raw labels unchanged.
+
+- **18 slots were new relationships.** Each got a back-link on the v10 row
+  (Software Architecture 6, Design Theory 7, Classical Mechanics 3,
+  Organizational Design 2) — the only rows that grew.
+- **18 slots already had a link through v10's own back-links.** Filling them
+  just adds a second label for the same target, which the app dedupes (see the
+  degree section). That is why duplicate-target slots went 12 → 30 while the
+  graph gained only 18 lines.
+- **Generic labels were mapped by context.** `design` → Design Theory &
+  Industrial Design; `physics` → Classical Mechanics & Electromagnetism, except
+  on Quantum Computing, where it points at *Quantum Mechanics (as physics)*
+  (v7) — the physics that row actually means.
+
+The 19 slots still in neither are mostly broad fields or one-offs (`biology`,
+`geology`, `education`, `life sciences`, `survival skills`, …) with no single
+topic to point at.
 
 ## Adding a batch of rows (how v10 was done)
 

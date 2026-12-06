@@ -80,7 +80,7 @@ Output:
 ```
 ✓ data.js written
   topics: 238 (v5=56, v6=32, v7=66, v8=18, v9=32, v10=34)
-  edges: 2002 resolved, 263 unresolved connection slots
+  edges: 2056 resolved, 227 unresolved connection slots
   disciplines: 10
   creators: 40
 ```
@@ -113,9 +113,9 @@ Nothing else: filters, stats, legend, badges, hub bars, and the roadmap pick the
 
 The **v9** batch follows this pattern: 32 topics in five groups — A *Disciplines & Fields*, B *Cross-Cutting Concepts & Lenses* (e.g. Scaling Laws, Recursion), C *Individual Thinkers & Creators*, D *Non-Western & Comparative Knowledge Systems*, E *Seminal Books & Texts*. Only Groups A and B carry a `likely_phase` (Roadmap overlay); people, traditions, and books stay off the roadmap like v7.
 
-The **v10** batch reuses the same five groups: 34 topics — 23 *Disciplines & Fields* (e.g. Software Architecture, Large Language Models & Transformers, Art History, Military Strategy), 3 *Lenses* (Analogy & Structure-Mapping, Goodhart's Law, Modularity & Near-Decomposability), 1 thinker (Herbert Simon), 5 non-Western knowledge systems (e.g. Polynesian Wayfinding, Andean Khipu), and 2 books (*The Structure of Scientific Revolutions*, *The Death and Life of Great American Cities*). Every v10 connection resolves to a topic in this dataset and is mirrored by a back-link on the target row (214 back-links across 128 existing rows). v10 has a hand-picked accent (`--accent-v10`, olive).
+The **v10** batch reuses the same five groups: 34 topics — 23 *Disciplines & Fields* (e.g. Software Architecture, Large Language Models & Transformers, Art History, Military Strategy), 3 *Lenses* (Analogy & Structure-Mapping, Goodhart's Law, Modularity & Near-Decomposability), 1 thinker (Herbert Simon), 5 non-Western knowledge systems (e.g. Polynesian Wayfinding, Andean Khipu), and 2 books (*The Structure of Scientific Revolutions*, *The Death and Life of Great American Cities*). Every v10 connection resolves to a topic in this dataset and is mirrored by a back-link on the target row (214 back-links across 128 existing rows). A follow-up pass resolved the 36 older faded chips that name a v10 topic (`software architecture`, `design`, `physics`, `organizational design`, …), adding 18 new relationships with their back-links. v10 has a hand-picked accent (`--accent-v10`, olive).
 
-About 12% of raw connection strings (263 of 2265 slots) have no resolved target. More than half of those name a topic that is already written up in the separate knowledge base ([digster/knowledge](https://github.com/digster/knowledge)) and so is deliberately absent here; the rest reference broad fields ("biology", "physics") or name an existing topic under a different label — see LEARNINGS.md. Those still appear in the side panel as faded chips. To add or fix a connection, edit the `connects_to_ids` slot for that row in the CSV.
+About 10% of raw connection strings (227 of 2283 slots) have no resolved target. Most of those (143) name a topic that is already written up in the separate knowledge base ([digster/knowledge](https://github.com/digster/knowledge)) and so is deliberately absent here; the rest name an existing topic under a different label or reference a broad field ("biology", "geology") — see LEARNINGS.md. Those still appear in the side panel as faded chips. To add or fix a connection, edit the `connects_to_ids` slot for that row in the CSV.
 
 Connections are **mutual**: every edge is stored in both directions, so a topic's row names everything that names it back. When you add a connection, **add the back-link on the target row too** — nothing derives it at runtime. Append to `connects_to_raw` *and* `connects_to_ids` together; if the target's `connects_to_ids` is shorter than its `connects_to_raw`, pad it with empty slots first or the new id will pair with the wrong label.
 

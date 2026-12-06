@@ -134,8 +134,8 @@ survives typing.
 - **Graph link dedup** — `renderGraph` collapses `EDGES` to one line per
   unordered pair. Without it the symmetric data draws every relationship twice,
   stacking strokes (heavier than a single edge) and making `forceLink` apply
-  its pull once per copy, which contracts the deliberately loose layout. 2002
-  directed edges → 995 drawn lines (as of v10).
+  its pull once per copy, which contracts the deliberately loose layout. 2056
+  directed edges → 1013 drawn lines (as of the v10 chip-resolve pass).
 - **Marked as worked on** — a binary toggle writes ids into
   `localStorage["rte:markedTopics"]` (Catalog cards in `index.html`; Cards view
   in `index.v0.html`), and the sage wash mirrors read-only elsewhere (Reader in
