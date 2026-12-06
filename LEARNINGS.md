@@ -5,9 +5,11 @@ editing the data pipeline.
 
 ## `research-topics.csv` has mixed line endings
 
-The **header row is CRLF-terminated** (`…,source_date\r\n`) while the great
-majority of records end with a bare `\n`, and the file's final record ends
-with `\n`.
+The **header row and almost every v5–v8 record are CRLF-terminated**
+(`…,source_date\r\n`), while the **v9 and v10 records end with a bare `\n`**
+(as does the file's final record). Corrected 2026-12-06: this note used to say
+most records were LF; it is the other way round, about 172 CRLF lines to the
+LF-terminated recent cohorts.
 
 Consequences when appending or rewriting rows with a script:
 
@@ -20,12 +22,14 @@ Consequences when appending or rewriting rows with a script:
   (`else if (c !== "\r") field += c;`), so a misaligned row will parse
   *cleanly* and produce a wrong `data.js` with **zero warnings**. The parser
   will not catch this for you.
-- Append new records with `\n`, not `\r\n`, so the diff stays a clean
-  one-line addition and the file doesn't get more mixed than it already is.
+- Append new records with `\n`, not `\r\n`, to match the v9/v10 rows and keep
+  the diff a clean one-line-per-row addition.
 
 A cheap guard that catches the whole class of problem: build the row as an
 object, then assert the header's column set and the object's key set match
-**exactly** (no missing, no extra) before serializing in header order.
+**exactly** (no missing, no extra) before serializing in header order. The
+test suite now backs this up: *"every CSV record has exactly as many fields
+as the header"* fails on a short or long row and names it.
 
 ## Editing the CSV is always a two-file change
 
@@ -74,8 +78,10 @@ a one-way row, since it is valid CSV that produces a warning-free `data.js`.
 Because the graph is symmetric, `inDegree` and `outDegree` (emitted by
 `parse.mjs`) are the **same number**, so the old `inDegree + outDegree` idiom
 double-counts every topic. Worse, both count **slots, not distinct targets**,
-and 12 rows name one topic through two raw labels ("AI" *and* "machine
-learning" both resolve to Machine Learning) — one relationship, two slots.
+and 39 rows name one topic through two raw labels ("AI" *and* "machine
+learning" both resolve to Machine Learning) — one relationship, two slots
+(47 extra slots in all; it was 12 before the two chip-resolve passes of
+2026-12-06).
 
 `index.html` therefore derives `NEIGHBOURS` / `DEGREE` at boot (distinct
 neighbours per topic) and every view that ranks or sizes by connectedness reads
@@ -89,10 +95,14 @@ neighbours against the visible set.
 every relationship is drawn **twice**: the stacked strokes read heavier than a
 single edge, and `d3.forceLink` applies its pull once per copy, contracting the
 layout that was deliberately loosened (distance 110, strength 0.3) to spread
-the hub cluster. 1520 directed edges → **754** drawn lines.
+the hub cluster. After the two chip-resolve passes, 2167 directed edges →
+**1060** drawn lines (2056 → 1013 after the first pass, 2002 → 995 when v10 was
+added, 1520 → 754 before v10).
 
-Note the dedup also absorbs the duplicate-raw-label rows, which is why 754 is
-lower than `edges.length / 2` (760).
+Note the dedup also absorbs the 47 duplicate-target slots, which is why the
+line count is `(edges − 47) / 2` rather than `edges / 2`. To check a change,
+count unordered `source|target` pairs in `DATA.edges` and compare with the
+graph's `line` elements.
 
 ## Each version cohort has its own field dialect
 
@@ -119,3 +129,119 @@ topic additions; reserve a new tag for an actual batch.
 verifying in-browser, clear the search (and `STATE.selectedId`, which
 re-highlights and dims the graph on render) before concluding a view is
 broken.
+
+## Faded chips are mostly not gaps — this dataset is the backlog for `digster/knowledge`
+
+The topics here are the ones **not yet written up** in the knowledge base
+(<https://github.com/digster/knowledge>, the rendered mirror of the Obsidian
+`knowledge` folder). Topics that already live there were deliberately left out
+of this dataset (the v6 source note says so outright), but connection labels
+still name them. So an unresolved slot is *not* evidence of a missing topic.
+
+Measured on 2026-12-06 (before v10), the 263 unresolved slots split three
+ways, as below. Two resolve passes later the same day, **160 remain: 147
+knowledge-repo pointers + 13 broad fields**, and the "already in this CSV"
+bucket is empty (see the two subsections below). The 147 vs 143 is a
+re-measure label by label in context, not new data.
+
+- **143 point into the knowledge repo** — `architecture`, `evolution`,
+  `economics`, `theory of computation`, `filmmaking`, `music theory`,
+  `probability`, `relativity`, `christopher alexander`, `ddia`, … These are
+  finished work, not gaps. Do not propose them as new topics.
+- **65 name a topic that already exists in this CSV** under another label
+  (`dsp`, `cryptography`, `psychoacoustics`, `borges`, …). A curation fix:
+  fill the `connects_to_ids` slot and add the back-link. *Done — 67 slots on
+  re-measure; see "Aliases of existing topics were resolved" below.*
+- **55 are in neither.** Only these suggest a missing topic — `software
+  architecture`, `design` / `industrial design`, `physics`, `organizational
+  design`, `philosophy of language`, …
+
+Before suggesting topics, list the folder names under `docs/` in the knowledge
+repo and exclude them. Two more exclusions:
+
+- **15 v5 topics exist in both places** (Cybernetics, Complex Systems, Systems
+  Thinking, Game Theory, …) — written up since they were listed here.
+- **20 topics were pruned on purpose** in June 2026 (mostly crafts and niche
+  arts: Luthiery, Ceramics, Comics, Oulipo, Tuning Systems, …). They survive
+  only in `research-topics.csv.old.csv`; don't re-propose them.
+
+### 36 "neither" chips were resolved to v10 topics
+
+v10 added topics that 36 of the 55 "in neither" slots name — `software
+architecture` (9), `design` (5), `physics` (5), `organizational design` (4),
+`philosophy of language`, `art history`, `industrial design`, `bounded
+rationality`, `craft practice`, … They were left alone when v10 was added (so
+that change only appended rows and back-links) and resolved in a separate pass
+the same day: each slot's id was filled **in place**, raw labels unchanged.
+
+- **18 slots were new relationships.** Each got a back-link on the v10 row
+  (Software Architecture 6, Design Theory 7, Classical Mechanics 3,
+  Organizational Design 2) — the only rows that grew.
+- **18 slots already had a link through v10's own back-links.** Filling them
+  just adds a second label for the same target, which the app dedupes (see the
+  degree section). That is why duplicate-target slots went 12 → 30 while the
+  graph gained only 18 lines.
+- **Generic labels were mapped by context.** `design` → Design Theory &
+  Industrial Design; `physics` → Classical Mechanics & Electromagnetism, except
+  on Quantum Computing, where it points at *Quantum Mechanics (as physics)*
+  (v7) — the physics that row actually means.
+
+### Aliases of existing topics were resolved (67 slots)
+
+A second pass the same day filled every slot whose label names a topic that is
+already in this CSV under another phrasing: `dsp` ×10 (incl. `DSP (v5)`, `DSP
+(image processing)`), `geometry & topology` / `topology` ×6, `rhetoric &
+narrative` / `narrative (v5)` ×5, `notation systems` / `writing systems &
+notation` ×4, `psychoacoustics` ×4, `memory & mnemonics` ×3, `cryptography` ×3,
+`logic & formal semantics` ×3, people and books by short name (`borges`,
+`escher`, `xenakis`, `minsky`, `SICP (Group B)`, `GEB (Group B)`), and one-offs
+(`chemistry`, `fluid dynamics`, `epidemiology`, `graphic design`, …).
+
+- **50 new relationships, 17 second labels.** 44 back-links were appended to
+  the targets; the other 6 new relationships were three pairs that resolved
+  each other in the same pass (DSP ↔ Computer Graphics, DSP ↔ Musical
+  Acoustics, Escher ↔ GEB), so neither side needed a tail slot. Compute
+  back-links **after** all fills, or you'll append duplicates for such pairs.
+- **Suffixes are source-note pointers.** `(v5)`, `(v6)`, `(Group B)`,
+  `(below)` refer to where the topic sat in the original notes. Strip them to
+  find the target, but confirm it exists here. One judgement call:
+  `Stewart Brand (Group B)` on *Finite and Infinite Games* → *How Buildings
+  Learn* — Group B is "Specific Books & Seminal Texts" and that is Brand's only
+  entry in it.
+- **Context beats string match.** `multi-agent simulation` (on Artificial Life
+  it means MiroFish), `distributed systems` (DDIA), `generative art`
+  (Algorithmic Art & Creative Coding), `economics (energy flows)` and
+  `architecture (acoustic space)` all point into the knowledge repo and stay
+  faded. `developmental biology` sits on the Evo-Devo row itself, so resolving
+  it would be a self-link.
+
+The **13** slots still in neither are broad fields or one-offs with no single
+topic to point at: `biology`, `psychology`, `nlp`, `computer science`,
+`numerical methods`, `geology`, `education`, `life sciences`, `nanotechnology`,
+`survival skills`, `observation as method`, `all scientific domains`,
+`developmental biology`. Leave them faded unless a topic for one is added.
+
+## Adding a batch of rows (how v10 was done)
+
+v10 added 34 rows plus 214 back-links spread over 128 existing rows. What made
+that safe, and is worth repeating for the next batch:
+
+- **Author links as target ids only**, and derive each raw label from the
+  target's `name`. A label can then never disagree with the id it pairs with.
+- **Edit existing rows by byte offset, not by substring search.** A tokenizer
+  that records each field's `[start, end)` lets you splice just the
+  `connects_to_raw` / `connects_to_ids` cells (adjacent columns) from the end of
+  the file backwards. Quoting, CRLF endings, and multi-line descriptions around
+  them are untouched by construction; preserve the cell's original quoting.
+- **Verify against a backup, field by field**: every non-connection field of
+  every old row identical, every old slot still in its position, appended ids
+  all from the new batch. Then `git diff --numstat` should read exactly
+  `+(edited rows + new rows) / −(edited rows)` — 162/128 for v10.
+- **Follow the newest cohort's link style.** v8–v10 rows link only to topics
+  that exist in this dataset; the v5–v7 habit of naming broad fields (and
+  knowledge-repo topics) as unresolved labels was not continued, so v10 added
+  no faded chips.
+- The three batch-guard tests (field count, version-prefixed ids, one label per
+  version/group) plus the mutual-connection test cover the mistakes a batch
+  script is most likely to make. Run `node --test parse.test.mjs` before
+  committing.

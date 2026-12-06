@@ -43,6 +43,19 @@ function makeCSV(rows) {
   return lines.join("\n") + "\n";
 }
 
+// Records whose field count differs from the header's. parse.mjs cannot see
+// this: csvToRecords fills missing trailing fields with "" and ignores extras,
+// so a short or shifted row — e.g. one appended by a script whose header split
+// kept the CRLF header's trailing "\r" (see LEARNINGS.md) — still produces a
+// warning-free data.js with values in the wrong columns.
+function recordWidthProblems(text) {
+  const [header, ...rows] = parseCSV(text);
+  return rows.flatMap((r, i) =>
+    r.length === header.length
+      ? []
+      : [{ record: i + 1, id: r[0], got: r.length, want: header.length }]);
+}
+
 // Minimal valid topic row; override per test.
 function makeRow(overrides) {
   return {
@@ -91,6 +104,19 @@ test("parseCSV: CRLF line endings are normalized", () => {
 test("csvToRecords: maps header to keys, missing trailing fields become empty", () => {
   const recs = csvToRecords("id,name,extra\nx,Topic\n");
   assert.deepEqual(recs, [{ id: "x", name: "Topic", extra: "" }]);
+});
+
+test("recordWidthProblems: flags short and long records, passes clean ones", () => {
+  const csv =
+    "id,name,version\r\n" +            // CRLF header, LF records — like the real file
+    "v1-a,A,v1\n" +
+    "v1-b,B\n" +                       // short: a dropped trailing field
+    "v1-c,\"C, with comma\",v1\n" +    // quoted comma is one field, not two
+    "v1-d,D,v1,extra\n";               // long: a stray extra field
+  assert.deepEqual(recordWidthProblems(csv), [
+    { record: 2, id: "v1-b", got: 2, want: 3 },
+    { record: 4, id: "v1-d", got: 4, want: 3 },
+  ]);
 });
 
 test("splitPipes: empty cell, trimming, dropped empty slots", () => {
@@ -293,4 +319,45 @@ test("integration: every connection in the real CSV is mutual", async () => {
       `See "The connection graph is symmetric" in LEARNINGS.md.`
     );
   }
+});
+
+// Every record must have exactly the header's field count. The parser pads
+// short rows and ignores extra fields, so a misaligned row — the classic
+// failure when a script appends a batch of rows — would otherwise ship values
+// in the wrong columns with no warning at all.
+test("integration: every CSV record has exactly as many fields as the header", async () => {
+  const csv = await readFile(join(__dirname, "research-topics.csv"), "utf8");
+  const problems = recordWidthProblems(csv);
+  assert.deepEqual(problems, [],
+    problems.map((p) => `record ${p.record} (${p.id}): ${p.got} fields, header has ${p.want}`).join("\n") +
+    `\nSee "research-topics.csv has mixed line endings" in LEARNINGS.md.`);
+});
+
+// Ids are namespaced by version ("v10-art-history" for a v10 row). A batch
+// built by copying a neighbouring row can keep the old prefix, which reads as
+// a valid id but files the topic's identity under the wrong cohort.
+test("integration: every topic id starts with its version tag", async () => {
+  const csv = await readFile(join(__dirname, "research-topics.csv"), "utf8");
+  const { payload } = buildPayload(csvToRecords(csv));
+  const wrong = payload.topics.filter((t) => !t.id.startsWith(`${t.version}-`));
+  assert.deepEqual(wrong.map((t) => `${t.id} (version ${t.version})`), [],
+    "rename these ids to start with their version tag");
+});
+
+// Within a version, a group code must always carry the same group_label. The
+// label is load-bearing, not cosmetic: index.html derives each topic's
+// priority lane from it, and parse.mjs picks out creators for the Creators
+// view by matching "Individual Thinkers & Creators" in it. One mistyped label
+// silently moves a topic to another lane or drops a person from Creators.
+test("integration: each version's group code maps to a single group label", async () => {
+  const csv = await readFile(join(__dirname, "research-topics.csv"), "utf8");
+  const { payload } = buildPayload(csvToRecords(csv));
+  const labels = new Map(); // "v10/A" -> Set of labels
+  for (const t of payload.topics) {
+    const key = `${t.version}/${t.group}`;
+    if (!labels.has(key)) labels.set(key, new Set());
+    labels.get(key).add(t.groupLabel);
+  }
+  const mixed = [...labels].filter(([, s]) => s.size > 1).map(([k, s]) => `${k}: ${[...s].join(" | ")}`);
+  assert.deepEqual(mixed, [], "group codes with more than one label");
 });

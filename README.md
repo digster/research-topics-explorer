@@ -2,7 +2,7 @@
 
 > **Live demo:** `https://<github-username>.github.io/research-topics-explorer/` — replace `<github-username>` with the account that hosts this repo. See [Deployment](#deployment) below.
 
-A static, no-server visualization tool for exploring 204 research topics across dataset versions v5–v9. The single source of truth is `research-topics.csv`; the original markdown files (`research-topics-v5/6/7.md`, `disciplines.md`) are kept as historical reference but are no longer read by any code.
+A static, no-server visualization tool for exploring 238 research topics across dataset versions v5–v10. The single source of truth is `research-topics.csv`; the original markdown files (`research-topics-v5/6/7.md`, `disciplines.md`) are kept as historical reference but are no longer read by any code.
 
 The pipeline is **version-agnostic**: every version-dependent surface (filters, colors, stats, graph legend, roadmap overlay) derives from the versions actually present in the CSV, so adding v9/v10 rows requires no code changes — see [Adding a new version](#adding-a-new-version).
 
@@ -16,7 +16,7 @@ The visual encoding is **one accent colour per discipline** (the 10 thematic gro
 |-----------------|----------------------------------------------------------------------------------------------------|
 | Catalog         | The workhorse: searchable / sortable grid of every topic with discipline tag, figures, and link count. Left rail filters by **Version**, Discipline, Priority lane, and Progress — **drag the divider on the rail's right edge to widen it** (handy for the longer discipline names; width is remembered). **Reset filters** re-checks everything; **Unselect all** clears every box in one click so you can isolate a single facet. Sort by discipline, most connected, or A–Z. |
 | Knowledge Graph | Force-directed constellation of all topics on a dark canvas. Node size = number of connections, node colour = discipline. One line per relationship (connections are mutual, so the two directed edges are collapsed). **Labels are adaptive** — only the top hubs are labelled at the default zoom; **zoom in to progressively reveal more**, and **hover** any node (or select it) to show its label. Overlay legend doubles as a clickable version filter. |
-| Thinkers        | Key figures aggregated across topics (~794 after filtering out non-name `key_figures` tokens — years, concept terms, quoted titles). Cards feature the people who thread through 2+ topics; search reveals everyone. A "profile" link jumps to a person's own topic node when one exists. |
+| Thinkers        | Key figures aggregated across topics (~995 after filtering out non-name `key_figures` tokens — years, concept terms, quoted titles). Cards feature the people who thread through 2+ topics; search reveals everyone. A "profile" link jumps to a person's own topic node when one exists. |
 | Reader          | Focused, one-discipline-at-a-time reading layout — a reading-path rail, the current phase's topics with figures, and an "up next" preview. |
 | Hubs            | Top 30 topics by number of connections, or by cross-version/-discipline "bridge score" (carried over from the prior explorer). |
 
@@ -79,10 +79,10 @@ Output:
 
 ```
 ✓ data.js written
-  topics: 204 (v5=56, v6=32, v7=66, v8=18, v9=32)
-  edges: 1520 resolved, 263 unresolved connection slots
+  topics: 238 (v5=56, v6=32, v7=66, v8=18, v9=32, v10=34)
+  edges: 2167 resolved, 160 unresolved connection slots
   disciplines: 10
-  creators: 39
+  creators: 40
 ```
 
 The parser:
@@ -101,7 +101,7 @@ The parser has a test suite (`node:test`, no dependencies):
 node --test parse.test.mjs
 ```
 
-It covers the CSV grammar, the payload transform (including unknown future versions like v9/v10 flowing through untouched — the regression that once made new versions invisible), validation warnings, and structural invariants against the real CSV — including that **every connection is mutual**, since a one-way row parses cleanly but breaks the views that assume symmetry. A failure names each offending pair and the columns to fix. `parse.mjs` is import-safe: importing it never rewrites `data.js`; only `node parse.mjs` does.
+It covers the CSV grammar, the payload transform (including unknown future versions like v9/v10 flowing through untouched — the regression that once made new versions invisible), validation warnings, and structural invariants against the real CSV — including that **every connection is mutual**, since a one-way row parses cleanly but breaks the views that assume symmetry. A failure names each offending pair and the columns to fix. Three more guards catch the usual mistakes when appending a batch of rows: every record has exactly the header's field count (the parser silently pads a short row), every id starts with its version tag, and within a version each group code carries a single group label (lanes and the Creators view key on that label). `parse.mjs` is import-safe: importing it never rewrites `data.js`; only `node parse.mjs` does.
 
 ### Adding a new version
 
@@ -113,7 +113,9 @@ Nothing else: filters, stats, legend, badges, hub bars, and the roadmap pick the
 
 The **v9** batch follows this pattern: 32 topics in five groups — A *Disciplines & Fields*, B *Cross-Cutting Concepts & Lenses* (e.g. Scaling Laws, Recursion), C *Individual Thinkers & Creators*, D *Non-Western & Comparative Knowledge Systems*, E *Seminal Books & Texts*. Only Groups A and B carry a `likely_phase` (Roadmap overlay); people, traditions, and books stay off the roadmap like v7.
 
-About 15% of raw connection strings (263 of 1783 slots) have no resolved target — they reference broad fields ("biology", "economics", "AI agents") that have no dedicated topic in this dataset. Those still appear in the side panel as faded chips. To add or fix a connection, edit the `connects_to_ids` slot for that row in the CSV.
+The **v10** batch reuses the same five groups: 34 topics — 23 *Disciplines & Fields* (e.g. Software Architecture, Large Language Models & Transformers, Art History, Military Strategy), 3 *Lenses* (Analogy & Structure-Mapping, Goodhart's Law, Modularity & Near-Decomposability), 1 thinker (Herbert Simon), 5 non-Western knowledge systems (e.g. Polynesian Wayfinding, Andean Khipu), and 2 books (*The Structure of Scientific Revolutions*, *The Death and Life of Great American Cities*). Every v10 connection resolves to a topic in this dataset and is mirrored by a back-link on the target row (214 back-links across 128 existing rows). A follow-up pass resolved the 36 older faded chips that name a v10 topic (`software architecture`, `design`, `physics`, `organizational design`, …), adding 18 new relationships with their back-links. v10 has a hand-picked accent (`--accent-v10`, olive).
+
+About 7% of raw connection strings (160 of 2327 slots) have no resolved target. Almost all of those (147) name a topic that is already written up in the separate knowledge base ([digster/knowledge](https://github.com/digster/knowledge)) and so is deliberately absent here; the other 13 reference broad fields ("biology", "geology") with no single topic to point at. Labels that named an existing topic under another phrasing (`dsp`, `borges`, `geometry & topology`, …) have all been resolved — see LEARNINGS.md. Those still appear in the side panel as faded chips. To add or fix a connection, edit the `connects_to_ids` slot for that row in the CSV.
 
 Connections are **mutual**: every edge is stored in both directions, so a topic's row names everything that names it back. When you add a connection, **add the back-link on the target row too** — nothing derives it at runtime. Append to `connects_to_raw` *and* `connects_to_ids` together; if the target's `connects_to_ids` is shorter than its `connects_to_raw`, pad it with empty slots first or the new id will pair with the wrong label.
 
