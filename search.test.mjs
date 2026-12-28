@@ -1,5 +1,5 @@
 // search.test.mjs
-// Tests for the Catalog search in index.html.
+// Tests for the Catalog and Thinkers search in index.html.
 //
 // Run: node --test
 //
@@ -15,15 +15,15 @@ import vm from "node:vm";
 
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
 const section = html.match(/^const SEARCH_WORD = [\s\S]*?(?=^\/\* =+\n   Global state)/m)[0];
-const escapeHtmlSource = html.match(/^function escapeHtml\([\s\S]*?^\}/m)[0];
+const functionSource = (name) => html.match(new RegExp(`^function ${name}\\([\\s\\S]*?^\\}`, "m"))[0];
 
 // Load the section for a set of topics. `find(query)` returns topic names, best first.
 function load(topics) {
   const app = vm.runInNewContext(`
     const STATE = { search: "" };
-    ${escapeHtmlSource}
+    ${["escapeHtml", "looksLikePerson", "buildThinkerIndex"].map(functionSource).join("\n")}
     ${section}
-    ({ STATE, currentSearch, highlightMatches, matchContext });
+    ({ STATE, currentSearch, highlightMatches, matchContext, buildThinkerIndex, buildNameIndex, searchNames });
   `, { TOPICS: topics });
   const nameOf = new Map(topics.map(t => [t.id, t.name]));
   const search = (query) => { app.STATE.search = query; return app.currentSearch(); };
@@ -112,6 +112,14 @@ test("search: typos are forgiven, but only when nothing matches exactly", () => 
   assert.equal(app.search("xyz").scores.size, 0);                                             // too short to guess
 });
 
+test("search: a short typo must resemble the whole word, not just its beginning", () => {
+  // One edit turns "marx" into "mar", which begins all of these; only "Mars" is really close.
+  const { find } = load(["Prediction Markets", "Marshall McLuhan", "Marvin Minsky", "Mars"].map(name => topic(name)));
+  assert.deepEqual(find("marx"), ["Mars"]);
+  // Longer words are distinctive enough to forgive a typo while still typing.
+  assert.deepEqual(find("marhsa"), ["Marshall McLuhan"]);
+});
+
 test("search: a blank or punctuation-only box is no search at all", () => {
   for (const query of ["", "   ", "&", "?!"]) assert.equal(app.search(query), null);
   assert.ok(app.search("the").scores.size > 0, "filler words still work on their own");
@@ -145,6 +153,46 @@ test("search: a long description is cut around the match, on word boundaries", (
   assert.match(snippet(`${"x/".repeat(40)}needle ${"after ".repeat(30)}`), /^…<mark>needle<\/mark>/);
 });
 
+/* --- Thinkers --------------------------------------------------------------- */
+
+// `find(query)` returns the names that match, whole-name matches before partial ones.
+function loadNames(names) {
+  const index = app.buildNameIndex(names);
+  const search = (query) => app.searchNames(index, query);
+  const find = (query) => [...search(query).scores].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+  return { search, find };
+}
+const people = loadNames([
+  "Kantorovich", "Kant", "Kurt Gödel", "Lévi-Strauss", "H.L.A. Hart", "von Neumann", "Nietzsche", "Amartya Sen", "Marr",
+]);
+
+test("thinkers: names are found without accents, punctuation or the right word order", () => {
+  for (const query of ["godel", "Gödel", "KURT GODEL", "godel kurt"]) assert.deepEqual(people.find(query), ["Kurt Gödel"], query);
+  for (const query of ["levi-strauss", "levi strauss", "levistrauss"]) assert.deepEqual(people.find(query), ["Lévi-Strauss"], query);
+  assert.deepEqual(people.find("hla hart"), ["H.L.A. Hart"]);
+  assert.deepEqual(people.find("neumann"), ["von Neumann"]);
+});
+
+test("thinkers: every typed word must match, from the start of a word", () => {
+  assert.deepEqual(people.find("mar"), ["Marr"], "not the middle of 'Amartya'");
+  assert.deepEqual(people.find("kurt kant"), []);
+});
+
+test("thinkers: a name typed in full comes before longer names that start with it", () => {
+  assert.deepEqual(people.find("kant"), ["Kant", "Kantorovich"]);
+});
+
+test("thinkers: typos are forgiven, but only when nothing matches exactly", () => {
+  assert.deepEqual(people.find("nietzche"), ["Nietzsche"]);
+  assert.equal(people.search("nietzche").loose, true);
+  assert.equal(people.search("kant").loose, false);
+  assert.deepEqual(people.find("zzzz"), []);
+});
+
+test("thinkers: a blank or punctuation-only box is no search at all", () => {
+  for (const query of ["", "  ", "."]) assert.equal(people.search(query), null);
+});
+
 /* --- Promises over the real dataset ----------------------------------------- */
 
 const sandbox = { window: {} };
@@ -152,6 +200,10 @@ vm.runInNewContext(readFileSync(new URL("./data.js", import.meta.url), "utf8"), 
 const topics = Array.from(sandbox.window.RESEARCH_DATA.topics);   // a host array, so deepEqual can compare
 const real = load(topics);
 const titles = topics.map(t => t.name);
+
+// The way people type: no accents, no punctuation, no capitals.
+const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").replace(/&/g, "and")
+  .replace(/[.'’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
 
 // Titles that do not come first when searched for in the form `typed(title)`.
 const notFirst = (typed) => titles
@@ -163,7 +215,16 @@ test("search: every topic comes first when its exact title is typed", () => {
 });
 
 test("search: every topic comes first when its title is typed plainly", () => {
-  const plain = (title) => title.normalize("NFD").replace(/\p{M}/gu, "").replace(/&/g, "and")
-    .replace(/[.'’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
   assert.deepEqual(notFirst(plain), []);
+});
+
+test("thinkers: everyone can be found by typing their name plainly", () => {
+  const names = Array.from(real.buildThinkerIndex(topics).keys());
+  const { search } = loadNames(names);
+  const missing = names.filter(name => {
+    const found = search(plain(name));
+    return found.loose || !found.scores.has(name);
+  });
+  assert.ok(names.length > 0);
+  assert.deepEqual(missing, []);
 });
