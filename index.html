@@ -334,7 +334,7 @@ body.col-resizing { cursor: col-resize; user-select: none; }
 }
 .cat-toolbar .count { font: 12px var(--sans); color: var(--ink-dim); }
 .cat-toolbar .count b { color: var(--ink); font-weight: 600; }
-.sorts { display: flex; gap: 6px; }
+.sorts { display: flex; flex-wrap: wrap; gap: 6px; }
 .sorts button {
   background: transparent; border: 1px solid var(--line-2); color: var(--ink-dim);
   font: 11.5px var(--sans); padding: 5px 11px; border-radius: 99px; cursor: pointer;
@@ -357,6 +357,8 @@ body.col-resizing { cursor: col-resize; user-select: none; }
 .topic-card .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .topic-card .name { font: 500 15px/1.28 var(--serif); color: var(--ink); }
 .topic-card .figures { font: italic 12px/1.5 var(--sans); color: var(--ink-dim); }
+.topic-card .context { font: 12px/1.5 var(--sans); color: var(--ink-dim); }
+.topic-card mark { background: var(--accent-soft); color: var(--ink); border-radius: 3px; padding: 0 1px; }
 .topic-card .meta {
   margin-top: auto; display: flex; align-items: center; gap: 12px;
   font: 10.5px var(--mono); color: var(--ink-faint);
@@ -747,6 +749,197 @@ function creatorNodeFor(person) {
 }
 
 /* =============================================================================
+   Catalog search — ranked word matching
+   Everything down to searchTopics() is DOM-free, so search.test.mjs can run it.
+
+   - Words, not substrings: a typed word matches the start of a word, so "art"
+     finds "Art" and "Artificial" but not "particular". Word order is ignored and
+     every typed word must match somewhere in the topic.
+   - Accents, case, "&" / "and" and punctuation never matter: "godel" finds
+     "Gödel", "mc escher" finds "M.C. Escher".
+   - Results are scored by where the words matched (SEARCH_FIELDS), so a topic
+     beats the topics that merely mention it.
+   - Only when nothing matches does a second, loose pass allow typos and
+     mid-word matches. Exact searches therefore never pick up fuzzy noise.
+   ============================================================================= */
+// One word: dotted initials ("M.C."), or letters/digits with inner apostrophes.
+const SEARCH_WORD = /(?:\p{L}\.){2,}|[\p{L}\p{N}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu;
+const SEARCH_STOPWORDS = new Set(["a", "an", "and", "as", "for", "in", "of", "on", "or", "the", "to"]);
+// Points for a whole-word match in each field; weaker matches earn a fraction.
+const SEARCH_FIELDS = [["name", 100], ["aliases", 60], ["figures", 40], ["description", 10]];
+
+const foldWord = (w) => w.normalize("NFD").replace(/[\p{M}.'’]/gu, "").toLowerCase();
+const searchWords = (text) => (text.match(SEARCH_WORD) || []).map(foldWord);
+// Rough singular. Only ever compared with another stem, so "physic" is harmless.
+const stemWord = (w) => (w.length > 3 ? w.replace(/ies$/, "y").replace(/s$/, "") : w);
+// Drop filler words, unless the text is nothing but filler.
+function keyWords(text) {
+  const words = searchWords(text);
+  const kept = words.filter(w => !SEARCH_STOPWORDS.has(w));
+  return kept.length ? kept : words;
+}
+const searchKey = (text) => keyWords(text).join(" ");
+
+// Edits (insert, delete, replace, swap neighbours) needed to turn `token` into
+// `word` or any beginning of it, so a typo is forgiven while still typing.
+function typoDistance(token, word) {
+  let beforePrev = [];
+  let prev = Array.from({ length: word.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= token.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= word.length; j++) {
+      const replaced = prev[j - 1] + (token[i - 1] === word[j - 1] ? 0 : 1);
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, replaced);
+      const swapped = i > 1 && j > 1 && token[i - 1] === word[j - 2] && token[i - 2] === word[j - 1];
+      if (swapped) row[j] = Math.min(row[j], beforePrev[j - 2] + 1);
+    }
+    beforePrev = prev;
+    prev = row;
+  }
+  return Math.min(...prev);
+}
+
+// How well one indexed word answers one typed word: 0 (no match) to 1 (same word).
+function wordMatch(word, token, loose = false) {
+  if (word === token) return 1;
+  if (stemWord(word) === stemWord(token)) return 0.95;
+  if (word.startsWith(token)) return 0.6 * token.length / word.length;   // "ai" is barely "airports"
+  if (!loose || token.length < 4) return 0;
+  if (word.includes(token)) return 0.5;
+  if (word[0] !== token[0]) return 0;                 // typos rarely hit the first letter
+  const typos = typoDistance(token, word);
+  return typos <= (token.length >= 8 ? 2 : 1) ? 0.5 - typos * 0.15 : 0;
+}
+
+// Aliases come from the data: the labels other topics' connections use for this
+// one ("AI" -> Machine Learning). Two spellings are derived from the name itself:
+// initials ("LLM") and closed-up hyphens ("evodevo").
+function buildSearchIndex(topics) {
+  const labels = new Map(topics.map(t => [t.id, new Set()]));
+  for (const t of topics) {
+    for (const c of t.connections) {
+      // "(v5)", "(Group B)" and "(below)" point into the source notes; not part of the label.
+      labels.get(c.targetId)?.add(c.raw.replace(/\s*\((?:v\d+|group [a-z]|below)\)$/i, ""));
+    }
+  }
+  const unique = (texts) => [...new Set(texts.flatMap(searchWords))];
+  return new Map(topics.map(t => {
+    const linkedAs = [...labels.get(t.id)];
+    const initials = t.name.split(/[&,:()\/—]/)
+      .map(part => keyWords(part).map(w => w[0]).join(""))
+      .filter(letters => letters.length >= 3);
+    return [t.id, {
+      name: searchWords(t.name),
+      aliases: unique([...linkedAs, ...initials, t.name.replace(/-/g, "")]),
+      figures: unique(t.keyFigures),
+      description: unique([t.description]),
+      linkedAs,
+      // Filler-free text, for matching the query as a phrase.
+      nameKey: searchKey(t.name),
+      aliasKeys: new Set(linkedAs.map(searchKey)),
+      figuresKey: t.keyFigures.map(searchKey).join(" | "),
+      descriptionKey: searchKey(t.description),
+    }];
+  }));
+}
+
+// 0 = not a match. Otherwise the best field per typed word, plus bonuses for
+// matching as a phrase and for covering more of the title.
+function scoreEntry(entry, tokens, key, loose) {
+  let score = 0;
+  for (const token of tokens) {
+    let best = 0;
+    for (const [field, points] of SEARCH_FIELDS) {
+      if (points <= best) break;                      // later fields can't beat this
+      const allowLoose = loose && field !== "description";
+      for (const word of entry[field]) best = Math.max(best, points * wordMatch(word, token, allowLoose));
+    }
+    if (!best) return 0;
+    score += best;
+  }
+
+  const hasPhrase = (text) => ` ${text}`.includes(` ${key}`);
+  if (entry.nameKey === key) score += 1000;           // the exact title always wins
+  else if (entry.nameKey.startsWith(key)) score += 40;
+  else if (hasPhrase(entry.nameKey)) score += 20;
+  if (entry.aliasKeys.has(key)) score += 50;
+  if (tokens.length > 1) {
+    if (hasPhrase(entry.figuresKey)) score += 10;
+    if (hasPhrase(entry.descriptionKey)) score += 3;
+  }
+  const nameWords = entry.nameKey.split(" ");
+  const covered = tokens.filter(token => nameWords.some(w => wordMatch(w, token))).length;
+  return score + 20 * covered / nameWords.length;
+}
+
+// -> { tokens, scores: Map(topicId -> score), loose }, or null for a blank query.
+function searchTopics(index, query) {
+  const tokens = [...new Set(keyWords(query))];
+  if (!tokens.length) return null;
+  const key = searchKey(query);
+  const pass = (loose) => {
+    const scores = new Map();
+    for (const [id, entry] of index) {
+      const score = scoreEntry(entry, tokens, key, loose);
+      if (score) scores.set(id, score);
+    }
+    return { tokens, scores, loose };
+  };
+  const strict = pass(false);
+  return strict.scores.size ? strict : pass(true);
+}
+
+// The live search. isTopicVisible() asks once per topic, so remember the last
+// answer; the index itself is only built when someone first searches.
+let searchIndex = null;
+let lastSearch = { query: "", result: null };
+function currentSearch() {
+  if (lastSearch.query !== STATE.search) {
+    searchIndex ??= buildSearchIndex(TOPICS);
+    lastSearch = { query: STATE.search, result: searchTopics(searchIndex, STATE.search) };
+  }
+  return lastSearch.result;
+}
+
+// Escape `text` for HTML, wrapping the words that match the search in <mark>.
+function highlightMatches(text, search) {
+  if (!search) return escapeHtml(text);
+  let html = "", from = 0;
+  for (const m of text.matchAll(SEARCH_WORD)) {
+    if (!search.tokens.some(token => wordMatch(foldWord(m[0]), token, search.loose))) continue;
+    html += escapeHtml(text.slice(from, m.index)) + `<mark>${escapeHtml(m[0])}</mark>`;
+    from = m.index + m[0].length;
+  }
+  return html + escapeHtml(text.slice(from));
+}
+
+// Why a card is listed, when the text already on it (`shown`) doesn't say: the
+// label other topics use for it, or the passage of the description that matched.
+function matchContext(t, shown, search) {
+  const shownWords = searchWords(shown);
+  const missing = search.tokens.filter(token => !shownWords.some(w => wordMatch(w, token, search.loose)));
+  if (!missing.length) return "";
+
+  const label = searchIndex.get(t.id).linkedAs.find(l => {
+    const words = searchWords(l);
+    return missing.every(token => words.some(w => wordMatch(w, token, search.loose)));
+  });
+  if (label) return `linked as “${highlightMatches(label, search)}”`;
+
+  const text = t.description.replace(/[*_`]/g, "");   // drop markdown emphasis
+  let best = 0, at = -1;
+  for (const m of text.matchAll(SEARCH_WORD)) {
+    const quality = Math.max(...missing.map(token => wordMatch(foldWord(m[0]), token)));
+    if (quality > best) { best = quality; at = m.index; }
+  }
+  if (at < 0) return "";
+  // Cut a window around the best word, on word boundaries.
+  const start = at <= 50 ? 0 : Math.min(at, text.indexOf(" ", at - 50) + 1);
+  const end = at + 80 >= text.length ? text.length : text.lastIndexOf(" ", at + 80);
+  return `${start ? "…" : ""}${highlightMatches(text.slice(start, end), search)}${end < text.length ? "…" : ""}`;
+}
+
+/* =============================================================================
    Global state + persistence
    ============================================================================= */
 const MARKED_KEY = "rte:markedTopics";
@@ -805,7 +998,8 @@ function makeRailResizer(handle, container, railEl, cssVar, storageKey) {
 const STATE = {
   view: "catalog",
   selectedId: null,
-  search: "",
+  search: "",                 // raw text of the Catalog search box
+  bestMatch: true,            // while searching: rank by relevance instead of cardsSort
   thinkerQuery: "",
   // Each filter group's Set holds exactly the checked boxes. The default is a full Set
   // (everything checked); an empty Set means "no constraint" (that facet shows all). So
@@ -834,11 +1028,8 @@ function isTopicVisible(t) {
     const p = STATE.markedIds.has(t.id) ? "done" : "toread";
     if (!STATE.progress.has(p)) return false;
   }
-  if (STATE.search) {
-    const hay = `${t.name} ${t.keyFigures.join(" ")} ${t.description}`.toLowerCase();
-    if (!hay.includes(STATE.search)) return false;
-  }
-  return true;
+  const search = currentSearch();
+  return !search || search.scores.has(t.id);
 }
 function visibleTopics() { return TOPICS.filter(isTopicVisible); }
 
@@ -1007,6 +1198,7 @@ function buildCatalogChrome(root) {
       <div class="cat-toolbar">
         <div class="count" id="cat-count"></div>
         <div class="sorts" id="cat-sorts">
+          <button data-sort="relevance">best match</button>
           <button data-sort="discipline">by discipline</button>
           <button data-sort="connected">most connected</button>
           <button data-sort="az">A–Z</button>
@@ -1017,7 +1209,11 @@ function buildCatalogChrome(root) {
   `;
 
   // Search (results-only re-render keeps the caret alive while typing).
-  el("cat-search").addEventListener("input", e => { STATE.search = e.target.value.trim().toLowerCase(); renderCatalogResults(); });
+  el("cat-search").addEventListener("input", e => {
+    setSearch(e.target.value);
+    renderCatalogResults();
+    root.querySelector(".cat-results").scrollTop = 0;    // the best match is at the top
+  });
 
   // Version checkboxes (shared filter).
   const fv = el("f-version");
@@ -1078,14 +1274,16 @@ function buildCatalogChrome(root) {
 
   el("cat-sorts").addEventListener("click", e => {
     const b = e.target.closest("button[data-sort]"); if (!b) return;
-    STATE.cardsSort = b.dataset.sort; renderCatalogResults();
+    STATE.bestMatch = b.dataset.sort === "relevance";
+    if (!STATE.bestMatch) STATE.cardsSort = b.dataset.sort;
+    renderCatalogResults();
   });
   // Reset = restore the defaults (every box checked) and clear the search text.
   el("cat-reset").addEventListener("click", () => {
     STATE.versions = new Set(ALL_VERSIONS);
     STATE.disciplines = new Set(DISCIPLINES.map(d => d.phase));
     STATE.lanes = new Set(LANES); STATE.progress = new Set(["toread", "done"]);
-    STATE.search = ""; el("cat-search").value = "";
+    setSearch(""); el("cat-search").value = "";
     syncCatalogRail(); renderCatalogResults();
   });
   // Unselect all = empty every group so no facet constrains the results. The boxes clear
@@ -1099,6 +1297,13 @@ function buildCatalogChrome(root) {
 
   // Drag-to-resize the filter rail (width restored + persisted inside the helper).
   makeRailResizer(el("cat-resizer"), el("catalog"), root.querySelector(".cat-rail"), "--cat-rail-w", CAT_RAIL_KEY);
+}
+
+// Every new search starts ranked by best match. Picking another sort lasts until
+// the box is cleared; the sort used for browsing is kept separately.
+function setSearch(text) {
+  STATE.search = text;
+  if (!currentSearch()) STATE.bestMatch = true;
 }
 
 // Reflect STATE into the rail's checkboxes (handles version toggles made from
@@ -1117,37 +1322,59 @@ function renderCatalogResults() {
   if (el("prog-cnt-done")) el("prog-cnt-done").textContent = done;
   if (el("prog-cnt-toread")) el("prog-cnt-toread").textContent = toread;
 
+  const search = currentSearch();
+  const sort = search && STATE.bestMatch ? "relevance" : STATE.cardsSort;
   const visible = visibleTopics();
   const sorted = [...visible].sort((a, b) => {
-    switch (STATE.cardsSort) {
+    switch (sort) {
+      case "relevance":  return search.scores.get(b.id) - search.scores.get(a.id)
+                             || DEGREE.get(b.id) - DEGREE.get(a.id) || a.name.localeCompare(b.name);
       case "connected":  return DEGREE.get(b.id) - DEGREE.get(a.id) || a.name.localeCompare(b.name);
       case "az":         return a.name.localeCompare(b.name);
       default:           // by discipline phase, then name
         return (discOf(a.id).phase || 99) - (discOf(b.id).phase || 99) || a.name.localeCompare(b.name);
     }
   });
-  document.querySelectorAll("#cat-sorts button").forEach(b => b.classList.toggle("active", b.dataset.sort === STATE.cardsSort));
-  el("cat-count").innerHTML = `showing <b>${sorted.length}</b> of ${TOPICS.length}`;
+  document.querySelectorAll("#cat-sorts button").forEach(b => {
+    b.classList.toggle("active", b.dataset.sort === sort);
+    if (b.dataset.sort === "relevance") b.hidden = !search;    // meaningless without a query
+  });
+  // Matches the filters are hiding, so a missing title is never a mystery.
+  const hidden = search ? search.scores.size - sorted.length : 0;
+  el("cat-count").innerHTML = (search?.loose && sorted.length
+    ? `no exact match · showing <b>${sorted.length}</b> similar`
+    : `showing <b>${sorted.length}</b> of ${TOPICS.length}`)
+    + (hidden ? ` · ${hidden} hidden by filters` : "");
 
   const grid = el("cat-grid");
   grid.innerHTML = "";
-  if (!sorted.length) { grid.innerHTML = `<div class="empty-note">No topics match the current filters.</div>`; return; }
+  if (!sorted.length) {
+    const note = search && !hidden ? "No topics match this search." : "No topics match the current filters.";
+    grid.innerHTML = `<div class="empty-note">${note}</div>`;
+    return;
+  }
 
   for (const t of sorted) {
     const d = discOf(t.id);
     const isMarked = STATE.markedIds.has(t.id);
+    // Cards show four figures; while searching, bring the ones that matched forward.
+    const matched = (f) => searchWords(f).some(w => search.tokens.some(token => wordMatch(w, token, search.loose)));
+    const figures = search ? [...t.keyFigures].sort((a, b) => matched(b) - matched(a)) : t.keyFigures;
+    const figuresLine = figures.slice(0, 4).join(", ");
+    const context = search ? matchContext(t, `${t.name} ${figuresLine}`, search) : "";
     const excerpt = t.pitch ? t.pitch : ((t.description.split(/(?<=\.)\s/)[0] || "").slice(0, 150));
     const card = document.createElement("div");
     card.className = "topic-card" + (isMarked ? " marked" : "");
     card.style.borderLeftColor = d.color;
     card.innerHTML = `
       <div class="top">
-        <span class="name">${escapeHtml(t.name)}</span>
+        <span class="name">${highlightMatches(t.name, search)}</span>
         <button type="button" class="mark-toggle${isMarked ? " on" : ""}"
                 aria-pressed="${isMarked}" title="${isMarked ? "Mark as to read" : "Mark as done"}">&#10003;</button>
       </div>
       ${d.phase ? `<div><span class="disc-tag" style="background:${discTint(d.color)}; color:${discInk(d.color)};">${escapeHtml(d.name)}</span></div>` : ""}
-      ${t.keyFigures.length ? `<div class="figures">${escapeHtml(t.keyFigures.slice(0, 4).join(", "))}${t.keyFigures.length > 4 ? "…" : ""}</div>` : ""}
+      ${figures.length ? `<div class="figures">${highlightMatches(figuresLine, search)}${figures.length > 4 ? "…" : ""}</div>` : ""}
+      ${context ? `<div class="context">${context}</div>` : ""}
       <div class="meta">
         <span>${t.version}</span><span>${escapeHtml(LANE_OF.get(t.id))}</span>
         <span class="links">${DEGREE.get(t.id)} links</span>
