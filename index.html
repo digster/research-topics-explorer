@@ -6,6 +6,28 @@
 <title>The Vault — Research Vault</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
+<script>
+/* Theme — resolved here, in a blocking <head> script, so <html data-theme> is
+   set before the first paint. Doing it in the main script at the end of <body>
+   would flash the light palette while data.js (~1 MB) loads.
+
+   An explicit choice (the header toggle) is saved and always wins. Until one is
+   made, the app follows the OS setting, live. */
+const THEME_KEY = "rte:theme";
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function savedTheme() {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    return t === "dark" || t === "light" ? t : null;    // ignore junk values
+  } catch { return null; }                              // storage blocked
+}
+function applyTheme() {
+  document.documentElement.dataset.theme = savedTheme() ?? (systemDark.matches ? "dark" : "light");
+}
+applyTheme();
+</script>
+
 <style>
 /* =============================================================================
    The Vault — light-editorial redesign of the Research Topics Explorer.
@@ -14,7 +36,11 @@
    Visual system: a warm "paper" canvas with serif display type, a terracotta
    ink accent, and ONE accent colour per discipline (the primary visual
    encoding). Dataset version drops to a small secondary badge. The Knowledge
-   Graph is the only surface on a dark canvas — force graphs read best on dark.
+   Graph sits on a dark canvas in both themes — force graphs read best on dark.
+
+   Theming: :root holds the light palette and :root[data-theme="dark"] overrides
+   it. Rules below must use tokens, never literal colours, or they will not
+   follow the theme (theme.test.mjs enforces this).
 
    The prior six-view explorer is preserved verbatim at index.v0.html.
    ============================================================================= */
@@ -32,8 +58,14 @@
   --line-2:      #cdbf9f;   /* stronger borders / hover */
   --accent:      #a8442e;   /* terracotta editorial accent */
   --accent-soft: #f0ddd4;   /* accent tint */
+  --header-bg:   color-mix(in srgb, var(--paper) 70%, #fff 8%);
+  --rail-bg:     color-mix(in srgb, var(--paper) 60%, #fff 6%);
+  --grid-dot:    rgba(42, 37, 33, 0.045);   /* notebook dot texture */
+  --shadow-card:  0 6px 16px rgba(42, 37, 33, 0.06);
+  --shadow-panel: -14px 0 36px rgba(42, 37, 33, 0.12);
+  --disc-ink-mix: 80%;      /* share of discipline colour in tag text; rest is --ink */
 
-  /* Dark canvas tokens — used only by the Knowledge Graph view. */
+  /* Dark canvas tokens — used only by the Knowledge Graph view, in both themes. */
   --graph-bg:    #15171c;
   --graph-line:  #39414f;
   --graph-text:  #aab2bf;
@@ -62,6 +94,36 @@
   --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
   --sans:  -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
   --mono:  ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  color-scheme: light;      /* native checkboxes, search clear button, scrollbars */
+}
+
+/* Dark theme — the same warm hues inverted ("lamplit paper") rather than neutral
+   grey. Surfaces get lighter as they rise, since shadows barely register on dark.
+   Discipline and version accents are shared by both themes; only the text mixed
+   from them is lightened, via --disc-ink-mix. */
+:root[data-theme="dark"] {
+  --paper:       #1b1815;
+  --paper-2:     #2b2620;
+  --card:        #25211c;
+  --card-2:      #2f2a23;
+  --ink:         #ebe3d3;
+  --ink-dim:     #b8ad98;
+  --ink-faint:   #968b75;
+  --line:        #38322a;
+  --line-2:      #4e463b;
+  --accent:      #e08b6c;
+  --accent-soft: #47291f;
+  --header-bg:   #211d19;
+  --rail-bg:     #1f1b18;
+  --grid-dot:    rgba(235, 227, 211, 0.035);
+  --shadow-card:  0 6px 16px rgba(0, 0, 0, 0.30);
+  --shadow-panel: -14px 0 36px rgba(0, 0, 0, 0.45);
+  --disc-ink-mix: 55%;
+  --marked-bg:     rgba(120, 170, 130, 0.16);
+  --marked-ink:    #a9d3b5;
+
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -76,7 +138,7 @@ body {
 /* Faint dot grid — quiet "research notebook" texture, flat (no gradients). */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(42,37,33,0.045) 1px, transparent 1px);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -94,7 +156,7 @@ button { font-family: inherit; }
 /* ---------- Header ---------- */
 header {
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper) 70%, #fff 8%);
+  background: var(--header-bg);
   padding: 14px 26px 0;
 }
 .head-top {
@@ -121,6 +183,22 @@ header {
 }
 .progress .meter i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 200ms; }
 
+.head-actions { display: flex; align-items: center; gap: 18px; }
+.theme-toggle {
+  flex-shrink: 0; width: 34px; height: 34px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid var(--line-2); border-radius: var(--radius);
+  color: var(--ink-dim); cursor: pointer;
+  transition: color 120ms, border-color 120ms;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink-faint); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 17px; height: 17px; }
+/* Show the icon of the theme a click switches to. */
+.theme-toggle .i-sun,
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+
 /* Tabs */
 nav.tabs { display: flex; gap: 2px; margin-top: 12px; }
 nav.tabs button {
@@ -137,6 +215,18 @@ nav.tabs button .n { font: 11px var(--mono); color: var(--ink-faint); }
 nav.tabs button:hover { color: var(--ink); }
 nav.tabs button.active { color: var(--ink); font-weight: 500; border-bottom-color: var(--accent); }
 nav.tabs button.active .n { color: var(--accent); }
+
+/* Narrow screens: the tab row is wider than a phone and would stretch the whole
+   page, pushing the theme toggle off-screen. Pin the page to the viewport and
+   let the tabs scroll sideways instead. */
+@media (max-width: 640px) {
+  #app { grid-template-columns: minmax(0, 1fr); }
+  .head-actions { gap: 12px; }
+  .progress .nums { white-space: nowrap; }
+  .progress .meter { width: 100%; }
+  nav.tabs { overflow-x: auto; scrollbar-width: none; }
+  nav.tabs button { flex-shrink: 0; white-space: nowrap; margin-bottom: 0; }
+}
 
 /* ---------- Main view container ---------- */
 main {
@@ -202,7 +292,7 @@ input[type="search"]:focus, input[type="text"]:focus {
   height: 100%; overflow: auto;
   border-right: 1px solid var(--line);
   padding: 20px 16px 40px;
-  background: color-mix(in srgb, var(--paper) 60%, #fff 6%);
+  background: var(--rail-bg);
 }
 .cat-results { height: 100%; overflow: auto; padding: 18px 24px 60px; }
 
@@ -263,7 +353,7 @@ body.col-resizing { cursor: col-resize; user-select: none; }
   display: flex; flex-direction: column; gap: 8px; min-height: 118px;
   transition: border-color 110ms, transform 110ms, box-shadow 110ms;
 }
-.topic-card:hover { border-color: var(--line-2); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(42,37,33,0.06); }
+.topic-card:hover { border-color: var(--line-2); transform: translateY(-1px); box-shadow: var(--shadow-card); }
 .topic-card .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .topic-card .name { font: 500 15px/1.28 var(--serif); color: var(--ink); }
 .topic-card .figures { font: italic 12px/1.5 var(--sans); color: var(--ink-dim); }
@@ -362,7 +452,7 @@ body.col-resizing { cursor: col-resize; user-select: none; }
 #reader.active { display: grid; grid-template-columns: var(--reader-rail-w) 6px minmax(0, 1fr) 250px; overflow: hidden; }
 .reader-rail { height: 100%; overflow: auto; border-right: 1px solid var(--line); padding: 24px 18px 40px; }
 .reader-main { height: 100%; overflow: auto; padding: 30px 40px 80px; }
-.reader-aside { height: 100%; overflow: auto; border-left: 1px solid var(--line); padding: 26px 20px 40px; background: color-mix(in srgb, var(--paper) 60%, #fff 6%); }
+.reader-aside { height: 100%; overflow: auto; border-left: 1px solid var(--line); padding: 26px 20px 40px; background: var(--rail-bg); }
 
 .reader-rail .rail-title, .reader-aside .aside-title {
   font: 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
@@ -456,7 +546,7 @@ body.col-resizing { cursor: col-resize; user-select: none; }
   overflow: auto; padding: 22px 24px 60px;
   transform: translateX(103%); transition: transform 220ms ease;
 }
-.panel.open { transform: none; box-shadow: -14px 0 36px rgba(42,37,33,0.12); }
+.panel.open { transform: none; box-shadow: var(--shadow-panel); }
 .panel .close {
   position: absolute; top: 16px; right: 16px;
   background: transparent; border: 1px solid var(--line-2); color: var(--ink-dim);
@@ -498,9 +588,15 @@ body.col-resizing { cursor: col-resize; user-select: none; }
   <header>
     <div class="head-top">
       <div class="brand">The <em>Vault</em><span class="tagline" id="tagline"></span></div>
-      <div class="progress">
-        <div class="nums" id="progress-nums"></div>
-        <div class="meter"><i id="progress-bar"></i></div>
+      <div class="head-actions">
+        <div class="progress">
+          <div class="nums" id="progress-nums"></div>
+          <div class="meter"><i id="progress-bar"></i></div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
       </div>
     </div>
     <nav class="tabs" id="tabs">
@@ -572,9 +668,10 @@ const DISCIPLINE_COLORS = {
 };
 const DISC_FALLBACK = "#8a7d63";
 function discColor(phase) { return DISCIPLINE_COLORS[phase] || DISC_FALLBACK; }
-// Soft tint + dark ink derived from a discipline colour, for tag chips.
+// Soft tint + readable ink derived from a discipline colour, for tag chips. Both
+// resolve through CSS tokens, so chips already on screen follow a theme switch.
 const discTint = (c) => `color-mix(in srgb, ${c} 15%, var(--card))`;
-const discInk  = (c) => `color-mix(in srgb, ${c} 80%, var(--ink))`;
+const discInk  = (c) => `color-mix(in srgb, ${c} var(--disc-ink-mix), var(--ink))`;
 
 // topic.id -> { phase, name, color }. Each topic sits in exactly one discipline.
 const DISCIPLINE_OF = new Map();
@@ -670,8 +767,10 @@ const READER_RAIL_KEY = "rte:readerRailW";
 function makeRailResizer(handle, container, railEl, cssVar, storageKey) {
   if (!handle || !container || !railEl) return;
 
-  // Restore a previously chosen width.
-  const saved = parseFloat(localStorage.getItem(storageKey) || "");
+  // Restore a previously chosen width. Guarded because this runs mid-render: if
+  // storage is blocked, a throw here would leave the whole view empty.
+  let saved = NaN;
+  try { saved = parseFloat(localStorage.getItem(storageKey) || ""); } catch { /* storage blocked: default width */ }
   if (!Number.isNaN(saved)) container.style.setProperty(cssVar, saved + "px");
 
   // Keep the rail usable and never let the content column collapse.
@@ -758,6 +857,30 @@ function updateProgressMeter() {
   el("progress-nums").innerHTML = `<b>${done}</b> done · <b>${total}</b> total`;
   el("progress-bar").style.width = `${total ? (done / total * 100).toFixed(1) : 0}%`;
 }
+
+/* =============================================================================
+   Theme toggle (resolution + storage helpers live in the <head> script)
+   Colours are pure CSS tokens, so switching never re-renders a view — the graph
+   keeps its layout and the lists keep their scroll position.
+   ============================================================================= */
+function syncThemeToggle() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  const btn = el("theme-toggle");
+  btn.setAttribute("aria-pressed", String(dark));
+  btn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+}
+el("theme-toggle").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;        // applies even if saving fails
+  try { localStorage.setItem(THEME_KEY, next); } catch { /* private mode */ }
+  syncThemeToggle();
+});
+// Follow the OS while no explicit choice is saved.
+systemDark.addEventListener("change", () => {
+  if (savedTheme()) return;
+  applyTheme();
+  syncThemeToggle();
+});
 
 /* =============================================================================
    Tabs / view switching
@@ -1440,6 +1563,7 @@ window.addEventListener("resize", () => { if (STATE.view === "graph") renderGrap
    ============================================================================= */
 el("tagline").textContent = `Research Vault · ${TOPICS.length} topics · ${DISCIPLINES.length} disciplines`;
 updateProgressMeter();
+syncThemeToggle();
 readHash();
 setView(STATE.view);
 if (STATE.selectedId) renderPanel();

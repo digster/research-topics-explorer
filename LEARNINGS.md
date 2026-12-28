@@ -130,6 +130,25 @@ verifying in-browser, clear the search (and `STATE.selectedId`, which
 re-highlights and dims the graph on render) before concluding a view is
 broken.
 
+## Theme colours: use tokens, and mix inside CSS
+
+Colours computed in JS and written inline (`discTint` / `discInk`) only follow
+a theme switch if they resolve through `var(--…)`. A hex value computed at
+render time would stay stuck until the next re-render, and switching themes
+deliberately does not re-render.
+
+## One unguarded `localStorage` read can blank a view
+
+Views build their HTML and wire it up in one pass, so an exception halfway
+leaves the rest unrendered. With site data blocked, touching `localStorage`
+throws, and restoring a saved rail width once emptied both the Catalog and the
+Reader. Wrap reads as well as writes.
+
+To reproduce it in Playwright, set `cookies: 2` under
+`profile.default_content_setting_values` in the profile's `Preferences` and
+launch the **full** Chromium; the headless shell ignores that setting. Check
+that `localStorage` really throws before trusting the result.
+
 ## Faded chips are mostly not gaps — this dataset is the backlog for `digster/knowledge`
 
 The topics here are the ones **not yet written up** in the knowledge base
