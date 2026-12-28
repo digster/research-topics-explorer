@@ -130,6 +130,13 @@ verifying in-browser, clear the search (and `STATE.selectedId`, which
 re-highlights and dims the graph on render) before concluding a view is
 broken.
 
+## Theme colours: use tokens, and mix inside CSS
+
+Colours computed in JS and written inline (`discTint` / `discInk`) only follow
+a theme switch if they resolve through `var(--…)`. A hex value computed at
+render time would stay stuck until the next re-render, and switching themes
+deliberately does not re-render.
+
 ## Faded chips are mostly not gaps — this dataset is the backlog for `digster/knowledge`
 
 The topics here are the ones **not yet written up** in the knowledge base

@@ -36,8 +36,8 @@ research-topics.csv ──(node parse.mjs)──► data.js ──(<script src>)
   Jekyll out of the way).
 - **`index.html`** — the current app, "The Vault": CSS + five views (Catalog,
   Knowledge Graph, Thinkers, Reader, Hubs) + a shared slide-over detail panel,
-  in a light-editorial theme. No framework; d3@7 and marked@13 come from
-  jsdelivr CDN.
+  in an editorial theme with light and dark palettes. No framework; d3@7 and
+  marked@13 come from jsdelivr CDN.
 - **`index.v0.html`** — the previous app: six views (Graph, Roadmap, Cards,
   Hubs, Disciplines, Creators) on a dark theme. Kept verbatim and reads the
   same `data.js`; both share the `rte:markedTopics` localStorage key. A redesign
@@ -110,6 +110,26 @@ Searchable views (Catalog, Thinkers) build their chrome once (guarded by a
 `data-built` flag) and only re-render the results container, so the search caret
 survives typing.
 
+## Theming (`index.html`)
+
+Two palettes, one set of rules. `:root` holds the light tokens and
+`:root[data-theme="dark"]` overrides them; every rule below reads tokens, so
+switching is a single attribute change on `<html>` and **never re-renders a
+view** (the graph keeps its layout, lists keep their scroll position).
+
+- **Resolution runs in a blocking `<head>` script**, before the stylesheet.
+  The main script sits after `data.js` (~1 MB), so resolving there would flash
+  the light palette. Order: saved `localStorage["rte:theme"]`, then
+  `prefers-color-scheme`. The OS setting is followed live until a choice is
+  saved.
+- **Discipline and version accents are shared by both themes.** Only text mixed
+  from them changes: `discInk()` reads `--disc-ink-mix` (80% light, 55% dark),
+  because the light mix falls to about 3.3:1 on dark cards.
+- **The graph is dark in both themes**, so `.force-graph` / `.graph-overlay`
+  may keep literal colours. The only other exception is the white tick on
+  `.mark-toggle.on`; `theme.test.mjs` fails on any other literal colour, and on
+  a light token with no dark counterpart.
+
 ## Per-view semantics worth knowing
 
 - **Roadmap** — v5 topics anchor the 10 phase columns via their firm
@@ -166,7 +186,7 @@ survives typing.
 ## Workflows
 
 ```sh
-node --test parse.test.mjs   # parser tests (node:test, no deps, no package.json)
+node --test                  # parser + theme tests (node:test, no deps, no package.json)
 node parse.mjs               # CSV → data.js (prints per-version counts + ⚠ warnings)
 open index.html              # run the app — file:// works; data ships as JS, not fetched CSV
 ```
