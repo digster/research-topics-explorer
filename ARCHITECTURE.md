@@ -110,7 +110,7 @@ Searchable views (Catalog, Thinkers) build their chrome once (guarded by a
 `data-built` flag) and only re-render the results container, so the search caret
 survives typing.
 
-## Catalog search (`index.html`)
+## Search (`index.html`)
 
 `searchTopics(index, query)` returns `{ tokens, scores, loose }`: a score per
 matching topic, or `null` for a blank box. Two consumers read it through
@@ -137,6 +137,13 @@ Why it is built this way:
 - **Loose matching is a second pass**, run only when the strict one finds
   nothing, so typo tolerance never adds noise to a search that works.
 - The index is built on the first search (~25 ms); a query then takes 2–6 ms.
+
+The Thinkers box shares the word matching and the strict-then-loose passes
+(`searchEntries()`), but not the field scoring: `searchNames()` only separates
+names typed in full from partial matches, and ties keep the view's own order
+(most topics first). It searches **all** thinkers and then drops those outside
+the visible topics, so a name hidden by the filters is reported as hidden
+instead of being "corrected" to someone else.
 
 ## Theming (`index.html`)
 

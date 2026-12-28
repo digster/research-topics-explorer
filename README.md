@@ -37,6 +37,8 @@ The Catalog search box looks through topic names, key figures, descriptions, and
 
 The search also narrows the other views, as the filters do.
 
+The **Thinkers** search box follows the same rules for people's names: `godel`, `hla hart` and `nietzche` all find the right person. Names you type in full come first, so `kant` puts Kant before Kantorovich. Many key figures are listed by surname only, so search for `turing` rather than `alan turing`.
+
 ### Mark topics as worked on
 
 Each card in the **Catalog** view has a small `✓` toggle. Click it to mark the topic as **Done** (worked on); the card picks up a soft sage wash and the header progress meter (`X done · total`) ticks up. The same wash mirrors on the matching row in **Reader**, so your progress reads at a glance. State is persisted in `localStorage` under the key `rte:markedTopics` (a JSON array of topic ids), shared with `index.v0.html` — clearing site data resets it.
@@ -120,7 +122,7 @@ node --test
 
 `theme.test.mjs` covers dark mode: which theme the page starts in, that both palettes define the same colour tokens, that no CSS rule outside the graph hardcodes a colour, and that dark text meets WCAG AA contrast.
 
-`search.test.mjs` covers the Catalog search: ranking, matching rules, typo fallback and highlighting on a small sample, plus two checks over the real data — every topic must come first when its title is typed exactly, and when it is typed without accents or punctuation.
+`search.test.mjs` covers the Catalog and Thinkers search: ranking, matching rules, typo fallback and highlighting on small samples, plus checks over the real data — every topic must come first when its title is typed exactly or without accents and punctuation, and every thinker must be found by their plainly typed name.
 
 `storage.test.mjs` checks that the app still renders when the browser blocks `localStorage` (progress, sidebar widths and theme then last only until reload).
 
@@ -153,7 +155,7 @@ research-topics-explorer/
 ├── parse.test.mjs            # parser test suite
 ├── theme.test.mjs            # light/dark theme test suite
 ├── storage.test.mjs          # blocked-localStorage test suite
-├── search.test.mjs           # Catalog search test suite — node --test runs all four
+├── search.test.mjs           # Catalog + Thinkers search test suite — node --test runs all four
 ├── data.js                   # generated, sets window.RESEARCH_DATA
 ├── index.html                # current single-file app — "The Vault" (5 views, light + dark themes)
 ├── index.v0.html             # previous single-file explorer (6 views) — kept, reads the same data.js

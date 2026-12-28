@@ -141,6 +141,11 @@ Descriptions are dense prose that name-drops other topics, so a plain
   title search needs ranking, not just filtering.
 - Names carry accents and punctuation nobody types (`Pāṇini`, `M.C. Escher`,
   `Goodhart's Law`). Compare folded words, never raw strings.
+- Typo tolerance on short words is noise. Letting a typo match the *beginning*
+  of a word made `marx` find 28 topics and 26 people (anything starting "mar").
+  Under 6 letters, compare against the whole word only.
+- Key figures are often surnames only ("Turing", "Wiener"), so a full name like
+  `alan turing` finds nobody. That is the data, not the search.
 - When tuning weights, run `search.test.mjs`: it checks every real title.
 - In tests, arrays built inside `vm` fail `deepEqual` with "same structure but
   not reference-equal". Copy them with `Array.from` / spread first.
