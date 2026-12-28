@@ -94,7 +94,7 @@ to keep the data pipeline (and `data.js`) untouched:
   topics into `person → [topicId]` for the Thinkers view, so the version filter
   narrows it. A `looksLikePerson()` display-time filter drops the ~104
   non-name tokens `key_figures` also carries (publication years, all-lowercase
-  concept terms, quoted titles) — leaving ~995 people; cards feature the 56 who
+  concept terms, quoted titles) — leaving ~1060 people; cards feature the 61 who
   thread through 2+ topics. The filter is Thinkers-only: the Catalog cards and
   detail panel still show each topic's `key_figures` verbatim.
 
@@ -189,8 +189,8 @@ view** (the graph keeps its layout, lists keep their scroll position).
 - **Graph link dedup** — `renderGraph` collapses `EDGES` to one line per
   unordered pair. Without it the symmetric data draws every relationship twice,
   stacking strokes (heavier than a single edge) and making `forceLink` apply
-  its pull once per copy, which contracts the deliberately loose layout. 2167
-  directed edges → 1060 drawn lines (as of the 2026-12-06 alias-resolve pass).
+  its pull once per copy, which contracts the deliberately loose layout. 2483
+  directed edges → 1218 drawn lines (as of v11, 2026-12-28).
 - **Marked as worked on** — a binary toggle writes ids into
   `localStorage["rte:markedTopics"]` (Catalog cards in `index.html`; Cards view
   in `index.v0.html`), and the sage wash mirrors read-only elsewhere (Reader in
@@ -245,13 +245,14 @@ panel's single "Connects to" list, the Hubs "Connections" ranking, and the
 graph's degree-based node sizing. That test names each offending pair and the
 exact columns to append to, because the fix is always the same.
 
-Three more integration tests guard batch additions, again because the parser
+Four more integration tests guard batch additions, again because the parser
 cannot see the failure: every record must have exactly the header's field
 count (`csvToRecords` pads a short row with empty strings and ignores extras,
 so a misaligned append ships values in the wrong columns), every id must start
-with its version tag, and within a version each group code must carry a single
+with its version tag, within a version each group code must carry a single
 `group_label` (it drives `laneOf()` in `index.html` and the Creators filter in
-`parse.mjs`).
+`parse.mjs`), and no unresolved connection may carry the exact name of a topic
+that exists (it would render as a dead chip beside the real topic).
 
 ## Conventions that differ from the obvious
 
