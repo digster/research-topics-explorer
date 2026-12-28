@@ -99,13 +99,15 @@ The parser:
 
 ### Tests
 
-Two suites (`node:test`, no dependencies):
+Three suites (`node:test`, no dependencies):
 
 ```sh
 node --test
 ```
 
 `theme.test.mjs` covers dark mode: which theme the page starts in, that both palettes define the same colour tokens, that no CSS rule outside the graph hardcodes a colour, and that dark text meets WCAG AA contrast.
+
+`storage.test.mjs` checks that the app still renders when the browser blocks `localStorage` (progress, sidebar widths and theme then last only until reload).
 
 `parse.test.mjs` covers the parser. It checks the CSV grammar, the payload transform (including unknown future versions like v9/v10 flowing through untouched — the regression that once made new versions invisible), validation warnings, and structural invariants against the real CSV — including that **every connection is mutual**, since a one-way row parses cleanly but breaks the views that assume symmetry. A failure names each offending pair and the columns to fix. Three more guards catch the usual mistakes when appending a batch of rows: every record has exactly the header's field count (the parser silently pads a short row), every id starts with its version tag, and within a version each group code carries a single group label (lanes and the Creators view key on that label). `parse.mjs` is import-safe: importing it never rewrites `data.js`; only `node parse.mjs` does.
 
@@ -134,7 +136,8 @@ research-topics-explorer/
 ├── research-topics.csv       # source of truth (topics, connections, disciplines)
 ├── parse.mjs                 # Node parser: research-topics.csv → data.js (import-safe)
 ├── parse.test.mjs            # parser test suite
-├── theme.test.mjs            # light/dark theme test suite — node --test runs both
+├── theme.test.mjs            # light/dark theme test suite
+├── storage.test.mjs          # blocked-localStorage test suite — node --test runs all three
 ├── data.js                   # generated, sets window.RESEARCH_DATA
 ├── index.html                # current single-file app — "The Vault" (5 views, light + dark themes)
 ├── index.v0.html             # previous single-file explorer (6 views) — kept, reads the same data.js

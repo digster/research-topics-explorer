@@ -173,6 +173,10 @@ view** (the graph keeps its layout, lists keep their scroll position).
   a `.dragging` class (not pointer capture). The Reader chrome is rebuilt every
   render, so its resizer is re-wired each `renderReader()`; the helper re-applies
   the saved width each time.
+- **Storage is optional** — every `localStorage` read and write sits in its own
+  `try`, because blocked site data makes even touching it throw. The app then
+  works normally but forgets state on reload. `storage.test.mjs` fails on any
+  unguarded access.
 - **Adaptive graph labels** — to keep the Knowledge Graph readable, every node
   owns a (hidden) `<text>` whose visibility is gated by `node.labelMinK`, a
   per-render threshold from a degree ranking: the top `BASE_LABELS` (12) hubs
@@ -186,7 +190,7 @@ view** (the graph keeps its layout, lists keep their scroll position).
 ## Workflows
 
 ```sh
-node --test                  # parser + theme tests (node:test, no deps, no package.json)
+node --test                  # parser, theme + storage tests (node:test, no deps, no package.json)
 node parse.mjs               # CSV → data.js (prints per-version counts + ⚠ warnings)
 open index.html              # run the app — file:// works; data ships as JS, not fetched CSV
 ```

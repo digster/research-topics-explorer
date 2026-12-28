@@ -98,3 +98,6 @@
 
 > Add a dark mode toggle.
 > *(Added a sun / moon button to the header of `index.html`. Follows the OS setting until clicked, then saves the choice in `localStorage["rte:theme"]`. Dark palette is a `:root[data-theme="dark"]` token override; hardcoded light colours became tokens, and the theme is resolved in a `<head>` script so there is no flash. On screens up to 640px the tab row now scrolls sideways, because it pushed the toggle off-screen. New `theme.test.mjs` (9 tests; suite 34/34). Verified in Chromium: all views, persistence, OS changes, keyboard, 360–640px widths; light mode pixel-identical to before on desktop. `index.v0.html` untouched. Docs: README, ARCHITECTURE, LEARNINGS, memory.)*
+
+> Do this task here: "Fix empty Catalog when localStorage is blocked"
+> *(`makeRailResizer()` in `index.html` read the saved sidebar width without a try/catch, so with site data blocked it threw mid-render and left both the Catalog and the Reader empty. Guarded the read, falling back to the default width; it was the only unguarded access. New `storage.test.mjs` (3 tests, failing before the fix; suite 37/37). Verified in Chromium with site data really blocked: 0 -> 238 cards, 0 -> 7 Reader rows, no errors. Docs: README, ARCHITECTURE, LEARNINGS, memory.)*

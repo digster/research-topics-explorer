@@ -767,8 +767,10 @@ const READER_RAIL_KEY = "rte:readerRailW";
 function makeRailResizer(handle, container, railEl, cssVar, storageKey) {
   if (!handle || !container || !railEl) return;
 
-  // Restore a previously chosen width.
-  const saved = parseFloat(localStorage.getItem(storageKey) || "");
+  // Restore a previously chosen width. Guarded because this runs mid-render: if
+  // storage is blocked, a throw here would leave the whole view empty.
+  let saved = NaN;
+  try { saved = parseFloat(localStorage.getItem(storageKey) || ""); } catch { /* storage blocked: default width */ }
   if (!Number.isNaN(saved)) container.style.setProperty(cssVar, saved + "px");
 
   // Keep the rail usable and never let the content column collapse.
