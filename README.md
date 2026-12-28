@@ -14,7 +14,7 @@ The visual encoding is **one accent colour per discipline** (the 10 thematic gro
 
 | View            | What it shows                                                                                      |
 |-----------------|----------------------------------------------------------------------------------------------------|
-| Catalog         | The workhorse: searchable / sortable grid of every topic with discipline tag, figures, and link count. Left rail filters by **Version**, Discipline, Priority lane, and Progress — **drag the divider on the rail's right edge to widen it** (handy for the longer discipline names; width is remembered). **Reset filters** re-checks everything; **Unselect all** clears every box in one click so you can isolate a single facet. Sort by discipline, most connected, or A–Z. |
+| Catalog         | The workhorse: searchable / sortable grid of every topic with discipline tag, figures, and link count. Left rail filters by **Version**, Discipline, Priority lane, and Progress — **drag the divider on the rail's right edge to widen it** (handy for the longer discipline names; width is remembered). **Reset filters** re-checks everything; **Unselect all** clears every box in one click so you can isolate a single facet. Sort by discipline, most connected, or A–Z; a search ranks by **best match** (see [Search](#search)). |
 | Knowledge Graph | Force-directed constellation of all topics on a dark canvas. Node size = number of connections, node colour = discipline. One line per relationship (connections are mutual, so the two directed edges are collapsed). **Labels are adaptive** — only the top hubs are labelled at the default zoom; **zoom in to progressively reveal more**, and **hover** any node (or select it) to show its label. Overlay legend doubles as a clickable version filter. |
 | Thinkers        | Key figures aggregated across topics (~995 after filtering out non-name `key_figures` tokens — years, concept terms, quoted titles). Cards feature the people who thread through 2+ topics; search reveals everyone. A "profile" link jumps to a person's own topic node when one exists. |
 | Reader          | Focused, one-discipline-at-a-time reading layout — a reading-path rail, the current phase's topics with figures, and an "up next" preview. |
@@ -23,6 +23,21 @@ The visual encoding is **one accent colour per discipline** (the 10 thematic gro
 The slide-over side panel renders the selected topic's full markdown description, key figures, outgoing connections, and incoming references — every chip is clickable to navigate. Press <kbd>Esc</kbd> or the ✕ to close it.
 
 Priority lanes (Start here / Foundations / Deep dives / Niche & emerging / Thinkers & texts) and per-topic discipline colours are **derived at boot** in `index.html` from `groupLabel` and the `disciplines` groupings respectively — no data-pipeline change.
+
+### Search
+
+The Catalog search box looks through topic names, key figures, descriptions, and the short names other topics link with.
+
+- **The topic itself comes first**, ahead of topics that only mention it. While you search, results are sorted by **best match**; you can still pick another sort, and your usual one returns when the box is cleared.
+- **Type it plainly.** Accents, case, punctuation and "&" / "and" don't matter (`godel`, `mc escher`, `goodharts law`), and neither does word order. Every word you type has to match.
+- **Words match from their start**, so `art` finds "Art" and "Artificial" but not "particular".
+- **Short names work**: initials (`llm`) and the labels used in other topics' connections (`ai`, `hci`, `geb`).
+- **Typos are forgiven**, but only when nothing matches exactly. The count then reads "no exact match · showing N similar".
+- Matching words are highlighted, and a card quotes the passage that matched when the match isn't already visible on it. If your filters are hiding matches, the count says how many.
+
+The search also narrows the other views, as the filters do.
+
+The **Thinkers** search box follows the same rules for people's names: `godel`, `hla hart` and `nietzche` all find the right person. Names you type in full come first, so `kant` puts Kant before Kantorovich. Many key figures are listed by surname only, so search for `turing` rather than `alan turing`.
 
 ### Mark topics as worked on
 
@@ -99,13 +114,15 @@ The parser:
 
 ### Tests
 
-Three suites (`node:test`, no dependencies):
+Four suites (`node:test`, no dependencies):
 
 ```sh
 node --test
 ```
 
 `theme.test.mjs` covers dark mode: which theme the page starts in, that both palettes define the same colour tokens, that no CSS rule outside the graph hardcodes a colour, and that dark text meets WCAG AA contrast.
+
+`search.test.mjs` covers the Catalog and Thinkers search: ranking, matching rules, typo fallback and highlighting on small samples, plus checks over the real data — every topic must come first when its title is typed exactly or without accents and punctuation, and every thinker must be found by their plainly typed name.
 
 `storage.test.mjs` checks that the app still renders when the browser blocks `localStorage` (progress, sidebar widths and theme then last only until reload).
 
@@ -137,7 +154,8 @@ research-topics-explorer/
 ├── parse.mjs                 # Node parser: research-topics.csv → data.js (import-safe)
 ├── parse.test.mjs            # parser test suite
 ├── theme.test.mjs            # light/dark theme test suite
-├── storage.test.mjs          # blocked-localStorage test suite — node --test runs all three
+├── storage.test.mjs          # blocked-localStorage test suite
+├── search.test.mjs           # Catalog + Thinkers search test suite — node --test runs all four
 ├── data.js                   # generated, sets window.RESEARCH_DATA
 ├── index.html                # current single-file app — "The Vault" (5 views, light + dark themes)
 ├── index.v0.html             # previous single-file explorer (6 views) — kept, reads the same data.js
@@ -175,7 +193,7 @@ Views are `catalog` · `graph` · `thinkers` · `reader` · `hubs`. Reload-safe 
 - **Scroll** to zoom the graph; **freeze layout** locks the simulation
 - **Hover** a graph node to reveal its label; **zoom in** reveals more labels (top hubs are always shown)
 - **Drag the divider** on the right edge of the Catalog / Reader left rail to resize it (width is persisted)
-- **Search** matches topic names, key figures, and description text
+- **Search** ranks by best match across names, key figures, descriptions and short names — see [Search](#search)
 - Filter checkboxes (version / discipline / priority lane / progress) are **faceted** — an unchecked group imposes no constraint, so they compose with one another and with search. **Reset filters** re-checks everything; **Unselect all** empties every box so a single facet can be isolated in one click
 
 ## Known limitations
