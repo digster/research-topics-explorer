@@ -6,7 +6,7 @@ editing the data pipeline.
 ## `research-topics.csv` has mixed line endings
 
 The **header row and almost every v5–v8 record are CRLF-terminated**
-(`…,source_date\r\n`), while the **v9 and v10 records end with a bare `\n`**
+(`…,source_date\r\n`), while the **v9 to v11 records end with a bare `\n`**
 (as does the file's final record). Corrected 2026-12-06: this note used to say
 most records were LF; it is the other way round, about 172 CRLF lines to the
 LF-terminated recent cohorts.
@@ -95,9 +95,8 @@ neighbours against the visible set.
 every relationship is drawn **twice**: the stacked strokes read heavier than a
 single edge, and `d3.forceLink` applies its pull once per copy, contracting the
 layout that was deliberately loosened (distance 110, strength 0.3) to spread
-the hub cluster. After the two chip-resolve passes, 2167 directed edges →
-**1060** drawn lines (2056 → 1013 after the first pass, 2002 → 995 when v10 was
-added, 1520 → 754 before v10).
+the hub cluster. As of v11, 2483 directed edges → **1218** drawn lines (2167 →
+1060 before v11, 2002 → 995 when v10 was added, 1520 → 754 before v10).
 
 Note the dedup also absorbs the 47 duplicate-target slots, which is why the
 line count is `(edges − 47) / 2` rather than `edges / 2`. To check a change,
@@ -169,9 +168,14 @@ To reproduce it in Playwright, set `cookies: 2` under
 launch the **full** Chromium; the headless shell ignores that setting. Check
 that `localStorage` really throws before trusting the result.
 
-## Faded chips are mostly not gaps — this dataset is the backlog for `digster/knowledge`
+## Faded chips are mostly not gaps — most name topics in `digster/knowledge`
 
-The topics here are the ones **not yet written up** in the knowledge base
+> **Updated 2026-12-28.** This dataset is no longer purely the backlog: the user
+> asked for ten written-up topics to be added as v11 (see "Ten knowledge-base
+> topics were added as v11" below). **53** slots stay faded: 40 knowledge-repo
+> pointers + 13 broad fields. The counts below are the 2026-12-06 record.
+
+The topics here were the ones **not yet written up** in the knowledge base
 (<https://github.com/digster/knowledge>, the rendered mirror of the Obsidian
 `knowledge` folder). Topics that already live there were deliberately left out
 of this dataset (the v6 source note says so outright), but connection labels
@@ -184,9 +188,10 @@ bucket is empty (see the two subsections below). The 147 vs 143 is a
 re-measure label by label in context, not new data.
 
 - **143 point into the knowledge repo** — `architecture`, `evolution`,
-  `economics`, `theory of computation`, `filmmaking`, `music theory`,
-  `probability`, `relativity`, `christopher alexander`, `ddia`, … These are
-  finished work, not gaps. Do not propose them as new topics.
+  `economics`, … (now v11 topics), and `christopher alexander`, `ddia`,
+  `greek philosophy`, `information retrieval`, … (still faded). The latter are
+  finished work, not gaps. Don't propose them as new topics; add one only if
+  the user asks for it.
 - **65 name a topic that already exists in this CSV** under another label
   (`dsp`, `cryptography`, `psychoacoustics`, `borges`, …). A curation fix:
   fill the `connects_to_ids` slot and add the back-link. *Done — 67 slots on
@@ -250,8 +255,8 @@ notation` ×4, `psychoacoustics` ×4, `memory & mnemonics` ×3, `cryptography` �
 - **Context beats string match.** `multi-agent simulation` (on Artificial Life
   it means MiroFish), `distributed systems` (DDIA), `generative art`
   (Algorithmic Art & Creative Coding), `economics (energy flows)` and
-  `architecture (acoustic space)` all point into the knowledge repo and stay
-  faded. `developmental biology` sits on the Evo-Devo row itself, so resolving
+  `architecture (acoustic space)` all point into the knowledge repo and stayed
+  faded. The last three resolve to v11 topics since 2026-12-28. `developmental biology` sits on the Evo-Devo row itself, so resolving
   it would be a self-link.
 
 The **13** slots still in neither are broad fields or one-offs with no single
@@ -259,6 +264,24 @@ topic to point at: `biology`, `psychology`, `nlp`, `computer science`,
 `numerical methods`, `geology`, `education`, `life sciences`, `nanotechnology`,
 `survival skills`, `observation as method`, `all scientific domains`,
 `developmental biology`. Leave them faded unless a topic for one is added.
+
+### Ten knowledge-base topics were added as v11 (107 slots)
+
+At the user's request, Algorithmic Art & Creative Coding, Architecture,
+Economics, Evolution, Filmmaking Techniques, Genetic Algorithms & Genetic
+Programming, Music Theory, Probability, Relativity and Theory of Computation
+were added even though the knowledge repo covers them.
+
+- **When a new topic already has faded chips, fill those slots in place.**
+  Appending a back-link instead would show the topic twice on that row, once
+  live and once dead. The test *"no unresolved connection names an existing
+  topic"* catches exact names; aliases such as `computation theory` → Theory of
+  Computation, `generative art` → Algorithmic Art and `filmmaking` → Filmmaking
+  Techniques still need a look by eye.
+- **A filled chip is a relationship, so the new row must link back.** That is
+  why Architecture arrives with 29 links and Economics and Evolution with 22.
+- 107 slots filled, 48 back-links appended, 115 existing rows edited. Rows that
+  only needed a fill did not grow.
 
 ## Adding a batch of rows (how v10 was done)
 
@@ -280,7 +303,7 @@ that safe, and is worth repeating for the next batch:
   that exist in this dataset; the v5–v7 habit of naming broad fields (and
   knowledge-repo topics) as unresolved labels was not continued, so v10 added
   no faded chips.
-- The three batch-guard tests (field count, version-prefixed ids, one label per
-  version/group) plus the mutual-connection test cover the mistakes a batch
+- The four batch-guard tests (field count, version-prefixed ids, one label per
+  version/group, no faded chip naming an existing topic) plus the mutual-connection test cover the mistakes a batch
   script is most likely to make. Run `node --test parse.test.mjs` before
   committing.
