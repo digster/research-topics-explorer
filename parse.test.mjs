@@ -361,3 +361,19 @@ test("integration: each version's group code maps to a single group label", asyn
   const mixed = [...labels].filter(([, s]) => s.size > 1).map(([k, s]) => `${k}: ${[...s].join(" | ")}`);
   assert.deepEqual(mixed, [], "group codes with more than one label");
 });
+
+// A faded chip marks a connection with no topic to open. Once a topic with
+// that very name exists the chip is wrong, not merely unresolved: it renders
+// as a dead label beside a real topic. Easy to miss when adding rows, because
+// older rows may already name the new topic. Only exact names (ignoring case)
+// are checked; looser aliases need judgement, see LEARNINGS.md.
+test("integration: no unresolved connection names an existing topic", async () => {
+  const csv = await readFile(join(__dirname, "research-topics.csv"), "utf8");
+  const { payload } = buildPayload(csvToRecords(csv));
+  const idByName = new Map(payload.topics.map((t) => [t.name.toLowerCase(), t.id]));
+  const missed = payload.topics.flatMap((t) => t.connections
+    .filter((c) => !c.targetId && idByName.has(c.raw.toLowerCase()))
+    .map((c) => `${t.id}: "${c.raw}" should resolve to ${idByName.get(c.raw.toLowerCase())}`));
+  assert.deepEqual(missed, [],
+    "fill these connects_to_ids slots in place, and add the back-link on the target row");
+});

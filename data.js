@@ -2,20 +2,21 @@
 // Regenerate with: node parse.mjs
 window.RESEARCH_DATA = {
   "stats": {
-    "topicsTotal": 238,
+    "topicsTotal": 248,
     "byVersion": {
       "v5": 56,
       "v6": 32,
       "v7": 66,
       "v8": 18,
       "v9": 32,
-      "v10": 34
+      "v10": 34,
+      "v11": 10
     },
-    "edges": 2167,
-    "unresolvedConnections": 160,
+    "edges": 2483,
+    "unresolvedConnections": 53,
     "disciplines": 10,
     "unresolvedDisciplines": 0,
-    "generatedAt": "2026-12-06T22:12:47.047Z"
+    "generatedAt": "2026-12-28T23:23:44.150Z"
   },
   "topics": [
     {
@@ -53,7 +54,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "AI",
@@ -140,8 +141,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-military-strategy-sun-tzu-clausewitz-boyd"
         }
       ],
-      "inDegree": 23,
-      "outDegree": 23
+      "inDegree": 24,
+      "outDegree": 24
     },
     {
       "id": "v5-information-theory",
@@ -234,10 +235,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Andean Khipu",
           "targetId": "v10-andean-khipu"
+        },
+        {
+          "raw": "Probability",
+          "targetId": "v11-probability"
         }
       ],
-      "inDegree": 16,
-      "outDegree": 18
+      "inDegree": 17,
+      "outDegree": 19
     },
     {
       "id": "v5-complex-systems-and-chaos-theory",
@@ -415,10 +420,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Systems Thinking & System Dynamics",
           "targetId": "v5-systems-thinking-and-system-dynamics"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
         }
       ],
-      "inDegree": 39,
-      "outDegree": 39
+      "inDegree": 40,
+      "outDegree": 40
     },
     {
       "id": "v5-network-science-and-graph-theory",
@@ -670,7 +679,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "complexity science",
@@ -733,8 +742,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-modularity-and-near-decomposability"
         }
       ],
-      "inDegree": 17,
-      "outDegree": 17
+      "inDegree": 18,
+      "outDegree": 18
     },
     {
       "id": "v5-causal-inference-and-causal-models",
@@ -780,7 +789,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "neuroscience",
@@ -801,10 +810,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Intelligence Analysis",
           "targetId": "v10-intelligence-analysis"
+        },
+        {
+          "raw": "Probability",
+          "targetId": "v11-probability"
         }
       ],
-      "inDegree": 9,
-      "outDegree": 10
+      "inDegree": 11,
+      "outDegree": 12
     },
     {
       "id": "v5-category-theory-and-abstract-algebra",
@@ -1074,10 +1087,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Probabilistic Programming & Graphical Models",
           "targetId": "v6-probabilistic-programming-and-graphical-models"
+        },
+        {
+          "raw": "Music Theory",
+          "targetId": "v11-music-theory"
         }
       ],
-      "inDegree": 40,
-      "outDegree": 41
+      "inDegree": 41,
+      "outDegree": 42
     },
     {
       "id": "v5-distributed-cognition-and-the-extended-mind",
@@ -1201,7 +1218,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "robotics",
@@ -1244,8 +1261,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-polynesian-wayfinding"
         }
       ],
-      "inDegree": 12,
-      "outDegree": 13
+      "inDegree": 13,
+      "outDegree": 14
     },
     {
       "id": "v5-artificial-life-and-self-organization",
@@ -1276,11 +1293,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "genetic algorithms",
-          "targetId": null
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
         },
         {
           "raw": "evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "multi-agent simulation",
@@ -1341,10 +1358,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Humberto Maturana & Francisco Varela",
           "targetId": "v9-maturana-and-varela"
+        },
+        {
+          "raw": "Algorithmic Art & Creative Coding",
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         }
       ],
-      "inDegree": 15,
-      "outDegree": 15
+      "inDegree": 18,
+      "outDegree": 18
     },
     {
       "id": "v5-collective-intelligence-and-coordination-systems",
@@ -1463,10 +1484,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Social Psychology",
           "targetId": "v10-social-psychology"
+        },
+        {
+          "raw": "Economics",
+          "targetId": "v11-economics"
         }
       ],
-      "inDegree": 22,
-      "outDegree": 23
+      "inDegree": 23,
+      "outDegree": 24
     },
     {
       "id": "v5-semiotics-structuralism-and-the-science-of-signs",
@@ -1504,11 +1529,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "filmmaking",
-          "targetId": null
+          "targetId": "v11-filmmaking-techniques"
         },
         {
           "raw": "music theory",
-          "targetId": null
+          "targetId": "v11-music-theory"
         },
         {
           "raw": "NLP",
@@ -1611,8 +1636,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-propaganda-and-persuasion"
         }
       ],
-      "inDegree": 26,
-      "outDegree": 28
+      "inDegree": 28,
+      "outDegree": 30
     },
     {
       "id": "v5-philosophy-of-mathematics",
@@ -1646,7 +1671,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "computation theory",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "epistemology",
@@ -1681,8 +1706,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-philosophy-of-language"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 10
+      "inDegree": 11,
+      "outDegree": 11
     },
     {
       "id": "v5-phenomenology-and-embodied-experience",
@@ -1714,7 +1739,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "HCI",
@@ -1781,8 +1806,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-tacit-knowledge-and-expertise"
         }
       ],
-      "inDegree": 18,
-      "outDegree": 18
+      "inDegree": 19,
+      "outDegree": 19
     },
     {
       "id": "v5-philosophy-of-mind-and-consciousness",
@@ -2122,10 +2147,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "The Structure of Scientific Revolutions",
           "targetId": "v10-the-structure-of-scientific-revolutions"
+        },
+        {
+          "raw": "Probability",
+          "targetId": "v11-probability"
         }
       ],
-      "inDegree": 19,
-      "outDegree": 19
+      "inDegree": 20,
+      "outDegree": 20
     },
     {
       "id": "v5-history-and-philosophy-of-science",
@@ -2257,7 +2286,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "history of computing",
@@ -2378,10 +2407,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Polynesian Wayfinding",
           "targetId": "v10-polynesian-wayfinding"
+        },
+        {
+          "raw": "Evolution",
+          "targetId": "v11-evolution"
         }
       ],
-      "inDegree": 31,
-      "outDegree": 31
+      "inDegree": 33,
+      "outDegree": 33
     },
     {
       "id": "v5-aesthetics-and-philosophy-of-art",
@@ -2416,11 +2449,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "filmmaking",
-          "targetId": null
+          "targetId": "v11-filmmaking-techniques"
         },
         {
           "raw": "generative music",
@@ -2485,10 +2518,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Art History",
           "targetId": "v10-art-history"
+        },
+        {
+          "raw": "Algorithmic Art & Creative Coding",
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         }
       ],
-      "inDegree": 18,
-      "outDegree": 18
+      "inDegree": 21,
+      "outDegree": 21
     },
     {
       "id": "v5-media-theory-and-philosophy-of-technology",
@@ -2665,10 +2702,18 @@ window.RESEARCH_DATA = {
         {
           "raw": "Constructed Languages",
           "targetId": "v10-constructed-languages"
+        },
+        {
+          "raw": "Music Theory",
+          "targetId": "v11-music-theory"
+        },
+        {
+          "raw": "Theory of Computation",
+          "targetId": "v11-theory-of-computation"
         }
       ],
-      "inDegree": 17,
-      "outDegree": 16
+      "inDegree": 19,
+      "outDegree": 18
     },
     {
       "id": "v5-logic-formal-semantics-and-model-theory",
@@ -2786,10 +2831,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Formal Verification & Model Checking",
           "targetId": "v6-formal-verification-and-model-checking"
+        },
+        {
+          "raw": "Theory of Computation",
+          "targetId": "v11-theory-of-computation"
         }
       ],
-      "inDegree": 22,
-      "outDegree": 24
+      "inDegree": 23,
+      "outDegree": 25
     },
     {
       "id": "v5-rhetoric-narrative-theory-and-story-systems",
@@ -2815,7 +2864,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Filmmaking",
-          "targetId": null
+          "targetId": "v11-filmmaking-techniques"
         },
         {
           "raw": "semiotics",
@@ -2827,7 +2876,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "AI",
@@ -2874,8 +2923,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-italo-calvino"
         }
       ],
-      "inDegree": 13,
-      "outDegree": 13
+      "inDegree": 15,
+      "outDegree": 15
     },
     {
       "id": "v5-writing-systems-notation-and-symbolic-representation",
@@ -2913,11 +2962,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "music theory",
-          "targetId": null
+          "targetId": "v11-music-theory"
         },
         {
           "raw": "computation theory",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "cognitive science",
@@ -3000,8 +3049,8 @@ window.RESEARCH_DATA = {
           "targetId": "v6-memory-mnemonic-systems-and-externalized-knowledge"
         }
       ],
-      "inDegree": 23,
-      "outDegree": 23
+      "inDegree": 25,
+      "outDegree": 25
     },
     {
       "id": "v5-history-of-computing-and-the-personal-computer-revolution",
@@ -3079,10 +3128,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Electronics & the Semiconductor",
           "targetId": "v10-electronics-and-the-semiconductor"
+        },
+        {
+          "raw": "Theory of Computation",
+          "targetId": "v11-theory-of-computation"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 12
+      "inDegree": 12,
+      "outDegree": 13
     },
     {
       "id": "v5-generative-music-and-algorithmic-composition",
@@ -3160,10 +3213,18 @@ window.RESEARCH_DATA = {
         {
           "raw": "The Science of Creativity",
           "targetId": "v10-the-science-of-creativity"
+        },
+        {
+          "raw": "Algorithmic Art & Creative Coding",
+          "targetId": "v11-algorithmic-art-and-creative-coding"
+        },
+        {
+          "raw": "Music Theory",
+          "targetId": "v11-music-theory"
         }
       ],
-      "inDegree": 13,
-      "outDegree": 14
+      "inDegree": 15,
+      "outDegree": 16
     },
     {
       "id": "v5-typography-and-graphic-design-history",
@@ -3189,7 +3250,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "semiotics",
@@ -3201,7 +3262,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "algorithmic art",
-          "targetId": null
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         },
         {
           "raw": "cognitive science",
@@ -3240,8 +3301,8 @@ window.RESEARCH_DATA = {
           "targetId": "v5-cartography-and-data-visualization"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 11
+      "inDegree": 13,
+      "outDegree": 13
     },
     {
       "id": "v5-photography-and-optics",
@@ -3267,7 +3328,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Filmmaking",
-          "targetId": null
+          "targetId": "v11-filmmaking-techniques"
         },
         {
           "raw": "DSP (image processing)",
@@ -3302,8 +3363,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-science-of-the-islamic-golden-age"
         }
       ],
-      "inDegree": 9,
-      "outDegree": 8
+      "inDegree": 10,
+      "outDegree": 9
     },
     {
       "id": "v5-color-science-and-theory",
@@ -3354,10 +3415,18 @@ window.RESEARCH_DATA = {
         {
           "raw": "Art History",
           "targetId": "v10-art-history"
+        },
+        {
+          "raw": "Algorithmic Art & Creative Coding",
+          "targetId": "v11-algorithmic-art-and-creative-coding"
+        },
+        {
+          "raw": "Filmmaking Techniques",
+          "targetId": "v11-filmmaking-techniques"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 7
+      "inDegree": 8,
+      "outDegree": 9
     },
     {
       "id": "v5-cartography-and-data-visualization",
@@ -3387,7 +3456,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "information retrieval",
@@ -3434,8 +3503,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-aboriginal-songlines"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 11
+      "inDegree": 12,
+      "outDegree": 12
     },
     {
       "id": "v5-human-computer-interaction-and-interface-design",
@@ -3606,7 +3675,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "algorithmic art",
-          "targetId": null
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         },
         {
           "raw": "AI",
@@ -3645,8 +3714,8 @@ window.RESEARCH_DATA = {
           "targetId": "v5-pattern-languages-design-methods-and-morphological-analysis"
         }
       ],
-      "inDegree": 13,
-      "outDegree": 13
+      "inDegree": 14,
+      "outDegree": 14
     },
     {
       "id": "v5-computer-graphics-and-computational-imaging",
@@ -3705,10 +3774,18 @@ window.RESEARCH_DATA = {
         {
           "raw": "Linear Algebra",
           "targetId": "v7-linear-algebra"
+        },
+        {
+          "raw": "Algorithmic Art & Creative Coding",
+          "targetId": "v11-algorithmic-art-and-creative-coding"
+        },
+        {
+          "raw": "Filmmaking Techniques",
+          "targetId": "v11-filmmaking-techniques"
         }
       ],
-      "inDegree": 9,
-      "outDegree": 9
+      "inDegree": 11,
+      "outDegree": 11
     },
     {
       "id": "v5-pattern-languages-design-methods-and-morphological-analysis",
@@ -3734,7 +3811,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "systems design",
@@ -3809,8 +3886,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-death-and-life-of-great-american-cities"
         }
       ],
-      "inDegree": 16,
-      "outDegree": 18
+      "inDegree": 17,
+      "outDegree": 19
     },
     {
       "id": "v5-geometry-topology-and-spatial-computation",
@@ -3852,7 +3929,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "mathematical physics",
@@ -3905,10 +3982,18 @@ window.RESEARCH_DATA = {
         {
           "raw": "The Road to Reality",
           "targetId": "v7-the-road-to-reality"
+        },
+        {
+          "raw": "Algorithmic Art & Creative Coding",
+          "targetId": "v11-algorithmic-art-and-creative-coding"
+        },
+        {
+          "raw": "Relativity",
+          "targetId": "v11-relativity"
         }
       ],
-      "inDegree": 18,
-      "outDegree": 17
+      "inDegree": 21,
+      "outDegree": 20
     },
     {
       "id": "v5-biomimicry-and-nature-inspired-design",
@@ -3936,11 +4021,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "robotics",
@@ -3993,10 +4078,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Symbiosis & Mycorrhizal Networks",
           "targetId": "v8-symbiosis-and-mycorrhizal-networks"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
         }
       ],
-      "inDegree": 14,
-      "outDegree": 14
+      "inDegree": 17,
+      "outDegree": 17
     },
     {
       "id": "v5-morphogenesis-and-biological-pattern-formation",
@@ -4022,7 +4111,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "biomimicry",
@@ -4030,7 +4119,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "generative art",
-          "targetId": null
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         },
         {
           "raw": "complex systems",
@@ -4046,7 +4135,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "mathematical physics",
@@ -4089,8 +4178,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-scaling-laws-and-allometry"
         }
       ],
-      "inDegree": 14,
-      "outDegree": 14
+      "inDegree": 17,
+      "outDegree": 17
     },
     {
       "id": "v5-simulation-and-physics-engines",
@@ -4197,7 +4286,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "architecture (acoustic space)",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Horology & Mechanical Watchmaking",
@@ -4210,10 +4299,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Neuroscience & Neural Computation",
           "targetId": "v5-neuroscience-and-neural-computation"
+        },
+        {
+          "raw": "Music Theory",
+          "targetId": "v11-music-theory"
         }
       ],
-      "inDegree": 9,
-      "outDegree": 7
+      "inDegree": 11,
+      "outDegree": 9
     },
     {
       "id": "v5-decision-theory-and-rationality",
@@ -4251,7 +4344,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "operations research",
@@ -4320,10 +4413,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Herbert Simon",
           "targetId": "v10-herbert-simon"
+        },
+        {
+          "raw": "Probability",
+          "targetId": "v11-probability"
         }
       ],
-      "inDegree": 19,
-      "outDegree": 20
+      "inDegree": 21,
+      "outDegree": 22
     },
     {
       "id": "v5-game-theory-and-mechanism-design",
@@ -4349,11 +4446,11 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "distributed systems",
@@ -4428,8 +4525,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-goodharts-law-and-the-limits-of-metrics"
         }
       ],
-      "inDegree": 17,
-      "outDegree": 17
+      "inDegree": 19,
+      "outDegree": 19
     },
     {
       "id": "v5-measurement-theory-metrology-and-representation",
@@ -4524,7 +4621,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "computer science",
@@ -4577,10 +4674,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Military Strategy (Sun Tzu, Clausewitz, Boyd)",
           "targetId": "v10-military-strategy-sun-tzu-clausewitz-boyd"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
         }
       ],
-      "inDegree": 13,
-      "outDegree": 13
+      "inDegree": 15,
+      "outDegree": 15
     },
     {
       "id": "v5-digital-signal-processing-dsp",
@@ -4654,10 +4755,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Real & Complex Analysis",
           "targetId": "v7-real-and-complex-analysis"
+        },
+        {
+          "raw": "Music Theory",
+          "targetId": "v11-music-theory"
         }
       ],
-      "inDegree": 13,
-      "outDegree": 13
+      "inDegree": 14,
+      "outDegree": 14
     },
     {
       "id": "v5-compiler-design-and-programming-language-theory",
@@ -4691,7 +4796,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "computation theory",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "software engineering",
@@ -4734,8 +4839,8 @@ window.RESEARCH_DATA = {
           "targetId": "v5-history-of-computing-and-the-personal-computer-revolution"
         }
       ],
-      "inDegree": 12,
-      "outDegree": 12
+      "inDegree": 13,
+      "outDegree": 13
     },
     {
       "id": "v5-quantum-computing-and-quantum-information",
@@ -4764,7 +4869,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "computation theory",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "cryptography",
@@ -4807,8 +4912,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-electronics-and-the-semiconductor"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 11
+      "inDegree": 9,
+      "outDegree": 12
     },
     {
       "id": "v5-robotics-and-embodied-intelligence",
@@ -4891,10 +4996,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Brain-Computer Interfaces & Spatial Computing",
           "targetId": "v7-brain-computer-interfaces-and-spatial-computing"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
         }
       ],
-      "inDegree": 15,
-      "outDegree": 15
+      "inDegree": 16,
+      "outDegree": 16
     },
     {
       "id": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
@@ -4931,7 +5040,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "economics (energy flows)",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "life sciences",
@@ -4988,10 +5097,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "The Industrial Revolution & the Great Divergence",
           "targetId": "v10-the-industrial-revolution-and-the-great-divergence"
+        },
+        {
+          "raw": "Probability",
+          "targetId": "v11-probability"
         }
       ],
-      "inDegree": 17,
-      "outDegree": 16
+      "inDegree": 19,
+      "outDegree": 18
     },
     {
       "id": "v5-machine-learning-and-statistical-learning-theory",
@@ -5017,7 +5130,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Probability",
-          "targetId": null
+          "targetId": "v11-probability"
         },
         {
           "raw": "information theory",
@@ -5182,10 +5295,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Metaphor Theory & Conceptual Blending",
           "targetId": "v6-metaphor-theory-and-conceptual-blending"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
         }
       ],
-      "inDegree": 47,
-      "outDegree": 41
+      "inDegree": 49,
+      "outDegree": 43
     },
     {
       "id": "v5-mathematical-physics-and-symmetry",
@@ -5211,7 +5328,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Relativity",
-          "targetId": null
+          "targetId": "v11-relativity"
         },
         {
           "raw": "quantum computing",
@@ -5227,15 +5344,15 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "music theory",
-          "targetId": null
+          "targetId": "v11-music-theory"
         },
         {
           "raw": "architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "generative art",
-          "targetId": null
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         },
         {
           "raw": "thermodynamics",
@@ -5278,8 +5395,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-classical-mechanics-and-electromagnetism"
         }
       ],
-      "inDegree": 13,
-      "outDegree": 13
+      "inDegree": 17,
+      "outDegree": 17
     },
     {
       "id": "v5-neuroscience-and-neural-computation",
@@ -5314,7 +5431,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "DSP",
@@ -5389,8 +5506,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-human-physiology-and-homeostasis"
         }
       ],
-      "inDegree": 19,
-      "outDegree": 20
+      "inDegree": 20,
+      "outDegree": 21
     },
     {
       "id": "v5-materials-science-metamaterials-and-programmable-matter",
@@ -5416,7 +5533,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "biomimicry",
@@ -5467,8 +5584,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-electronics-and-the-semiconductor"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 10
+      "inDegree": 11,
+      "outDegree": 11
     },
     {
       "id": "v5-evolutionary-developmental-biology-evo-devo",
@@ -5494,7 +5611,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "morphogenesis",
@@ -5518,7 +5635,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "materials science",
@@ -5545,8 +5662,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-modularity-and-near-decomposability"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 10
+      "inDegree": 12,
+      "outDegree": 12
     },
     {
       "id": "v6-fractal-geometry-and-self-similarity",
@@ -5584,7 +5701,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Algorithmic Art & Creative Coding",
-          "targetId": null
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         },
         {
           "raw": "Stephen Wolfram",
@@ -5623,8 +5740,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-benoit-mandelbrot"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 11
+      "inDegree": 12,
+      "outDegree": 12
     },
     {
       "id": "v6-enactivism-and-enactive-cognition",
@@ -5965,7 +6082,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Collective Intelligence",
@@ -5973,7 +6090,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "Complex Systems",
@@ -6016,8 +6133,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-demography-and-population-dynamics"
         }
       ],
-      "inDegree": 13,
-      "outDegree": 13
+      "inDegree": 15,
+      "outDegree": 15
     },
     {
       "id": "v6-type-theory-and-homotopy-type-theory",
@@ -6047,7 +6164,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Theory of Computation",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "Logic & Formal Semantics",
@@ -6086,8 +6203,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-recursion-and-self-reference"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 10
+      "inDegree": 11,
+      "outDegree": 11
     },
     {
       "id": "v6-knowledge-graphs-ontologies-and-the-semantic-web",
@@ -6233,7 +6350,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Probability",
-          "targetId": null
+          "targetId": "v11-probability"
         },
         {
           "raw": "DSP",
@@ -6253,7 +6370,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "Iannis Xenakis",
@@ -6276,8 +6393,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-benoit-mandelbrot"
         }
       ],
-      "inDegree": 9,
-      "outDegree": 9
+      "inDegree": 11,
+      "outDegree": 11
     },
     {
       "id": "v6-reinforcement-learning",
@@ -6340,10 +6457,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Goodhart's Law & the Limits of Metrics",
           "targetId": "v10-goodharts-law-and-the-limits-of-metrics"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
         }
       ],
-      "inDegree": 9,
-      "outDegree": 10
+      "inDegree": 10,
+      "outDegree": 11
     },
     {
       "id": "v6-probabilistic-programming-and-graphical-models",
@@ -6369,7 +6490,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Probability",
-          "targetId": null
+          "targetId": "v11-probability"
         },
         {
           "raw": "Causal Inference",
@@ -6396,8 +6517,8 @@ window.RESEARCH_DATA = {
           "targetId": "v8-free-energy-principle-and-active-inference"
         }
       ],
-      "inDegree": 5,
-      "outDegree": 6
+      "inDegree": 6,
+      "outDegree": 7
     },
     {
       "id": "v6-urban-planning-and-urbanism",
@@ -6423,7 +6544,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Christopher Alexander",
@@ -6470,8 +6591,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-death-and-life-of-great-american-cities"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 10
+      "inDegree": 11,
+      "outDegree": 11
     },
     {
       "id": "v6-astrobiology-and-origin-of-life",
@@ -6502,7 +6623,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Complex Systems",
@@ -6545,8 +6666,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-spaceflight-and-orbital-mechanics"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 11
+      "inDegree": 12,
+      "outDegree": 12
     },
     {
       "id": "v6-functional-programming-and-lambda-calculus",
@@ -6572,7 +6693,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Theory of Computation",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "Category Theory",
@@ -6607,8 +6728,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-recursion-and-self-reference"
         }
       ],
-      "inDegree": 7,
-      "outDegree": 7
+      "inDegree": 8,
+      "outDegree": 8
     },
     {
       "id": "v6-neuroethology",
@@ -6634,7 +6755,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Cognitive Science",
@@ -6661,8 +6782,8 @@ window.RESEARCH_DATA = {
           "targetId": "v5-artificial-life-and-self-organization"
         }
       ],
-      "inDegree": 5,
-      "outDegree": 5
+      "inDegree": 6,
+      "outDegree": 6
     },
     {
       "id": "v6-behavioral-ecology-and-sociobiology",
@@ -6693,7 +6814,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Collective Intelligence",
@@ -6705,7 +6826,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "MiroFish",
@@ -6716,8 +6837,8 @@ window.RESEARCH_DATA = {
           "targetId": "v8-niche-construction-theory"
         }
       ],
-      "inDegree": 4,
-      "outDegree": 4
+      "inDegree": 6,
+      "outDegree": 6
     },
     {
       "id": "v6-complexity-economics-and-agent-based-modeling-in-economics",
@@ -6743,7 +6864,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "Complex Systems",
@@ -6790,8 +6911,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-herbert-simon"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 10
+      "inDegree": 11,
+      "outDegree": 11
     },
     {
       "id": "v6-hypertext-and-hypermedia",
@@ -6932,7 +7053,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Relativity",
-          "targetId": null
+          "targetId": "v11-relativity"
         },
         {
           "raw": "Phenomenology",
@@ -6955,8 +7076,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-gilles-deleuze"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v6-cliodynamics-and-mathematical-history",
@@ -6989,7 +7110,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "Anthropology",
@@ -7040,8 +7161,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-demography-and-population-dynamics"
         }
       ],
-      "inDegree": 14,
-      "outDegree": 14
+      "inDegree": 15,
+      "outDegree": 15
     },
     {
       "id": "v6-chronobiology-and-circadian-rhythms",
@@ -7075,11 +7196,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Music Theory",
-          "targetId": null
+          "targetId": "v11-music-theory"
         },
         {
           "raw": "Cognitive Science",
@@ -7087,7 +7208,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Horology & Mechanical Watchmaking",
@@ -7102,8 +7223,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-human-physiology-and-homeostasis"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v6-origami-and-computational-folding",
@@ -7140,15 +7261,15 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Algorithmic Art",
-          "targetId": null
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         },
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 5,
+      "outDegree": 5
     },
     {
       "id": "v6-islamic-geometric-patterns-and-ornament",
@@ -7177,11 +7298,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Algorithmic Art",
-          "targetId": null
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         },
         {
           "raw": "Typography",
@@ -7208,8 +7329,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-science-of-the-islamic-golden-age"
         }
       ],
-      "inDegree": 7,
-      "outDegree": 7
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v6-attention-studies-and-the-attention-economy",
@@ -7247,7 +7368,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "Philosophy of Mind",
@@ -7278,8 +7399,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-herbert-simon"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 10
+      "inDegree": 11,
+      "outDegree": 11
     },
     {
       "id": "v6-comparative-mythology-and-depth-psychology",
@@ -7317,7 +7438,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Filmmaking",
-          "targetId": null
+          "targetId": "v11-filmmaking-techniques"
         },
         {
           "raw": "Aesthetics",
@@ -7352,8 +7473,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-aboriginal-songlines"
         }
       ],
-      "inDegree": 11,
-      "outDegree": 11
+      "inDegree": 12,
+      "outDegree": 12
     },
     {
       "id": "v6-formal-verification-and-model-checking",
@@ -7391,7 +7512,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Theory of Computation",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "Compiler Design",
@@ -7402,8 +7523,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-leslie-lamport"
         }
       ],
-      "inDegree": 4,
-      "outDegree": 4
+      "inDegree": 5,
+      "outDegree": 5
     },
     {
       "id": "v6-concurrency-theory",
@@ -7437,7 +7558,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Theory of Computation",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "Logic",
@@ -7452,8 +7573,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-leslie-lamport"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v6-history-of-mathematics",
@@ -7544,7 +7665,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Epistemology",
@@ -7571,8 +7692,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-structure-of-scientific-revolutions"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v6-reservoir-computing-and-neuromorphic-computation",
@@ -7610,7 +7731,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Theory of Computation",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "Artificial Life",
@@ -7625,8 +7746,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-electronics-and-the-semiconductor"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v7-alan-kay",
@@ -7736,7 +7857,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Theory of Computation",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "Typography",
@@ -7751,8 +7872,8 @@ window.RESEARCH_DATA = {
           "targetId": "v5-compiler-design-and-programming-language-theory"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v7-gregory-bateson",
@@ -8011,7 +8132,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Algorithmic Art",
-          "targetId": null
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         },
         {
           "raw": "Complex Systems",
@@ -8026,8 +8147,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-science-of-creativity"
         }
       ],
-      "inDegree": 4,
-      "outDegree": 4
+      "inDegree": 5,
+      "outDegree": 5
     },
     {
       "id": "v7-iannis-xenakis",
@@ -8057,11 +8178,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Probability",
-          "targetId": null
+          "targetId": "v11-probability"
         },
         {
           "raw": "Mathematical Physics (v5)",
@@ -8074,10 +8195,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "John Cage",
           "targetId": "v7-john-cage"
+        },
+        {
+          "raw": "Music Theory",
+          "targetId": "v11-music-theory"
         }
       ],
-      "inDegree": 4,
-      "outDegree": 4
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v7-john-cage",
@@ -8103,7 +8228,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Music Theory",
-          "targetId": null
+          "targetId": "v11-music-theory"
         },
         {
           "raw": "Eastern Philosophy",
@@ -8122,8 +8247,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-brian-eno"
         }
       ],
-      "inDegree": 4,
-      "outDegree": 4
+      "inDegree": 5,
+      "outDegree": 5
     },
     {
       "id": "v7-andrei-tarkovsky",
@@ -8150,7 +8275,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Filmmaking",
-          "targetId": null
+          "targetId": "v11-filmmaking-techniques"
         },
         {
           "raw": "Phenomenology (v5)",
@@ -8165,8 +8290,8 @@ window.RESEARCH_DATA = {
           "targetId": "v5-photography-and-optics"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v7-akira-kurosawa",
@@ -8193,7 +8318,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Filmmaking",
-          "targetId": null
+          "targetId": "v11-filmmaking-techniques"
         },
         {
           "raw": "Rhetoric & Narrative (v5)",
@@ -8208,8 +8333,8 @@ window.RESEARCH_DATA = {
           "targetId": null
         }
       ],
-      "inDegree": 2,
-      "outDegree": 2
+      "inDegree": 3,
+      "outDegree": 3
     },
     {
       "id": "v7-hayao-miyazaki-studio-ghibli",
@@ -8235,7 +8360,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Filmmaking",
-          "targetId": null
+          "targetId": "v11-filmmaking-techniques"
         },
         {
           "raw": "Moebius",
@@ -8250,8 +8375,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-ethics-consequentialism-deontology-virtue"
         }
       ],
-      "inDegree": 2,
-      "outDegree": 2
+      "inDegree": 3,
+      "outDegree": 3
     },
     {
       "id": "v7-m-c-escher",
@@ -8289,11 +8414,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Algorithmic Art",
-          "targetId": null
+          "targetId": "v11-algorithmic-art-and-creative-coding"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v7-jorge-luis-borges",
@@ -8381,11 +8506,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v7-ursula-k-le-guin",
@@ -8502,7 +8627,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Japanese Aesthetics",
@@ -8517,8 +8642,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-louis-kahn"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v7-frank-lloyd-wright",
@@ -8545,7 +8670,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Christopher Alexander",
@@ -8560,8 +8685,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-louis-kahn"
         }
       ],
-      "inDegree": 2,
-      "outDegree": 2
+      "inDegree": 3,
+      "outDegree": 3
     },
     {
       "id": "v7-louis-kahn",
@@ -8587,7 +8712,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Christopher Alexander",
@@ -8606,8 +8731,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-frank-lloyd-wright"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v7-leonardo-da-vinci",
@@ -8677,7 +8802,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Theory of Computation",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "Philosophy of Mind",
@@ -8685,7 +8810,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Music Theory",
-          "targetId": null
+          "targetId": "v11-music-theory"
         },
         {
           "raw": "Escher",
@@ -8708,8 +8833,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-analogy-and-structure-mapping"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 8,
+      "outDegree": 8
     },
     {
       "id": "v7-structure-and-interpretation-of-computer-programs-sicp",
@@ -8732,7 +8857,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Theory of Computation",
-          "targetId": null
+          "targetId": "v11-theory-of-computation"
         },
         {
           "raw": "Functional Programming (v6)",
@@ -8751,8 +8876,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-donald-knuth"
         }
       ],
-      "inDegree": 4,
-      "outDegree": 4
+      "inDegree": 5,
+      "outDegree": 5
     },
     {
       "id": "v7-thinking-in-systems-a-primer",
@@ -9147,7 +9272,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Pattern Languages (v5)",
@@ -9170,8 +9295,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-finite-and-infinite-games"
         }
       ],
-      "inDegree": 4,
-      "outDegree": 4
+      "inDegree": 5,
+      "outDegree": 5
     },
     {
       "id": "v7-on-growth-and-form",
@@ -9198,7 +9323,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Biomimicry (v6)",
@@ -9209,8 +9334,8 @@ window.RESEARCH_DATA = {
           "targetId": "v6-fractal-geometry-and-self-similarity"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v7-the-road-to-reality",
@@ -9233,7 +9358,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Relativity",
-          "targetId": null
+          "targetId": "v11-relativity"
         },
         {
           "raw": "Quantum Mechanics (Group D)",
@@ -9252,8 +9377,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-classical-mechanics-and-electromagnetism"
         }
       ],
-      "inDegree": 4,
-      "outDegree": 4
+      "inDegree": 5,
+      "outDegree": 5
     },
     {
       "id": "v7-the-design-of-everyday-things",
@@ -9371,7 +9496,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Christopher Alexander",
@@ -9390,8 +9515,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-tacit-knowledge-and-expertise"
         }
       ],
-      "inDegree": 2,
-      "outDegree": 3
+      "inDegree": 3,
+      "outDegree": 4
     },
     {
       "id": "v7-calligraphy-chinese-japanese-islamic-and-latin-traditions-in-comparison",
@@ -9517,11 +9642,11 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v7-sailing-and-navigation",
@@ -9688,7 +9813,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Probability",
-          "targetId": null
+          "targetId": "v11-probability"
         },
         {
           "raw": "DSP (v5)",
@@ -9703,8 +9828,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-quantum-mechanics-as-physics"
         }
       ],
-      "inDegree": 3,
-      "outDegree": 3
+      "inDegree": 4,
+      "outDegree": 4
     },
     {
       "id": "v7-statistics-classical-and-modern",
@@ -9730,7 +9855,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Probability",
-          "targetId": null
+          "targetId": "v11-probability"
         },
         {
           "raw": "Machine Learning (v5)",
@@ -9765,8 +9890,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-social-psychology"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v7-quantum-mechanics-as-physics",
@@ -9792,7 +9917,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Relativity",
-          "targetId": null
+          "targetId": "v11-relativity"
         },
         {
           "raw": "Quantum Computing (v5)",
@@ -9831,8 +9956,8 @@ window.RESEARCH_DATA = {
           "targetId": "v7-real-and-complex-analysis"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 9
+      "inDegree": 11,
+      "outDegree": 10
     },
     {
       "id": "v7-cosmology-and-astrophysics",
@@ -9861,7 +9986,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Relativity",
-          "targetId": null
+          "targetId": "v11-relativity"
         },
         {
           "raw": "Quantum Mechanics",
@@ -9884,8 +10009,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-science-of-the-islamic-golden-age"
         }
       ],
-      "inDegree": 5,
-      "outDegree": 5
+      "inDegree": 6,
+      "outDegree": 6
     },
     {
       "id": "v7-cell-and-molecular-biology",
@@ -9910,7 +10035,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Morphogenesis (v5)",
@@ -9945,8 +10070,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-biology-of-aging"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v7-immunology",
@@ -9972,7 +10097,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Cell & Molecular Biology",
@@ -9995,8 +10120,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-biology-of-aging"
         }
       ],
-      "inDegree": 5,
-      "outDegree": 5
+      "inDegree": 6,
+      "outDegree": 6
     },
     {
       "id": "v7-paleontology-and-deep-time",
@@ -10022,7 +10147,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Geology",
@@ -10037,8 +10162,8 @@ window.RESEARCH_DATA = {
           "targetId": "v5-history-and-philosophy-of-science"
         }
       ],
-      "inDegree": 2,
-      "outDegree": 2
+      "inDegree": 3,
+      "outDegree": 3
     },
     {
       "id": "v7-climate-science-and-earth-systems",
@@ -10138,7 +10263,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "Critical Theory & the Frankfurt School",
@@ -10185,8 +10310,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-military-strategy-sun-tzu-clausewitz-boyd"
         }
       ],
-      "inDegree": 12,
-      "outDegree": 13
+      "inDegree": 13,
+      "outDegree": 14
     },
     {
       "id": "v7-ethics-consequentialism-deontology-virtue",
@@ -10431,7 +10556,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Architecture",
-          "targetId": null
+          "targetId": "v11-architecture"
         },
         {
           "raw": "Tadao Ando (Group A)",
@@ -10454,8 +10579,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-art-history"
         }
       ],
-      "inDegree": 7,
-      "outDegree": 7
+      "inDegree": 8,
+      "outDegree": 8
     },
     {
       "id": "v7-ai-alignment-and-safety",
@@ -10593,7 +10718,7 @@ window.RESEARCH_DATA = {
         },
         {
           "raw": "Evolution",
-          "targetId": null
+          "targetId": "v11-evolution"
         },
         {
           "raw": "Astrobiology (v6)",
@@ -10612,8 +10737,8 @@ window.RESEARCH_DATA = {
           "targetId": "v10-the-biology-of-aging"
         }
       ],
-      "inDegree": 5,
-      "outDegree": 5
+      "inDegree": 6,
+      "outDegree": 6
     },
     {
       "id": "v7-brain-computer-interfaces-and-spatial-computing",
@@ -10788,7 +10913,7 @@ window.RESEARCH_DATA = {
       "connections": [
         {
           "raw": "Economics",
-          "targetId": null
+          "targetId": "v11-economics"
         },
         {
           "raw": "Collective Intelligence (v5)",
@@ -10815,8 +10940,8 @@ window.RESEARCH_DATA = {
           "targetId": "v9-cryptography-and-coding-theory"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v8-free-energy-principle-and-active-inference",
@@ -10981,10 +11106,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Cryptography & Coding Theory",
           "targetId": "v9-cryptography-and-coding-theory"
+        },
+        {
+          "raw": "Theory of Computation",
+          "targetId": "v11-theory-of-computation"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v8-optimal-transport",
@@ -11185,10 +11314,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Law, Jurisprudence & Computational Law",
           "targetId": "v8-law-jurisprudence-and-computational-law"
+        },
+        {
+          "raw": "Economics",
+          "targetId": "v11-economics"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v8-physics-of-information-and-the-thermodynamics-of-computation",
@@ -11381,10 +11514,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Scenario Planning & Futures Studies",
           "targetId": "v10-scenario-planning-and-futures-studies"
+        },
+        {
+          "raw": "Probability",
+          "targetId": "v11-probability"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v8-fluid-dynamics-and-turbulence",
@@ -11540,10 +11677,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Collective Intelligence & Coordination Systems",
           "targetId": "v5-collective-intelligence-and-coordination-systems"
+        },
+        {
+          "raw": "Evolution",
+          "targetId": "v11-evolution"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v8-spatial-cognition-and-cognitive-maps",
@@ -11703,10 +11844,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Goodhart's Law & the Limits of Metrics",
           "targetId": "v10-goodharts-law-and-the-limits-of-metrics"
+        },
+        {
+          "raw": "Economics",
+          "targetId": "v11-economics"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v8-classification-taxonomy-and-knowledge-organization",
@@ -12235,10 +12380,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Gödel, Escher, Bach",
           "targetId": "v7-g-del-escher-bach-an-eternal-golden-braid"
+        },
+        {
+          "raw": "Theory of Computation",
+          "targetId": "v11-theory-of-computation"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v9-charles-sanders-peirce",
@@ -12393,10 +12542,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Spaceflight & Orbital Mechanics",
           "targetId": "v10-spaceflight-and-orbital-mechanics"
+        },
+        {
+          "raw": "Relativity",
+          "targetId": "v11-relativity"
         }
       ],
-      "inDegree": 7,
-      "outDegree": 7
+      "inDegree": 8,
+      "outDegree": 8
     },
     {
       "id": "v9-benoit-mandelbrot",
@@ -12948,10 +13101,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Astrobiology & Origin of Life",
           "targetId": "v6-astrobiology-and-origin-of-life"
+        },
+        {
+          "raw": "Evolution",
+          "targetId": "v11-evolution"
         }
       ],
-      "inDegree": 5,
-      "outDegree": 5
+      "inDegree": 6,
+      "outDegree": 6
     },
     {
       "id": "v9-joseph-needham",
@@ -13659,10 +13816,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Horology & Mechanical Watchmaking",
           "targetId": "v7-horology-and-mechanical-watchmaking"
+        },
+        {
+          "raw": "Architecture",
+          "targetId": "v11-architecture"
         }
       ],
-      "inDegree": 16,
-      "outDegree": 15
+      "inDegree": 17,
+      "outDegree": 16
     },
     {
       "id": "v10-classical-mechanics-and-electromagnetism",
@@ -13743,10 +13904,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Materials Science, Metamaterials & Programmable Matter",
           "targetId": "v5-materials-science-metamaterials-and-programmable-matter"
+        },
+        {
+          "raw": "Relativity",
+          "targetId": "v11-relativity"
         }
       ],
-      "inDegree": 15,
-      "outDegree": 14
+      "inDegree": 16,
+      "outDegree": 15
     },
     {
       "id": "v10-tacit-knowledge-and-expertise",
@@ -14068,10 +14233,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Demography & Population Dynamics",
           "targetId": "v10-demography-and-population-dynamics"
+        },
+        {
+          "raw": "Evolution",
+          "targetId": "v11-evolution"
         }
       ],
-      "inDegree": 7,
-      "outDegree": 7
+      "inDegree": 8,
+      "outDegree": 8
     },
     {
       "id": "v10-the-industrial-revolution-and-the-great-divergence",
@@ -14128,10 +14297,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Demography & Population Dynamics",
           "targetId": "v10-demography-and-population-dynamics"
+        },
+        {
+          "raw": "Economics",
+          "targetId": "v11-economics"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 8
+      "inDegree": 9,
+      "outDegree": 9
     },
     {
       "id": "v10-rise-and-collapse-of-complex-societies",
@@ -14787,10 +14960,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Memory, Mnemonic Systems & Externalized Knowledge",
           "targetId": "v6-memory-mnemonic-systems-and-externalized-knowledge"
+        },
+        {
+          "raw": "Architecture",
+          "targetId": "v11-architecture"
         }
       ],
-      "inDegree": 10,
-      "outDegree": 8
+      "inDegree": 11,
+      "outDegree": 9
     },
     {
       "id": "v10-constructed-languages",
@@ -15015,10 +15192,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Organizational Design",
           "targetId": "v10-organizational-design"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
         }
       ],
-      "inDegree": 7,
-      "outDegree": 7
+      "inDegree": 8,
+      "outDegree": 8
     },
     {
       "id": "v10-modularity-and-near-decomposability",
@@ -15129,10 +15310,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Organizational Design",
           "targetId": "v10-organizational-design"
+        },
+        {
+          "raw": "Economics",
+          "targetId": "v11-economics"
         }
       ],
-      "inDegree": 8,
-      "outDegree": 7
+      "inDegree": 9,
+      "outDegree": 8
     },
     {
       "id": "v10-polynesian-wayfinding",
@@ -15457,10 +15642,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Classical Mechanics & Electromagnetism",
           "targetId": "v10-classical-mechanics-and-electromagnetism"
+        },
+        {
+          "raw": "Relativity",
+          "targetId": "v11-relativity"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
     },
     {
       "id": "v10-the-death-and-life-of-great-american-cities",
@@ -15507,10 +15696,938 @@ window.RESEARCH_DATA = {
         {
           "raw": "Sociology & Social Network Analysis",
           "targetId": "v9-sociology-and-social-network-analysis"
+        },
+        {
+          "raw": "Architecture",
+          "targetId": "v11-architecture"
         }
       ],
-      "inDegree": 6,
-      "outDegree": 6
+      "inDegree": 7,
+      "outDegree": 7
+    },
+    {
+      "id": "v11-algorithmic-art-and-creative-coding",
+      "name": "Algorithmic Art & Creative Coding",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "Vera Molnár",
+        "Georg Nees",
+        "Frieder Nake",
+        "Harold Cohen",
+        "Casey Reas",
+        "Ben Fry",
+        "Tyler Hobbs"
+      ],
+      "description": "Art made by writing rules and letting a system carry them out. The first exhibitions of computer art opened in Stuttgart and New York in 1965, with plotter drawings by Georg Nees, Frieder Nake, and A. Michael Noll; Vera Molnár had already been working through her 'machine imaginaire' by hand, before she had access to a computer; and Harold Cohen spent four decades teaching his program AARON to draw. The toolkit is small and endlessly recombined: Perlin noise, flow fields, particle systems, L-systems, reaction-diffusion, and shaders. Casey Reas and Ben Fry's Processing (2001) put it in the hands of artists and students, and long-form projects such as Tyler Hobbs's Fidenza (2021) moved the artwork from a single image to the whole output space of a program. The open question is authorship: the artist designs a space of possibilities, then decides how much to leave to chance.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "6",
+      "pitch": "Art made by writing the rules — noise, flow fields, and emergent systems with code as the medium",
+      "idCode": "A1",
+      "connections": [
+        {
+          "raw": "Generative Music & Algorithmic Composition",
+          "targetId": "v5-generative-music-and-algorithmic-composition"
+        },
+        {
+          "raw": "Computer Graphics & Computational Imaging",
+          "targetId": "v5-computer-graphics-and-computational-imaging"
+        },
+        {
+          "raw": "Fractal Geometry & Self-Similarity",
+          "targetId": "v6-fractal-geometry-and-self-similarity"
+        },
+        {
+          "raw": "Artificial Life & Self-Organization",
+          "targetId": "v5-artificial-life-and-self-organization"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
+        },
+        {
+          "raw": "Color Science & Theory",
+          "targetId": "v5-color-science-and-theory"
+        },
+        {
+          "raw": "Aesthetics & Philosophy of Art",
+          "targetId": "v5-aesthetics-and-philosophy-of-art"
+        },
+        {
+          "raw": "Geometry, Topology & Spatial Computation",
+          "targetId": "v5-geometry-topology-and-spatial-computation"
+        },
+        {
+          "raw": "Islamic Geometric Patterns & Ornament",
+          "targetId": "v6-islamic-geometric-patterns-and-ornament"
+        },
+        {
+          "raw": "Typography & Graphic Design History",
+          "targetId": "v5-typography-and-graphic-design-history"
+        },
+        {
+          "raw": "Game Design, Ludology & Interactive Systems",
+          "targetId": "v5-game-design-ludology-and-interactive-systems"
+        },
+        {
+          "raw": "Morphogenesis & Biological Pattern Formation",
+          "targetId": "v5-morphogenesis-and-biological-pattern-formation"
+        },
+        {
+          "raw": "Mathematical Physics & Symmetry",
+          "targetId": "v5-mathematical-physics-and-symmetry"
+        },
+        {
+          "raw": "Origami & Computational Folding",
+          "targetId": "v6-origami-and-computational-folding"
+        },
+        {
+          "raw": "Brian Eno",
+          "targetId": "v7-brian-eno"
+        },
+        {
+          "raw": "M.C. Escher",
+          "targetId": "v7-m-c-escher"
+        }
+      ],
+      "inDegree": 16,
+      "outDegree": 16
+    },
+    {
+      "id": "v11-architecture",
+      "name": "Architecture",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "Vitruvius",
+        "Antoni Gaudí",
+        "Frank Lloyd Wright",
+        "Le Corbusier",
+        "Ludwig Mies van der Rohe",
+        "Frei Otto",
+        "Zaha Hadid"
+      ],
+      "description": "The art and engineering of shaping inhabited space. Vitruvius's three demands, that a building be sound, useful, and beautiful (firmitas, utilitas, venustas), still frame the subject. Structure sets the vocabulary: post and lintel, arch, vault, dome, frame, shell, and tensile net each make a different kind of space possible, which is why Gaudí, with his hanging-chain models, and Frei Otto, with his soap films, searched for form by studying forces. Modernists such as Le Corbusier and Mies van der Rohe freed the wall from carrying the load and remade the plan; their critics answered with context, memory, and human scale; and Zaha Hadid's generation handed geometry to the computer. Around the buildings sit the wider questions of light, the body, climate, landscape, and the city.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "6",
+      "pitch": "How built space stands up, serves its purpose, and moves us — from Vitruvius to parametric design",
+      "idCode": "A2",
+      "connections": [
+        {
+          "raw": "Pattern Languages, Design Methods & Morphological Analysis",
+          "targetId": "v5-pattern-languages-design-methods-and-morphological-analysis"
+        },
+        {
+          "raw": "Urban Planning & Urbanism",
+          "targetId": "v6-urban-planning-and-urbanism"
+        },
+        {
+          "raw": "How Buildings Learn",
+          "targetId": "v7-how-buildings-learn"
+        },
+        {
+          "raw": "Frank Lloyd Wright",
+          "targetId": "v7-frank-lloyd-wright"
+        },
+        {
+          "raw": "Louis Kahn",
+          "targetId": "v7-louis-kahn"
+        },
+        {
+          "raw": "Tadao Ando",
+          "targetId": "v7-tadao-ando"
+        },
+        {
+          "raw": "The Death and Life of Great American Cities",
+          "targetId": "v10-the-death-and-life-of-great-american-cities"
+        },
+        {
+          "raw": "Art History",
+          "targetId": "v10-art-history"
+        },
+        {
+          "raw": "Design Theory & Industrial Design",
+          "targetId": "v10-design-theory-and-industrial-design"
+        },
+        {
+          "raw": "Phenomenology & Embodied Experience",
+          "targetId": "v5-phenomenology-and-embodied-experience"
+        },
+        {
+          "raw": "Ecological Psychology & Affordance Theory",
+          "targetId": "v5-ecological-psychology-and-affordance-theory"
+        },
+        {
+          "raw": "Aesthetics & Philosophy of Art",
+          "targetId": "v5-aesthetics-and-philosophy-of-art"
+        },
+        {
+          "raw": "Rhetoric, Narrative Theory & Story Systems",
+          "targetId": "v5-rhetoric-narrative-theory-and-story-systems"
+        },
+        {
+          "raw": "Typography & Graphic Design History",
+          "targetId": "v5-typography-and-graphic-design-history"
+        },
+        {
+          "raw": "Geometry, Topology & Spatial Computation",
+          "targetId": "v5-geometry-topology-and-spatial-computation"
+        },
+        {
+          "raw": "Biomimicry & Nature-Inspired Design",
+          "targetId": "v5-biomimicry-and-nature-inspired-design"
+        },
+        {
+          "raw": "Morphogenesis & Biological Pattern Formation",
+          "targetId": "v5-morphogenesis-and-biological-pattern-formation"
+        },
+        {
+          "raw": "Musical Acoustics & Psychoacoustics",
+          "targetId": "v5-musical-acoustics-and-psychoacoustics"
+        },
+        {
+          "raw": "Mathematical Physics & Symmetry",
+          "targetId": "v5-mathematical-physics-and-symmetry"
+        },
+        {
+          "raw": "Materials Science, Metamaterials & Programmable Matter",
+          "targetId": "v5-materials-science-metamaterials-and-programmable-matter"
+        },
+        {
+          "raw": "Evolutionary Developmental Biology (Evo-Devo)",
+          "targetId": "v5-evolutionary-developmental-biology-evo-devo"
+        },
+        {
+          "raw": "Chronobiology & Circadian Rhythms",
+          "targetId": "v6-chronobiology-and-circadian-rhythms"
+        },
+        {
+          "raw": "Origami & Computational Folding",
+          "targetId": "v6-origami-and-computational-folding"
+        },
+        {
+          "raw": "Islamic Geometric Patterns & Ornament",
+          "targetId": "v6-islamic-geometric-patterns-and-ornament"
+        },
+        {
+          "raw": "Iannis Xenakis",
+          "targetId": "v7-iannis-xenakis"
+        },
+        {
+          "raw": "Italo Calvino",
+          "targetId": "v7-italo-calvino"
+        },
+        {
+          "raw": "Japanese Joinery & Traditional Woodworking",
+          "targetId": "v7-japanese-joinery-and-traditional-woodworking"
+        },
+        {
+          "raw": "Bonsai & Japanese Gardening (Karesansui)",
+          "targetId": "v7-bonsai-and-japanese-gardening-karesansui"
+        },
+        {
+          "raw": "Japanese Aesthetics",
+          "targetId": "v7-japanese-aesthetics"
+        }
+      ],
+      "inDegree": 29,
+      "outDegree": 29
+    },
+    {
+      "id": "v11-economics",
+      "name": "Economics",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "Adam Smith",
+        "David Ricardo",
+        "Karl Marx",
+        "Alfred Marshall",
+        "John Maynard Keynes",
+        "Friedrich Hayek",
+        "Daron Acemoglu"
+      ],
+      "description": "The study of how people and societies choose under scarcity. Adam Smith explained how specialization and exchange can coordinate strangers without a planner; Ricardo's comparative advantage showed why trade can pay even when one side is better at everything; and the marginalists of the 1870s rebuilt the subject on choice at the margin. Microeconomics follows prices, incentives, and the ways markets fail, from externalities to information asymmetry. Macroeconomics, which took shape with Keynes's answer to the Great Depression, studies growth, unemployment, inflation, and money. Hayek's account of prices as signals carrying dispersed knowledge makes the market an information system, while behavioral economics and Acemoglu's work on institutions probe what the simple models leave out. The schools still disagree about how far to trust markets, which makes the field a good place to watch evidence and values mix.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "8",
+      "pitch": "How societies allocate what is scarce — prices, incentives, institutions, and what happens when markets fail",
+      "idCode": "A3",
+      "connections": [
+        {
+          "raw": "Game Theory & Mechanism Design",
+          "targetId": "v5-game-theory-and-mechanism-design"
+        },
+        {
+          "raw": "Complexity Economics & Agent-Based Modeling in Economics",
+          "targetId": "v6-complexity-economics-and-agent-based-modeling-in-economics"
+        },
+        {
+          "raw": "Monetary Theory & the History of Money",
+          "targetId": "v8-monetary-theory-and-the-history-of-money"
+        },
+        {
+          "raw": "Decision Theory & Rationality",
+          "targetId": "v5-decision-theory-and-rationality"
+        },
+        {
+          "raw": "The Industrial Revolution & the Great Divergence",
+          "targetId": "v10-the-industrial-revolution-and-the-great-divergence"
+        },
+        {
+          "raw": "Collective Intelligence & Coordination Systems",
+          "targetId": "v5-collective-intelligence-and-coordination-systems"
+        },
+        {
+          "raw": "Social Choice & Voting Theory",
+          "targetId": "v8-social-choice-and-voting-theory"
+        },
+        {
+          "raw": "Causal Inference & Causal Models",
+          "targetId": "v5-causal-inference-and-causal-models"
+        },
+        {
+          "raw": "Herbert Simon",
+          "targetId": "v10-herbert-simon"
+        },
+        {
+          "raw": "Political Philosophy",
+          "targetId": "v7-political-philosophy"
+        },
+        {
+          "raw": "Cybernetics & Control Theory",
+          "targetId": "v5-cybernetics-and-control-theory"
+        },
+        {
+          "raw": "Systems Thinking & System Dynamics",
+          "targetId": "v5-systems-thinking-and-system-dynamics"
+        },
+        {
+          "raw": "Anthropology, Cultural Evolution & Technology Studies",
+          "targetId": "v5-anthropology-cultural-evolution-and-technology-studies"
+        },
+        {
+          "raw": "Cartography & Data Visualization",
+          "targetId": "v5-cartography-and-data-visualization"
+        },
+        {
+          "raw": "Operations Research & Optimization",
+          "targetId": "v5-operations-research-and-optimization"
+        },
+        {
+          "raw": "Thermodynamics, Statistical Mechanics & Arrow of Time",
+          "targetId": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time"
+        },
+        {
+          "raw": "Ecology & Ecosystem Dynamics",
+          "targetId": "v6-ecology-and-ecosystem-dynamics"
+        },
+        {
+          "raw": "Stochastic Processes & Random Walks",
+          "targetId": "v6-stochastic-processes-and-random-walks"
+        },
+        {
+          "raw": "Behavioral Ecology & Sociobiology",
+          "targetId": "v6-behavioral-ecology-and-sociobiology"
+        },
+        {
+          "raw": "Cliodynamics & Mathematical History",
+          "targetId": "v6-cliodynamics-and-mathematical-history"
+        },
+        {
+          "raw": "Attention Studies & The Attention Economy",
+          "targetId": "v6-attention-studies-and-the-attention-economy"
+        },
+        {
+          "raw": "Digital Commons & Platform Economics",
+          "targetId": "v7-digital-commons-and-platform-economics"
+        }
+      ],
+      "inDegree": 22,
+      "outDegree": 22
+    },
+    {
+      "id": "v11-evolution",
+      "name": "Evolution",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "Charles Darwin",
+        "Alfred Russel Wallace",
+        "R.A. Fisher",
+        "J.B.S. Haldane",
+        "Theodosius Dobzhansky",
+        "Motoo Kimura",
+        "W.D. Hamilton"
+      ],
+      "description": "The theory that ties biology together: all life shares ancestry, and populations change as heritable variation is sorted by selection and chance. Darwin and Wallace's papers on natural selection were read together in 1858; Fisher, Haldane, and Sewall Wright reconciled the idea with Mendelian genetics; Dobzhansky carried the resulting Modern Synthesis to natural populations; and Kimura's neutral theory (1968) argued that most change at the molecular level is drift rather than adaptation. Hamilton's rule showed how altruism can evolve among relatives. The record runs from the origin of life through the Cambrian explosion and five great mass extinctions, and evolution can now be watched directly, as in Richard Lenski's E. coli lines, running since 1988. Live debates concern the units of selection, how predictable evolution is, and whether niche construction and plasticity call for an extended synthesis. The same logic reaches beyond biology, into culture, algorithms, and ideas.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "7",
+      "pitch": "Descent with modification — variation, selection, and drift behind all of life's diversity",
+      "idCode": "A4",
+      "connections": [
+        {
+          "raw": "Evolutionary Developmental Biology (Evo-Devo)",
+          "targetId": "v5-evolutionary-developmental-biology-evo-devo"
+        },
+        {
+          "raw": "Behavioral Ecology & Sociobiology",
+          "targetId": "v6-behavioral-ecology-and-sociobiology"
+        },
+        {
+          "raw": "Paleontology & Deep Time",
+          "targetId": "v7-paleontology-and-deep-time"
+        },
+        {
+          "raw": "Niche Construction Theory",
+          "targetId": "v8-niche-construction-theory"
+        },
+        {
+          "raw": "Astrobiology & Origin of Life",
+          "targetId": "v6-astrobiology-and-origin-of-life"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
+        },
+        {
+          "raw": "Anthropology, Cultural Evolution & Technology Studies",
+          "targetId": "v5-anthropology-cultural-evolution-and-technology-studies"
+        },
+        {
+          "raw": "Lynn Margulis",
+          "targetId": "v9-lynn-margulis"
+        },
+        {
+          "raw": "Evolutionary Epistemology",
+          "targetId": "v6-evolutionary-epistemology"
+        },
+        {
+          "raw": "The Biology of Aging",
+          "targetId": "v10-the-biology-of-aging"
+        },
+        {
+          "raw": "Artificial Life & Self-Organization",
+          "targetId": "v5-artificial-life-and-self-organization"
+        },
+        {
+          "raw": "Biomimicry & Nature-Inspired Design",
+          "targetId": "v5-biomimicry-and-nature-inspired-design"
+        },
+        {
+          "raw": "Morphogenesis & Biological Pattern Formation",
+          "targetId": "v5-morphogenesis-and-biological-pattern-formation"
+        },
+        {
+          "raw": "Game Theory & Mechanism Design",
+          "targetId": "v5-game-theory-and-mechanism-design"
+        },
+        {
+          "raw": "Neuroscience & Neural Computation",
+          "targetId": "v5-neuroscience-and-neural-computation"
+        },
+        {
+          "raw": "Ecology & Ecosystem Dynamics",
+          "targetId": "v6-ecology-and-ecosystem-dynamics"
+        },
+        {
+          "raw": "Neuroethology",
+          "targetId": "v6-neuroethology"
+        },
+        {
+          "raw": "Chronobiology & Circadian Rhythms",
+          "targetId": "v6-chronobiology-and-circadian-rhythms"
+        },
+        {
+          "raw": "On Growth and Form",
+          "targetId": "v7-on-growth-and-form"
+        },
+        {
+          "raw": "Cell & Molecular Biology",
+          "targetId": "v7-cell-and-molecular-biology"
+        },
+        {
+          "raw": "Immunology",
+          "targetId": "v7-immunology"
+        },
+        {
+          "raw": "Synthetic Biology & CRISPR-era Genetics",
+          "targetId": "v7-synthetic-biology-and-crispr-era-genetics"
+        }
+      ],
+      "inDegree": 22,
+      "outDegree": 22
+    },
+    {
+      "id": "v11-filmmaking-techniques",
+      "name": "Filmmaking Techniques",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "Lev Kuleshov",
+        "Sergei Eisenstein",
+        "Orson Welles",
+        "Alfred Hitchcock",
+        "Akira Kurosawa",
+        "Walter Murch",
+        "Roger Deakins"
+      ],
+      "description": "The craft of building meaning and feeling out of shots, light, sound, and time. Framing, lens choice, and camera movement decide what the viewer sees and from where; lighting and color set the emotional register; production design builds the world; and sound does much of its work unnoticed. Editing is often called the one technique cinema did not inherit from an older art: Kuleshov's experiments suggested that viewers read meaning into the join between two shots, Eisenstein built montage on their collision, and Walter Murch's Rule of Six puts emotion ahead of continuity when choosing a cut. Screenwriting and directing bind these choices into one work, which makes film a useful study in orchestrating many crafts at once. German Expressionism, Italian Neorealism, and the French New Wave each rewrote the grammar in turn, and virtual production is rewriting it again.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "6",
+      "pitch": "The craft of the moving image — how shot, light, cut, and sound steer attention and feeling",
+      "idCode": "A5",
+      "connections": [
+        {
+          "raw": "Photography & Optics",
+          "targetId": "v5-photography-and-optics"
+        },
+        {
+          "raw": "Rhetoric, Narrative Theory & Story Systems",
+          "targetId": "v5-rhetoric-narrative-theory-and-story-systems"
+        },
+        {
+          "raw": "Andrei Tarkovsky",
+          "targetId": "v7-andrei-tarkovsky"
+        },
+        {
+          "raw": "Akira Kurosawa",
+          "targetId": "v7-akira-kurosawa"
+        },
+        {
+          "raw": "Hayao Miyazaki / Studio Ghibli",
+          "targetId": "v7-hayao-miyazaki-studio-ghibli"
+        },
+        {
+          "raw": "Semiotics, Structuralism & The Science of Signs",
+          "targetId": "v5-semiotics-structuralism-and-the-science-of-signs"
+        },
+        {
+          "raw": "Color Science & Theory",
+          "targetId": "v5-color-science-and-theory"
+        },
+        {
+          "raw": "Music Theory",
+          "targetId": "v11-music-theory"
+        },
+        {
+          "raw": "Computer Graphics & Computational Imaging",
+          "targetId": "v5-computer-graphics-and-computational-imaging"
+        },
+        {
+          "raw": "Aesthetics & Philosophy of Art",
+          "targetId": "v5-aesthetics-and-philosophy-of-art"
+        },
+        {
+          "raw": "Comparative Mythology & Depth Psychology",
+          "targetId": "v6-comparative-mythology-and-depth-psychology"
+        }
+      ],
+      "inDegree": 11,
+      "outDegree": 11
+    },
+    {
+      "id": "v11-genetic-algorithms-and-genetic-programming",
+      "name": "Genetic Algorithms & Genetic Programming",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "John Holland",
+        "Ingo Rechenberg",
+        "Hans-Paul Schwefel",
+        "Lawrence Fogel",
+        "David Goldberg",
+        "John Koza",
+        "Kalyanmoy Deb"
+      ],
+      "description": "Search and design by simulated evolution: keep a population of candidate solutions, favor the better ones, recombine and mutate them, and repeat. The idea arose several times in the 1960s, as Rechenberg and Schwefel's evolution strategies in Berlin, Lawrence Fogel's evolutionary programming, and John Holland's genetic algorithms in Michigan, which Goldberg's 1989 textbook later made standard. Koza's genetic programming evolves programs themselves, usually as expression trees; NSGA-II, by Kalyanmoy Deb and colleagues, evolves whole fronts of trade-offs; and NEAT grows neural networks by adding structure over time. The methods need no gradients, only a way to score a candidate, which suits awkward design problems such as the antenna NASA evolved for its ST5 mission. The limits are part of the topic: the schema theorem explains less than was once hoped, the No Free Lunch theorems rule out a universally best optimizer, and a badly chosen fitness function gets exactly what it asks for.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "8",
+      "pitch": "Search by simulated evolution — populations of candidate solutions, bred, mutated, and selected",
+      "idCode": "A6",
+      "connections": [
+        {
+          "raw": "Evolution",
+          "targetId": "v11-evolution"
+        },
+        {
+          "raw": "Operations Research & Optimization",
+          "targetId": "v5-operations-research-and-optimization"
+        },
+        {
+          "raw": "Artificial Life & Self-Organization",
+          "targetId": "v5-artificial-life-and-self-organization"
+        },
+        {
+          "raw": "Machine Learning & Statistical Learning Theory",
+          "targetId": "v5-machine-learning-and-statistical-learning-theory"
+        },
+        {
+          "raw": "Reinforcement Learning",
+          "targetId": "v6-reinforcement-learning"
+        },
+        {
+          "raw": "Complex Systems & Chaos Theory",
+          "targetId": "v5-complex-systems-and-chaos-theory"
+        },
+        {
+          "raw": "Biomimicry & Nature-Inspired Design",
+          "targetId": "v5-biomimicry-and-nature-inspired-design"
+        },
+        {
+          "raw": "Robotics & Embodied Intelligence",
+          "targetId": "v5-robotics-and-embodied-intelligence"
+        },
+        {
+          "raw": "Algorithmic Art & Creative Coding",
+          "targetId": "v11-algorithmic-art-and-creative-coding"
+        },
+        {
+          "raw": "Goodhart's Law & the Limits of Metrics",
+          "targetId": "v10-goodharts-law-and-the-limits-of-metrics"
+        }
+      ],
+      "inDegree": 10,
+      "outDegree": 10
+    },
+    {
+      "id": "v11-music-theory",
+      "name": "Music Theory",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "Pythagoras",
+        "Jean-Philippe Rameau",
+        "Johann Joseph Fux",
+        "Heinrich Schenker",
+        "Arnold Schoenberg",
+        "Fred Lerdahl",
+        "Ray Jackendoff"
+      ],
+      "description": "The grammar of pitch and time: how intervals, scales, chords, meter, and form create expectation and release. The tradition credited to Pythagoras tied consonance to simple string-length ratios, and because stacked perfect fifths never quite close on an octave, every tuning system is a compromise. Rameau recast harmony around chord roots and their progressions (1722); Fux codified counterpoint as the art of independent lines (1725); Schenker read whole movements as elaborations of a simple underlying structure; and Schoenberg set all twelve tones on an equal footing. Rhythm has a logic of its own, from meter and syncopation to the layered cycles of West African drumming and Indian tala. Lerdahl and Jackendoff's generative theory (1983) treated listening as a kind of parsing, joining the subject to linguistics and cognitive science. Its rules describe styles rather than laws of nature, so knowing when to break them is part of the study.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "9",
+      "pitch": "The grammar of music — how intervals, scales, harmony, and rhythm create tension and release",
+      "idCode": "A7",
+      "connections": [
+        {
+          "raw": "Musical Acoustics & Psychoacoustics",
+          "targetId": "v5-musical-acoustics-and-psychoacoustics"
+        },
+        {
+          "raw": "Generative Music & Algorithmic Composition",
+          "targetId": "v5-generative-music-and-algorithmic-composition"
+        },
+        {
+          "raw": "Iannis Xenakis",
+          "targetId": "v7-iannis-xenakis"
+        },
+        {
+          "raw": "John Cage",
+          "targetId": "v7-john-cage"
+        },
+        {
+          "raw": "Writing Systems, Notation & Symbolic Representation",
+          "targetId": "v5-writing-systems-notation-and-symbolic-representation"
+        },
+        {
+          "raw": "Cognitive Science & Perception",
+          "targetId": "v5-cognitive-science-and-perception"
+        },
+        {
+          "raw": "Linguistics & Natural Language Structure",
+          "targetId": "v5-linguistics-and-natural-language-structure"
+        },
+        {
+          "raw": "Digital Signal Processing (DSP)",
+          "targetId": "v5-digital-signal-processing-dsp"
+        },
+        {
+          "raw": "Filmmaking Techniques",
+          "targetId": "v11-filmmaking-techniques"
+        },
+        {
+          "raw": "Gödel, Escher, Bach: An Eternal Golden Braid",
+          "targetId": "v7-g-del-escher-bach-an-eternal-golden-braid"
+        },
+        {
+          "raw": "Semiotics, Structuralism & The Science of Signs",
+          "targetId": "v5-semiotics-structuralism-and-the-science-of-signs"
+        },
+        {
+          "raw": "Mathematical Physics & Symmetry",
+          "targetId": "v5-mathematical-physics-and-symmetry"
+        },
+        {
+          "raw": "Chronobiology & Circadian Rhythms",
+          "targetId": "v6-chronobiology-and-circadian-rhythms"
+        }
+      ],
+      "inDegree": 13,
+      "outDegree": 13
+    },
+    {
+      "id": "v11-probability",
+      "name": "Probability",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "Blaise Pascal",
+        "Pierre de Fermat",
+        "Jacob Bernoulli",
+        "Thomas Bayes",
+        "Pierre-Simon Laplace",
+        "Andrey Markov",
+        "Andrey Kolmogorov"
+      ],
+      "description": "The mathematics of uncertainty. It took shape around a gambling problem in the 1654 letters of Pascal and Fermat, gained its first limit theorem with Jacob Bernoulli's law of large numbers, and got its modern foundation in 1933, when Kolmogorov rebuilt it on measure theory. Random variables, conditioning, and expectation are the working tools; the law of large numbers and the central limit theorem explain why averages are so dependable; and Markov chains, martingales, and Brownian motion carry the subject into time. Bayes' theorem turns it into a rule for learning from evidence, and the whole apparatus sits underneath statistics, machine learning, information theory, and statistical mechanics. What a probability actually is, whether a long-run frequency, a degree of belief, or a physical propensity, remains unsettled, and puzzles such as Monty Hall show how poorly intuition handles even simple cases.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "8",
+      "pitch": "The mathematics of uncertainty — from a gambler's puzzle to the common language of science",
+      "idCode": "A8",
+      "connections": [
+        {
+          "raw": "Statistics (Classical & Modern)",
+          "targetId": "v7-statistics-classical-and-modern"
+        },
+        {
+          "raw": "Stochastic Processes & Random Walks",
+          "targetId": "v6-stochastic-processes-and-random-walks"
+        },
+        {
+          "raw": "Probabilistic Programming & Graphical Models",
+          "targetId": "v6-probabilistic-programming-and-graphical-models"
+        },
+        {
+          "raw": "Information Theory",
+          "targetId": "v5-information-theory"
+        },
+        {
+          "raw": "Decision Theory & Rationality",
+          "targetId": "v5-decision-theory-and-rationality"
+        },
+        {
+          "raw": "Machine Learning & Statistical Learning Theory",
+          "targetId": "v5-machine-learning-and-statistical-learning-theory"
+        },
+        {
+          "raw": "Causal Inference & Causal Models",
+          "targetId": "v5-causal-inference-and-causal-models"
+        },
+        {
+          "raw": "Extreme Value Theory & Fat Tails",
+          "targetId": "v8-extreme-value-theory-and-fat-tails"
+        },
+        {
+          "raw": "Thermodynamics, Statistical Mechanics & Arrow of Time",
+          "targetId": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time"
+        },
+        {
+          "raw": "Real & Complex Analysis",
+          "targetId": "v7-real-and-complex-analysis"
+        },
+        {
+          "raw": "Epistemology & Philosophy of Knowledge",
+          "targetId": "v5-epistemology-and-philosophy-of-knowledge"
+        },
+        {
+          "raw": "Iannis Xenakis",
+          "targetId": "v7-iannis-xenakis"
+        }
+      ],
+      "inDegree": 12,
+      "outDegree": 12
+    },
+    {
+      "id": "v11-relativity",
+      "name": "Relativity",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "Albert Einstein",
+        "Hendrik Lorentz",
+        "Henri Poincaré",
+        "Hermann Minkowski",
+        "Karl Schwarzschild",
+        "Arthur Eddington",
+        "John Archibald Wheeler"
+      ],
+      "description": "Einstein's two theories of space, time, and gravity. Special relativity (1905) starts from two postulates, that the laws of physics are the same in every inertial frame and that light has the same speed for every such observer, and concludes that simultaneity is relative, moving clocks run slow, and mass is a form of energy. Lorentz and Poincaré had found much of the mathematics; Minkowski recast it as the geometry of a four-dimensional spacetime. General relativity (1915) begins from the equivalence principle and ends with gravity as curvature: in Wheeler's summary, spacetime tells matter how to move, and matter tells spacetime how to curve. It explained Mercury's drifting orbit, predicted the bending of starlight that Eddington's 1919 expedition set out to measure, and led to black holes and to the gravitational waves LIGO first detected in 2015. Satellite navigation relies on its corrections. It has yet to be reconciled with quantum mechanics, which makes it both a finished theory and an open frontier.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "10",
+      "pitch": "Space, time, and gravity remade — from the speed of light to curved spacetime and black holes",
+      "idCode": "A9",
+      "connections": [
+        {
+          "raw": "Classical Mechanics & Electromagnetism",
+          "targetId": "v10-classical-mechanics-and-electromagnetism"
+        },
+        {
+          "raw": "Mathematical Physics & Symmetry",
+          "targetId": "v5-mathematical-physics-and-symmetry"
+        },
+        {
+          "raw": "Cosmology & Astrophysics",
+          "targetId": "v7-cosmology-and-astrophysics"
+        },
+        {
+          "raw": "Quantum Mechanics (as physics)",
+          "targetId": "v7-quantum-mechanics-as-physics"
+        },
+        {
+          "raw": "Geometry, Topology & Spatial Computation",
+          "targetId": "v5-geometry-topology-and-spatial-computation"
+        },
+        {
+          "raw": "Henri Poincaré",
+          "targetId": "v9-henri-poincare"
+        },
+        {
+          "raw": "Philosophy of Time",
+          "targetId": "v6-philosophy-of-time"
+        },
+        {
+          "raw": "The Road to Reality",
+          "targetId": "v7-the-road-to-reality"
+        },
+        {
+          "raw": "The Structure of Scientific Revolutions",
+          "targetId": "v10-the-structure-of-scientific-revolutions"
+        }
+      ],
+      "inDegree": 9,
+      "outDegree": 9
+    },
+    {
+      "id": "v11-theory-of-computation",
+      "name": "Theory of Computation",
+      "version": "v11",
+      "sourceFile": "research-topics.csv",
+      "sourceDate": "2026-12-28",
+      "group": "A",
+      "groupLabel": "Group A — Disciplines & Fields",
+      "keyFigures": [
+        "Kurt Gödel",
+        "Alonzo Church",
+        "Alan Turing",
+        "Stephen Kleene",
+        "Emil Post",
+        "Noam Chomsky",
+        "Michael Rabin"
+      ],
+      "description": "What can be computed by any machine at all, and what never can. Hilbert asked for a procedure that would decide every statement of mathematical logic; Gödel's incompleteness theorems (1931) undercut his wider program, and in 1936 Church and Turing showed independently that no such procedure exists. Turing's argument came with a machine simple enough to analyze yet general enough to run any program, and its undecidable questions, now taught as the halting problem, became the model for proofs of impossibility. That lambda calculus, Turing machines, and recursive functions all capture the same class of functions is the main evidence for the Church–Turing thesis. Automata theory sorts weaker machines alongside the Chomsky hierarchy of grammars, the working theory behind parsers and regular expressions, and complexity theory asks what stays feasible once it is possible. It is a common root of logic, programming languages, and the study of what formal reasoning cannot do.",
+      "tier": "A",
+      "phase": null,
+      "likelyPhase": "10",
+      "pitch": "What can be computed at all, and what never can — automata, Turing machines, and the halting problem",
+      "idCode": "A10",
+      "connections": [
+        {
+          "raw": "Computational Complexity & Intractability",
+          "targetId": "v8-computational-complexity-and-intractability"
+        },
+        {
+          "raw": "Logic, Formal Semantics & Model Theory",
+          "targetId": "v5-logic-formal-semantics-and-model-theory"
+        },
+        {
+          "raw": "Functional Programming & Lambda Calculus",
+          "targetId": "v6-functional-programming-and-lambda-calculus"
+        },
+        {
+          "raw": "Compiler Design & Programming Language Theory",
+          "targetId": "v5-compiler-design-and-programming-language-theory"
+        },
+        {
+          "raw": "Recursion & Self-Reference",
+          "targetId": "v9-recursion-and-self-reference"
+        },
+        {
+          "raw": "Type Theory & Homotopy Type Theory",
+          "targetId": "v6-type-theory-and-homotopy-type-theory"
+        },
+        {
+          "raw": "Philosophy of Mathematics",
+          "targetId": "v5-philosophy-of-mathematics"
+        },
+        {
+          "raw": "Linguistics & Natural Language Structure",
+          "targetId": "v5-linguistics-and-natural-language-structure"
+        },
+        {
+          "raw": "History of Computing & The Personal Computer Revolution",
+          "targetId": "v5-history-of-computing-and-the-personal-computer-revolution"
+        },
+        {
+          "raw": "Writing Systems, Notation & Symbolic Representation",
+          "targetId": "v5-writing-systems-notation-and-symbolic-representation"
+        },
+        {
+          "raw": "Quantum Computing & Quantum Information",
+          "targetId": "v5-quantum-computing-and-quantum-information"
+        },
+        {
+          "raw": "Formal Verification & Model Checking",
+          "targetId": "v6-formal-verification-and-model-checking"
+        },
+        {
+          "raw": "Concurrency Theory",
+          "targetId": "v6-concurrency-theory"
+        },
+        {
+          "raw": "Reservoir Computing & Neuromorphic Computation",
+          "targetId": "v6-reservoir-computing-and-neuromorphic-computation"
+        },
+        {
+          "raw": "Donald Knuth",
+          "targetId": "v7-donald-knuth"
+        },
+        {
+          "raw": "Gödel, Escher, Bach: An Eternal Golden Braid",
+          "targetId": "v7-g-del-escher-bach-an-eternal-golden-braid"
+        },
+        {
+          "raw": "Structure and Interpretation of Computer Programs (SICP)",
+          "targetId": "v7-structure-and-interpretation-of-computer-programs-sicp"
+        }
+      ],
+      "inDegree": 17,
+      "outDegree": 17
     }
   ],
   "edges": [
@@ -15528,6 +16645,11 @@ window.RESEARCH_DATA = {
       "source": "v5-cybernetics-and-control-theory",
       "target": "v5-complex-systems-and-chaos-theory",
       "raw": "complex systems"
+    },
+    {
+      "source": "v5-cybernetics-and-control-theory",
+      "target": "v11-economics",
+      "raw": "economics"
     },
     {
       "source": "v5-cybernetics-and-control-theory",
@@ -15718,6 +16840,11 @@ window.RESEARCH_DATA = {
       "source": "v5-information-theory",
       "target": "v10-andean-khipu",
       "raw": "Andean Khipu"
+    },
+    {
+      "source": "v5-information-theory",
+      "target": "v11-probability",
+      "raw": "Probability"
     },
     {
       "source": "v5-complex-systems-and-chaos-theory",
@@ -15913,6 +17040,11 @@ window.RESEARCH_DATA = {
       "source": "v5-complex-systems-and-chaos-theory",
       "target": "v5-systems-thinking-and-system-dynamics",
       "raw": "Systems Thinking & System Dynamics"
+    },
+    {
+      "source": "v5-complex-systems-and-chaos-theory",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "Genetic Algorithms & Genetic Programming"
     },
     {
       "source": "v5-network-science-and-graph-theory",
@@ -16136,6 +17268,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-systems-thinking-and-system-dynamics",
+      "target": "v11-economics",
+      "raw": "economics"
+    },
+    {
+      "source": "v5-systems-thinking-and-system-dynamics",
       "target": "v5-complex-systems-and-chaos-theory",
       "raw": "complexity science"
     },
@@ -16236,6 +17373,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-causal-inference-and-causal-models",
+      "target": "v11-economics",
+      "raw": "economics"
+    },
+    {
+      "source": "v5-causal-inference-and-causal-models",
       "target": "v5-neuroscience-and-neural-computation",
       "raw": "neuroscience"
     },
@@ -16258,6 +17400,11 @@ window.RESEARCH_DATA = {
       "source": "v5-causal-inference-and-causal-models",
       "target": "v10-intelligence-analysis",
       "raw": "Intelligence Analysis"
+    },
+    {
+      "source": "v5-causal-inference-and-causal-models",
+      "target": "v11-probability",
+      "raw": "Probability"
     },
     {
       "source": "v5-category-theory-and-abstract-algebra",
@@ -16535,6 +17682,11 @@ window.RESEARCH_DATA = {
       "raw": "Probabilistic Programming & Graphical Models"
     },
     {
+      "source": "v5-cognitive-science-and-perception",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
+    },
+    {
       "source": "v5-distributed-cognition-and-the-extended-mind",
       "target": "v5-cognitive-science-and-perception",
       "raw": "Cognitive science"
@@ -16626,6 +17778,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-ecological-psychology-and-affordance-theory",
+      "target": "v11-architecture",
+      "raw": "architecture"
+    },
+    {
+      "source": "v5-ecological-psychology-and-affordance-theory",
       "target": "v5-robotics-and-embodied-intelligence",
       "raw": "robotics"
     },
@@ -16678,6 +17835,16 @@ window.RESEARCH_DATA = {
       "source": "v5-artificial-life-and-self-organization",
       "target": "v5-complex-systems-and-chaos-theory",
       "raw": "Complex systems"
+    },
+    {
+      "source": "v5-artificial-life-and-self-organization",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "genetic algorithms"
+    },
+    {
+      "source": "v5-artificial-life-and-self-organization",
+      "target": "v11-evolution",
+      "raw": "evolution"
     },
     {
       "source": "v5-artificial-life-and-self-organization",
@@ -16748,6 +17915,11 @@ window.RESEARCH_DATA = {
       "source": "v5-artificial-life-and-self-organization",
       "target": "v9-maturana-and-varela",
       "raw": "Humberto Maturana & Francisco Varela"
+    },
+    {
+      "source": "v5-artificial-life-and-self-organization",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art & Creative Coding"
     },
     {
       "source": "v5-collective-intelligence-and-coordination-systems",
@@ -16865,6 +18037,11 @@ window.RESEARCH_DATA = {
       "raw": "Social Psychology"
     },
     {
+      "source": "v5-collective-intelligence-and-coordination-systems",
+      "target": "v11-economics",
+      "raw": "Economics"
+    },
+    {
       "source": "v5-semiotics-structuralism-and-the-science-of-signs",
       "target": "v5-linguistics-and-natural-language-structure",
       "raw": "Linguistics"
@@ -16878,6 +18055,16 @@ window.RESEARCH_DATA = {
       "source": "v5-semiotics-structuralism-and-the-science-of-signs",
       "target": "v5-typography-and-graphic-design-history",
       "raw": "typography"
+    },
+    {
+      "source": "v5-semiotics-structuralism-and-the-science-of-signs",
+      "target": "v11-filmmaking-techniques",
+      "raw": "filmmaking"
+    },
+    {
+      "source": "v5-semiotics-structuralism-and-the-science-of-signs",
+      "target": "v11-music-theory",
+      "raw": "music theory"
     },
     {
       "source": "v5-semiotics-structuralism-and-the-science-of-signs",
@@ -17016,6 +18203,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-philosophy-of-mathematics",
+      "target": "v11-theory-of-computation",
+      "raw": "computation theory"
+    },
+    {
+      "source": "v5-philosophy-of-mathematics",
       "target": "v5-epistemology-and-philosophy-of-knowledge",
       "raw": "epistemology"
     },
@@ -17063,6 +18255,11 @@ window.RESEARCH_DATA = {
       "source": "v5-phenomenology-and-embodied-experience",
       "target": "v5-eastern-philosophy",
       "raw": "Eastern philosophy"
+    },
+    {
+      "source": "v5-phenomenology-and-embodied-experience",
+      "target": "v11-architecture",
+      "raw": "architecture"
     },
     {
       "source": "v5-phenomenology-and-embodied-experience",
@@ -17480,6 +18677,11 @@ window.RESEARCH_DATA = {
       "raw": "The Structure of Scientific Revolutions"
     },
     {
+      "source": "v5-epistemology-and-philosophy-of-knowledge",
+      "target": "v11-probability",
+      "raw": "Probability"
+    },
+    {
       "source": "v5-history-and-philosophy-of-science",
       "target": "v5-epistemology-and-philosophy-of-knowledge",
       "raw": "Epistemology"
@@ -17573,6 +18775,11 @@ window.RESEARCH_DATA = {
       "source": "v5-anthropology-cultural-evolution-and-technology-studies",
       "target": "v5-game-theory-and-mechanism-design",
       "raw": "Game theory"
+    },
+    {
+      "source": "v5-anthropology-cultural-evolution-and-technology-studies",
+      "target": "v11-economics",
+      "raw": "economics"
     },
     {
       "source": "v5-anthropology-cultural-evolution-and-technology-studies",
@@ -17725,6 +18932,11 @@ window.RESEARCH_DATA = {
       "raw": "Polynesian Wayfinding"
     },
     {
+      "source": "v5-anthropology-cultural-evolution-and-technology-studies",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
       "source": "v5-aesthetics-and-philosophy-of-art",
       "target": "v5-phenomenology-and-embodied-experience",
       "raw": "Phenomenology"
@@ -17733,6 +18945,16 @@ window.RESEARCH_DATA = {
       "source": "v5-aesthetics-and-philosophy-of-art",
       "target": "v5-cognitive-science-and-perception",
       "raw": "cognitive science"
+    },
+    {
+      "source": "v5-aesthetics-and-philosophy-of-art",
+      "target": "v11-architecture",
+      "raw": "architecture"
+    },
+    {
+      "source": "v5-aesthetics-and-philosophy-of-art",
+      "target": "v11-filmmaking-techniques",
+      "raw": "filmmaking"
     },
     {
       "source": "v5-aesthetics-and-philosophy-of-art",
@@ -17813,6 +19035,11 @@ window.RESEARCH_DATA = {
       "source": "v5-aesthetics-and-philosophy-of-art",
       "target": "v10-art-history",
       "raw": "Art History"
+    },
+    {
+      "source": "v5-aesthetics-and-philosophy-of-art",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art & Creative Coding"
     },
     {
       "source": "v5-media-theory-and-philosophy-of-technology",
@@ -17970,6 +19197,16 @@ window.RESEARCH_DATA = {
       "raw": "Constructed Languages"
     },
     {
+      "source": "v5-linguistics-and-natural-language-structure",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
+    },
+    {
+      "source": "v5-linguistics-and-natural-language-structure",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
+    },
+    {
       "source": "v5-logic-formal-semantics-and-model-theory",
       "target": "v5-philosophy-of-mathematics",
       "raw": "Philosophy of mathematics"
@@ -18090,6 +19327,16 @@ window.RESEARCH_DATA = {
       "raw": "Formal Verification & Model Checking"
     },
     {
+      "source": "v5-logic-formal-semantics-and-model-theory",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
+    },
+    {
+      "source": "v5-rhetoric-narrative-theory-and-story-systems",
+      "target": "v11-filmmaking-techniques",
+      "raw": "Filmmaking"
+    },
+    {
       "source": "v5-rhetoric-narrative-theory-and-story-systems",
       "target": "v5-semiotics-structuralism-and-the-science-of-signs",
       "raw": "semiotics"
@@ -18098,6 +19345,11 @@ window.RESEARCH_DATA = {
       "source": "v5-rhetoric-narrative-theory-and-story-systems",
       "target": "v5-game-design-ludology-and-interactive-systems",
       "raw": "game design"
+    },
+    {
+      "source": "v5-rhetoric-narrative-theory-and-story-systems",
+      "target": "v11-architecture",
+      "raw": "architecture"
     },
     {
       "source": "v5-rhetoric-narrative-theory-and-story-systems",
@@ -18168,6 +19420,16 @@ window.RESEARCH_DATA = {
       "source": "v5-writing-systems-notation-and-symbolic-representation",
       "target": "v5-typography-and-graphic-design-history",
       "raw": "typography"
+    },
+    {
+      "source": "v5-writing-systems-notation-and-symbolic-representation",
+      "target": "v11-music-theory",
+      "raw": "music theory"
+    },
+    {
+      "source": "v5-writing-systems-notation-and-symbolic-representation",
+      "target": "v11-theory-of-computation",
+      "raw": "computation theory"
     },
     {
       "source": "v5-writing-systems-notation-and-symbolic-representation",
@@ -18330,6 +19592,11 @@ window.RESEARCH_DATA = {
       "raw": "Electronics & the Semiconductor"
     },
     {
+      "source": "v5-history-of-computing-and-the-personal-computer-revolution",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
+    },
+    {
       "source": "v5-generative-music-and-algorithmic-composition",
       "target": "v5-digital-signal-processing-dsp",
       "raw": "DSP"
@@ -18400,6 +19667,21 @@ window.RESEARCH_DATA = {
       "raw": "The Science of Creativity"
     },
     {
+      "source": "v5-generative-music-and-algorithmic-composition",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art & Creative Coding"
+    },
+    {
+      "source": "v5-generative-music-and-algorithmic-composition",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
+    },
+    {
+      "source": "v5-typography-and-graphic-design-history",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
       "source": "v5-typography-and-graphic-design-history",
       "target": "v5-semiotics-structuralism-and-the-science-of-signs",
       "raw": "semiotics"
@@ -18408,6 +19690,11 @@ window.RESEARCH_DATA = {
       "source": "v5-typography-and-graphic-design-history",
       "target": "v5-human-computer-interaction-and-interface-design",
       "raw": "HCI"
+    },
+    {
+      "source": "v5-typography-and-graphic-design-history",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "algorithmic art"
     },
     {
       "source": "v5-typography-and-graphic-design-history",
@@ -18453,6 +19740,11 @@ window.RESEARCH_DATA = {
       "source": "v5-typography-and-graphic-design-history",
       "target": "v5-cartography-and-data-visualization",
       "raw": "Cartography & Data Visualization"
+    },
+    {
+      "source": "v5-photography-and-optics",
+      "target": "v11-filmmaking-techniques",
+      "raw": "Filmmaking"
     },
     {
       "source": "v5-photography-and-optics",
@@ -18530,9 +19822,24 @@ window.RESEARCH_DATA = {
       "raw": "Art History"
     },
     {
+      "source": "v5-color-science-and-theory",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art & Creative Coding"
+    },
+    {
+      "source": "v5-color-science-and-theory",
+      "target": "v11-filmmaking-techniques",
+      "raw": "Filmmaking Techniques"
+    },
+    {
       "source": "v5-cartography-and-data-visualization",
       "target": "v5-network-science-and-graph-theory",
       "raw": "Network science"
+    },
+    {
+      "source": "v5-cartography-and-data-visualization",
+      "target": "v11-economics",
+      "raw": "economics"
     },
     {
       "source": "v5-cartography-and-data-visualization",
@@ -18731,6 +20038,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-game-design-ludology-and-interactive-systems",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "algorithmic art"
+    },
+    {
+      "source": "v5-game-design-ludology-and-interactive-systems",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "AI"
     },
@@ -18818,6 +20130,21 @@ window.RESEARCH_DATA = {
       "source": "v5-computer-graphics-and-computational-imaging",
       "target": "v7-linear-algebra",
       "raw": "Linear Algebra"
+    },
+    {
+      "source": "v5-computer-graphics-and-computational-imaging",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art & Creative Coding"
+    },
+    {
+      "source": "v5-computer-graphics-and-computational-imaging",
+      "target": "v11-filmmaking-techniques",
+      "raw": "Filmmaking Techniques"
+    },
+    {
+      "source": "v5-pattern-languages-design-methods-and-morphological-analysis",
+      "target": "v11-architecture",
+      "raw": "Architecture"
     },
     {
       "source": "v5-pattern-languages-design-methods-and-morphological-analysis",
@@ -18931,6 +20258,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-geometry-topology-and-spatial-computation",
+      "target": "v11-architecture",
+      "raw": "architecture"
+    },
+    {
+      "source": "v5-geometry-topology-and-spatial-computation",
       "target": "v5-mathematical-physics-and-symmetry",
       "raw": "mathematical physics"
     },
@@ -18995,9 +20327,29 @@ window.RESEARCH_DATA = {
       "raw": "The Road to Reality"
     },
     {
+      "source": "v5-geometry-topology-and-spatial-computation",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art & Creative Coding"
+    },
+    {
+      "source": "v5-geometry-topology-and-spatial-computation",
+      "target": "v11-relativity",
+      "raw": "Relativity"
+    },
+    {
       "source": "v5-biomimicry-and-nature-inspired-design",
       "target": "v5-complex-systems-and-chaos-theory",
       "raw": "Complex systems"
+    },
+    {
+      "source": "v5-biomimicry-and-nature-inspired-design",
+      "target": "v11-evolution",
+      "raw": "evolution"
+    },
+    {
+      "source": "v5-biomimicry-and-nature-inspired-design",
+      "target": "v11-architecture",
+      "raw": "architecture"
     },
     {
       "source": "v5-biomimicry-and-nature-inspired-design",
@@ -19065,9 +20417,24 @@ window.RESEARCH_DATA = {
       "raw": "Symbiosis & Mycorrhizal Networks"
     },
     {
+      "source": "v5-biomimicry-and-nature-inspired-design",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "Genetic Algorithms & Genetic Programming"
+    },
+    {
+      "source": "v5-morphogenesis-and-biological-pattern-formation",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
       "source": "v5-morphogenesis-and-biological-pattern-formation",
       "target": "v5-biomimicry-and-nature-inspired-design",
       "raw": "biomimicry"
+    },
+    {
+      "source": "v5-morphogenesis-and-biological-pattern-formation",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "generative art"
     },
     {
       "source": "v5-morphogenesis-and-biological-pattern-formation",
@@ -19083,6 +20450,11 @@ window.RESEARCH_DATA = {
       "source": "v5-morphogenesis-and-biological-pattern-formation",
       "target": "v5-artificial-life-and-self-organization",
       "raw": "artificial life"
+    },
+    {
+      "source": "v5-morphogenesis-and-biological-pattern-formation",
+      "target": "v11-architecture",
+      "raw": "architecture"
     },
     {
       "source": "v5-morphogenesis-and-biological-pattern-formation",
@@ -19201,6 +20573,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-musical-acoustics-and-psychoacoustics",
+      "target": "v11-architecture",
+      "raw": "architecture (acoustic space)"
+    },
+    {
+      "source": "v5-musical-acoustics-and-psychoacoustics",
       "target": "v7-horology-and-mechanical-watchmaking",
       "raw": "Horology & Mechanical Watchmaking"
     },
@@ -19213,6 +20590,11 @@ window.RESEARCH_DATA = {
       "source": "v5-musical-acoustics-and-psychoacoustics",
       "target": "v5-neuroscience-and-neural-computation",
       "raw": "Neuroscience & Neural Computation"
+    },
+    {
+      "source": "v5-musical-acoustics-and-psychoacoustics",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
     },
     {
       "source": "v5-decision-theory-and-rationality",
@@ -19228,6 +20610,11 @@ window.RESEARCH_DATA = {
       "source": "v5-decision-theory-and-rationality",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "AI"
+    },
+    {
+      "source": "v5-decision-theory-and-rationality",
+      "target": "v11-economics",
+      "raw": "economics"
     },
     {
       "source": "v5-decision-theory-and-rationality",
@@ -19313,6 +20700,21 @@ window.RESEARCH_DATA = {
       "source": "v5-decision-theory-and-rationality",
       "target": "v10-herbert-simon",
       "raw": "Herbert Simon"
+    },
+    {
+      "source": "v5-decision-theory-and-rationality",
+      "target": "v11-probability",
+      "raw": "Probability"
+    },
+    {
+      "source": "v5-game-theory-and-mechanism-design",
+      "target": "v11-economics",
+      "raw": "Economics"
+    },
+    {
+      "source": "v5-game-theory-and-mechanism-design",
+      "target": "v11-evolution",
+      "raw": "evolution"
     },
     {
       "source": "v5-game-theory-and-mechanism-design",
@@ -19456,6 +20858,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-operations-research-and-optimization",
+      "target": "v11-economics",
+      "raw": "economics"
+    },
+    {
+      "source": "v5-operations-research-and-optimization",
       "target": "v5-cybernetics-and-control-theory",
       "raw": "control theory"
     },
@@ -19513,6 +20920,11 @@ window.RESEARCH_DATA = {
       "source": "v5-operations-research-and-optimization",
       "target": "v10-military-strategy-sun-tzu-clausewitz-boyd",
       "raw": "Military Strategy (Sun Tzu, Clausewitz, Boyd)"
+    },
+    {
+      "source": "v5-operations-research-and-optimization",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "Genetic Algorithms & Genetic Programming"
     },
     {
       "source": "v5-digital-signal-processing-dsp",
@@ -19580,6 +20992,11 @@ window.RESEARCH_DATA = {
       "raw": "Real & Complex Analysis"
     },
     {
+      "source": "v5-digital-signal-processing-dsp",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
+    },
+    {
       "source": "v5-compiler-design-and-programming-language-theory",
       "target": "v5-category-theory-and-abstract-algebra",
       "raw": "Category theory"
@@ -19588,6 +21005,11 @@ window.RESEARCH_DATA = {
       "source": "v5-compiler-design-and-programming-language-theory",
       "target": "v5-logic-formal-semantics-and-model-theory",
       "raw": "logic"
+    },
+    {
+      "source": "v5-compiler-design-and-programming-language-theory",
+      "target": "v11-theory-of-computation",
+      "raw": "computation theory"
     },
     {
       "source": "v5-compiler-design-and-programming-language-theory",
@@ -19643,6 +21065,11 @@ window.RESEARCH_DATA = {
       "source": "v5-quantum-computing-and-quantum-information",
       "target": "v5-information-theory",
       "raw": "Information theory"
+    },
+    {
+      "source": "v5-quantum-computing-and-quantum-information",
+      "target": "v11-theory-of-computation",
+      "raw": "computation theory"
     },
     {
       "source": "v5-quantum-computing-and-quantum-information",
@@ -19770,6 +21197,11 @@ window.RESEARCH_DATA = {
       "raw": "Brain-Computer Interfaces & Spatial Computing"
     },
     {
+      "source": "v5-robotics-and-embodied-intelligence",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "Genetic Algorithms & Genetic Programming"
+    },
+    {
       "source": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
       "target": "v5-information-theory",
       "raw": "Information theory"
@@ -19783,6 +21215,11 @@ window.RESEARCH_DATA = {
       "source": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
       "target": "v10-classical-mechanics-and-electromagnetism",
       "raw": "physics"
+    },
+    {
+      "source": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
+      "target": "v11-economics",
+      "raw": "economics (energy flows)"
     },
     {
       "source": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
@@ -19848,6 +21285,16 @@ window.RESEARCH_DATA = {
       "source": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
       "target": "v10-the-industrial-revolution-and-the-great-divergence",
       "raw": "The Industrial Revolution & the Great Divergence"
+    },
+    {
+      "source": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
+      "target": "v11-probability",
+      "raw": "Probability"
+    },
+    {
+      "source": "v5-machine-learning-and-statistical-learning-theory",
+      "target": "v11-probability",
+      "raw": "Probability"
     },
     {
       "source": "v5-machine-learning-and-statistical-learning-theory",
@@ -20055,6 +21502,16 @@ window.RESEARCH_DATA = {
       "raw": "Metaphor Theory & Conceptual Blending"
     },
     {
+      "source": "v5-machine-learning-and-statistical-learning-theory",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "Genetic Algorithms & Genetic Programming"
+    },
+    {
+      "source": "v5-mathematical-physics-and-symmetry",
+      "target": "v11-relativity",
+      "raw": "Relativity"
+    },
+    {
       "source": "v5-mathematical-physics-and-symmetry",
       "target": "v5-quantum-computing-and-quantum-information",
       "raw": "quantum computing"
@@ -20068,6 +21525,21 @@ window.RESEARCH_DATA = {
       "source": "v5-mathematical-physics-and-symmetry",
       "target": "v5-category-theory-and-abstract-algebra",
       "raw": "category theory"
+    },
+    {
+      "source": "v5-mathematical-physics-and-symmetry",
+      "target": "v11-music-theory",
+      "raw": "music theory"
+    },
+    {
+      "source": "v5-mathematical-physics-and-symmetry",
+      "target": "v11-architecture",
+      "raw": "architecture"
+    },
+    {
+      "source": "v5-mathematical-physics-and-symmetry",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "generative art"
     },
     {
       "source": "v5-mathematical-physics-and-symmetry",
@@ -20128,6 +21600,11 @@ window.RESEARCH_DATA = {
       "source": "v5-neuroscience-and-neural-computation",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "AI"
+    },
+    {
+      "source": "v5-neuroscience-and-neural-computation",
+      "target": "v11-evolution",
+      "raw": "evolution"
     },
     {
       "source": "v5-neuroscience-and-neural-computation",
@@ -20221,6 +21698,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-materials-science-metamaterials-and-programmable-matter",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
+      "source": "v5-materials-science-metamaterials-and-programmable-matter",
       "target": "v5-biomimicry-and-nature-inspired-design",
       "raw": "biomimicry"
     },
@@ -20271,6 +21753,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v5-evolutionary-developmental-biology-evo-devo",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v5-evolutionary-developmental-biology-evo-devo",
       "target": "v5-morphogenesis-and-biological-pattern-formation",
       "raw": "morphogenesis"
     },
@@ -20288,6 +21775,11 @@ window.RESEARCH_DATA = {
       "source": "v5-evolutionary-developmental-biology-evo-devo",
       "target": "v5-complex-systems-and-chaos-theory",
       "raw": "complex systems"
+    },
+    {
+      "source": "v5-evolutionary-developmental-biology-evo-devo",
+      "target": "v11-architecture",
+      "raw": "architecture"
     },
     {
       "source": "v5-evolutionary-developmental-biology-evo-devo",
@@ -20333,6 +21825,11 @@ window.RESEARCH_DATA = {
       "source": "v6-fractal-geometry-and-self-similarity",
       "target": "v5-morphogenesis-and-biological-pattern-formation",
       "raw": "Morphogenesis"
+    },
+    {
+      "source": "v6-fractal-geometry-and-self-similarity",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art & Creative Coding"
     },
     {
       "source": "v6-fractal-geometry-and-self-similarity",
@@ -20631,8 +22128,18 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-ecology-and-ecosystem-dynamics",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v6-ecology-and-ecosystem-dynamics",
       "target": "v5-collective-intelligence-and-coordination-systems",
       "raw": "Collective Intelligence"
+    },
+    {
+      "source": "v6-ecology-and-ecosystem-dynamics",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v6-ecology-and-ecosystem-dynamics",
@@ -20688,6 +22195,11 @@ window.RESEARCH_DATA = {
       "source": "v6-type-theory-and-homotopy-type-theory",
       "target": "v5-category-theory-and-abstract-algebra",
       "raw": "Category Theory"
+    },
+    {
+      "source": "v6-type-theory-and-homotopy-type-theory",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
     },
     {
       "source": "v6-type-theory-and-homotopy-type-theory",
@@ -20811,6 +22323,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-stochastic-processes-and-random-walks",
+      "target": "v11-probability",
+      "raw": "Probability"
+    },
+    {
+      "source": "v6-stochastic-processes-and-random-walks",
       "target": "v5-digital-signal-processing-dsp",
       "raw": "DSP"
     },
@@ -20828,6 +22345,11 @@ window.RESEARCH_DATA = {
       "source": "v6-stochastic-processes-and-random-walks",
       "target": "v5-dynamical-systems-and-bifurcation-theory",
       "raw": "Dynamical Systems"
+    },
+    {
+      "source": "v6-stochastic-processes-and-random-walks",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v6-stochastic-processes-and-random-walks",
@@ -20905,6 +22427,16 @@ window.RESEARCH_DATA = {
       "raw": "Goodhart's Law & the Limits of Metrics"
     },
     {
+      "source": "v6-reinforcement-learning",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "Genetic Algorithms & Genetic Programming"
+    },
+    {
+      "source": "v6-probabilistic-programming-and-graphical-models",
+      "target": "v11-probability",
+      "raw": "Probability"
+    },
+    {
       "source": "v6-probabilistic-programming-and-graphical-models",
       "target": "v5-causal-inference-and-causal-models",
       "raw": "Causal Inference"
@@ -20933,6 +22465,11 @@ window.RESEARCH_DATA = {
       "source": "v6-probabilistic-programming-and-graphical-models",
       "target": "v8-free-energy-principle-and-active-inference",
       "raw": "Free Energy Principle & Active Inference"
+    },
+    {
+      "source": "v6-urban-planning-and-urbanism",
+      "target": "v11-architecture",
+      "raw": "Architecture"
     },
     {
       "source": "v6-urban-planning-and-urbanism",
@@ -20991,6 +22528,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-astrobiology-and-origin-of-life",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v6-astrobiology-and-origin-of-life",
       "target": "v5-complex-systems-and-chaos-theory",
       "raw": "Complex Systems"
     },
@@ -21041,6 +22583,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-functional-programming-and-lambda-calculus",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
+    },
+    {
+      "source": "v6-functional-programming-and-lambda-calculus",
       "target": "v5-category-theory-and-abstract-algebra",
       "raw": "Category Theory"
     },
@@ -21076,6 +22623,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-neuroethology",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v6-neuroethology",
       "target": "v5-cognitive-science-and-perception",
       "raw": "Cognitive Science"
     },
@@ -21106,6 +22658,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-behavioral-ecology-and-sociobiology",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v6-behavioral-ecology-and-sociobiology",
       "target": "v5-collective-intelligence-and-coordination-systems",
       "raw": "Collective Intelligence"
     },
@@ -21116,8 +22673,18 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-behavioral-ecology-and-sociobiology",
+      "target": "v11-economics",
+      "raw": "Economics"
+    },
+    {
+      "source": "v6-behavioral-ecology-and-sociobiology",
       "target": "v8-niche-construction-theory",
       "raw": "Niche Construction Theory"
+    },
+    {
+      "source": "v6-complexity-economics-and-agent-based-modeling-in-economics",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v6-complexity-economics-and-agent-based-modeling-in-economics",
@@ -21241,6 +22808,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-philosophy-of-time",
+      "target": "v11-relativity",
+      "raw": "Relativity"
+    },
+    {
+      "source": "v6-philosophy-of-time",
       "target": "v5-phenomenology-and-embodied-experience",
       "raw": "Phenomenology"
     },
@@ -21273,6 +22845,11 @@ window.RESEARCH_DATA = {
       "source": "v6-cliodynamics-and-mathematical-history",
       "target": "v5-systems-thinking-and-system-dynamics",
       "raw": "Systems Thinking"
+    },
+    {
+      "source": "v6-cliodynamics-and-mathematical-history",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v6-cliodynamics-and-mathematical-history",
@@ -21346,8 +22923,23 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-chronobiology-and-circadian-rhythms",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v6-chronobiology-and-circadian-rhythms",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
+    },
+    {
+      "source": "v6-chronobiology-and-circadian-rhythms",
       "target": "v5-cognitive-science-and-perception",
       "raw": "Cognitive Science"
+    },
+    {
+      "source": "v6-chronobiology-and-circadian-rhythms",
+      "target": "v11-architecture",
+      "raw": "Architecture"
     },
     {
       "source": "v6-chronobiology-and-circadian-rhythms",
@@ -21380,9 +22972,29 @@ window.RESEARCH_DATA = {
       "raw": "Biomimicry"
     },
     {
+      "source": "v6-origami-and-computational-folding",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art"
+    },
+    {
+      "source": "v6-origami-and-computational-folding",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
       "source": "v6-islamic-geometric-patterns-and-ornament",
       "target": "v5-geometry-topology-and-spatial-computation",
       "raw": "Geometry & Topology"
+    },
+    {
+      "source": "v6-islamic-geometric-patterns-and-ornament",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
+      "source": "v6-islamic-geometric-patterns-and-ornament",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art"
     },
     {
       "source": "v6-islamic-geometric-patterns-and-ornament",
@@ -21428,6 +23040,11 @@ window.RESEARCH_DATA = {
       "source": "v6-attention-studies-and-the-attention-economy",
       "target": "v5-human-computer-interaction-and-interface-design",
       "raw": "HCI"
+    },
+    {
+      "source": "v6-attention-studies-and-the-attention-economy",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v6-attention-studies-and-the-attention-economy",
@@ -21481,6 +23098,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-comparative-mythology-and-depth-psychology",
+      "target": "v11-filmmaking-techniques",
+      "raw": "Filmmaking"
+    },
+    {
+      "source": "v6-comparative-mythology-and-depth-psychology",
       "target": "v5-aesthetics-and-philosophy-of-art",
       "raw": "Aesthetics"
     },
@@ -21531,6 +23153,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-formal-verification-and-model-checking",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
+    },
+    {
+      "source": "v6-formal-verification-and-model-checking",
       "target": "v5-compiler-design-and-programming-language-theory",
       "raw": "Compiler Design"
     },
@@ -21538,6 +23165,11 @@ window.RESEARCH_DATA = {
       "source": "v6-formal-verification-and-model-checking",
       "target": "v7-leslie-lamport",
       "raw": "Leslie Lamport"
+    },
+    {
+      "source": "v6-concurrency-theory",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
     },
     {
       "source": "v6-concurrency-theory",
@@ -21601,6 +23233,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v6-evolutionary-epistemology",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v6-evolutionary-epistemology",
       "target": "v5-epistemology-and-philosophy-of-knowledge",
       "raw": "Epistemology"
     },
@@ -21643,6 +23280,11 @@ window.RESEARCH_DATA = {
       "source": "v6-reservoir-computing-and-neuromorphic-computation",
       "target": "v5-machine-learning-and-statistical-learning-theory",
       "raw": "Machine Learning"
+    },
+    {
+      "source": "v6-reservoir-computing-and-neuromorphic-computation",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
     },
     {
       "source": "v6-reservoir-computing-and-neuromorphic-computation",
@@ -21698,6 +23340,11 @@ window.RESEARCH_DATA = {
       "source": "v7-bret-victor",
       "target": "v6-memory-mnemonic-systems-and-externalized-knowledge",
       "raw": "Memory & Mnemonics (v6)"
+    },
+    {
+      "source": "v7-donald-knuth",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
     },
     {
       "source": "v7-donald-knuth",
@@ -21826,6 +23473,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-brian-eno",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art"
+    },
+    {
+      "source": "v7-brian-eno",
       "target": "v5-complex-systems-and-chaos-theory",
       "raw": "Complex Systems"
     },
@@ -21846,6 +23498,16 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-iannis-xenakis",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
+      "source": "v7-iannis-xenakis",
+      "target": "v11-probability",
+      "raw": "Probability"
+    },
+    {
+      "source": "v7-iannis-xenakis",
       "target": "v5-mathematical-physics-and-symmetry",
       "raw": "Mathematical Physics (v5)"
     },
@@ -21858,6 +23520,16 @@ window.RESEARCH_DATA = {
       "source": "v7-iannis-xenakis",
       "target": "v7-john-cage",
       "raw": "John Cage"
+    },
+    {
+      "source": "v7-iannis-xenakis",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
+    },
+    {
+      "source": "v7-john-cage",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
     },
     {
       "source": "v7-john-cage",
@@ -21881,6 +23553,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-andrei-tarkovsky",
+      "target": "v11-filmmaking-techniques",
+      "raw": "Filmmaking"
+    },
+    {
+      "source": "v7-andrei-tarkovsky",
       "target": "v5-phenomenology-and-embodied-experience",
       "raw": "Phenomenology (v5)"
     },
@@ -21896,6 +23573,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-akira-kurosawa",
+      "target": "v11-filmmaking-techniques",
+      "raw": "Filmmaking"
+    },
+    {
+      "source": "v7-akira-kurosawa",
       "target": "v5-rhetoric-narrative-theory-and-story-systems",
       "raw": "Rhetoric & Narrative (v5)"
     },
@@ -21903,6 +23585,11 @@ window.RESEARCH_DATA = {
       "source": "v7-akira-kurosawa",
       "target": "v7-japanese-aesthetics",
       "raw": "Japanese Aesthetics"
+    },
+    {
+      "source": "v7-hayao-miyazaki-studio-ghibli",
+      "target": "v11-filmmaking-techniques",
+      "raw": "Filmmaking"
     },
     {
       "source": "v7-hayao-miyazaki-studio-ghibli",
@@ -21928,6 +23615,11 @@ window.RESEARCH_DATA = {
       "source": "v7-m-c-escher",
       "target": "v7-g-del-escher-bach-an-eternal-golden-braid",
       "raw": "GEB (Group B)"
+    },
+    {
+      "source": "v7-m-c-escher",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art"
     },
     {
       "source": "v7-jorge-luis-borges",
@@ -21973,6 +23665,11 @@ window.RESEARCH_DATA = {
       "source": "v7-italo-calvino",
       "target": "v5-rhetoric-narrative-theory-and-story-systems",
       "raw": "Rhetoric & Narrative (v5)"
+    },
+    {
+      "source": "v7-italo-calvino",
+      "target": "v11-architecture",
+      "raw": "Architecture"
     },
     {
       "source": "v7-ursula-k-le-guin",
@@ -22026,6 +23723,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-tadao-ando",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
+      "source": "v7-tadao-ando",
       "target": "v7-japanese-aesthetics",
       "raw": "Japanese Aesthetics"
     },
@@ -22041,6 +23743,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-frank-lloyd-wright",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
+      "source": "v7-frank-lloyd-wright",
       "target": "v5-pattern-languages-design-methods-and-morphological-analysis",
       "raw": "Pattern Languages (v5)"
     },
@@ -22048,6 +23755,11 @@ window.RESEARCH_DATA = {
       "source": "v7-frank-lloyd-wright",
       "target": "v7-louis-kahn",
       "raw": "Louis Kahn"
+    },
+    {
+      "source": "v7-louis-kahn",
+      "target": "v11-architecture",
+      "raw": "Architecture"
     },
     {
       "source": "v7-louis-kahn",
@@ -22081,8 +23793,18 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-g-del-escher-bach-an-eternal-golden-braid",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
+    },
+    {
+      "source": "v7-g-del-escher-bach-an-eternal-golden-braid",
       "target": "v5-philosophy-of-mind-and-consciousness",
       "raw": "Philosophy of Mind"
+    },
+    {
+      "source": "v7-g-del-escher-bach-an-eternal-golden-braid",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
     },
     {
       "source": "v7-g-del-escher-bach-an-eternal-golden-braid",
@@ -22108,6 +23830,11 @@ window.RESEARCH_DATA = {
       "source": "v7-g-del-escher-bach-an-eternal-golden-braid",
       "target": "v10-analogy-and-structure-mapping",
       "raw": "Analogy & Structure-Mapping"
+    },
+    {
+      "source": "v7-structure-and-interpretation-of-computer-programs-sicp",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
     },
     {
       "source": "v7-structure-and-interpretation-of-computer-programs-sicp",
@@ -22341,6 +24068,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-how-buildings-learn",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
+      "source": "v7-how-buildings-learn",
       "target": "v5-pattern-languages-design-methods-and-morphological-analysis",
       "raw": "Pattern Languages (v5)"
     },
@@ -22366,6 +24098,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-on-growth-and-form",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v7-on-growth-and-form",
       "target": "v5-biomimicry-and-nature-inspired-design",
       "raw": "Biomimicry (v6)"
     },
@@ -22373,6 +24110,11 @@ window.RESEARCH_DATA = {
       "source": "v7-on-growth-and-form",
       "target": "v6-fractal-geometry-and-self-similarity",
       "raw": "Fractal Geometry (v6)"
+    },
+    {
+      "source": "v7-the-road-to-reality",
+      "target": "v11-relativity",
+      "raw": "Relativity"
     },
     {
       "source": "v7-the-road-to-reality",
@@ -22451,6 +24193,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-japanese-joinery-and-traditional-woodworking",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
+      "source": "v7-japanese-joinery-and-traditional-woodworking",
       "target": "v10-tacit-knowledge-and-expertise",
       "raw": "Craft Mastery"
     },
@@ -22525,6 +24272,11 @@ window.RESEARCH_DATA = {
       "raw": "Permaculture (below)"
     },
     {
+      "source": "v7-bonsai-and-japanese-gardening-karesansui",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
       "source": "v7-sailing-and-navigation",
       "target": "v5-cartography-and-data-visualization",
       "raw": "Cartography (v5)"
@@ -22596,6 +24348,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-real-and-complex-analysis",
+      "target": "v11-probability",
+      "raw": "Probability"
+    },
+    {
+      "source": "v7-real-and-complex-analysis",
       "target": "v5-digital-signal-processing-dsp",
       "raw": "DSP (v5)"
     },
@@ -22608,6 +24365,11 @@ window.RESEARCH_DATA = {
       "source": "v7-real-and-complex-analysis",
       "target": "v7-quantum-mechanics-as-physics",
       "raw": "Quantum Mechanics (below)"
+    },
+    {
+      "source": "v7-statistics-classical-and-modern",
+      "target": "v11-probability",
+      "raw": "Probability"
     },
     {
       "source": "v7-statistics-classical-and-modern",
@@ -22648,6 +24410,11 @@ window.RESEARCH_DATA = {
       "source": "v7-statistics-classical-and-modern",
       "target": "v10-social-psychology",
       "raw": "Social Psychology"
+    },
+    {
+      "source": "v7-quantum-mechanics-as-physics",
+      "target": "v11-relativity",
+      "raw": "Relativity"
     },
     {
       "source": "v7-quantum-mechanics-as-physics",
@@ -22696,6 +24463,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-cosmology-and-astrophysics",
+      "target": "v11-relativity",
+      "raw": "Relativity"
+    },
+    {
+      "source": "v7-cosmology-and-astrophysics",
       "target": "v7-quantum-mechanics-as-physics",
       "raw": "Quantum Mechanics"
     },
@@ -22718,6 +24490,11 @@ window.RESEARCH_DATA = {
       "source": "v7-cosmology-and-astrophysics",
       "target": "v10-science-of-the-islamic-golden-age",
       "raw": "Science of the Islamic Golden Age"
+    },
+    {
+      "source": "v7-cell-and-molecular-biology",
+      "target": "v11-evolution",
+      "raw": "Evolution"
     },
     {
       "source": "v7-cell-and-molecular-biology",
@@ -22761,6 +24538,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-immunology",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v7-immunology",
       "target": "v7-cell-and-molecular-biology",
       "raw": "Cell & Molecular Biology"
     },
@@ -22783,6 +24565,11 @@ window.RESEARCH_DATA = {
       "source": "v7-immunology",
       "target": "v10-the-biology-of-aging",
       "raw": "The Biology of Aging"
+    },
+    {
+      "source": "v7-paleontology-and-deep-time",
+      "target": "v11-evolution",
+      "raw": "Evolution"
     },
     {
       "source": "v7-paleontology-and-deep-time",
@@ -22843,6 +24630,11 @@ window.RESEARCH_DATA = {
       "source": "v7-political-philosophy",
       "target": "v5-anthropology-cultural-evolution-and-technology-studies",
       "raw": "Anthropology (v5)"
+    },
+    {
+      "source": "v7-political-philosophy",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v7-political-philosophy",
@@ -23031,6 +24823,11 @@ window.RESEARCH_DATA = {
     },
     {
       "source": "v7-japanese-aesthetics",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
+      "source": "v7-japanese-aesthetics",
       "target": "v7-tadao-ando",
       "raw": "Tadao Ando (Group A)"
     },
@@ -23123,6 +24920,11 @@ window.RESEARCH_DATA = {
       "source": "v7-synthetic-biology-and-crispr-era-genetics",
       "target": "v7-cell-and-molecular-biology",
       "raw": "Cell & Molecular Biology"
+    },
+    {
+      "source": "v7-synthetic-biology-and-crispr-era-genetics",
+      "target": "v11-evolution",
+      "raw": "Evolution"
     },
     {
       "source": "v7-synthetic-biology-and-crispr-era-genetics",
@@ -23228,6 +25030,11 @@ window.RESEARCH_DATA = {
       "source": "v7-longtermism-and-existential-risk-studies",
       "target": "v10-scenario-planning-and-futures-studies",
       "raw": "Scenario Planning & Futures Studies"
+    },
+    {
+      "source": "v7-digital-commons-and-platform-economics",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v7-digital-commons-and-platform-economics",
@@ -23375,6 +25182,11 @@ window.RESEARCH_DATA = {
       "raw": "Cryptography & Coding Theory"
     },
     {
+      "source": "v8-computational-complexity-and-intractability",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
+    },
+    {
       "source": "v8-optimal-transport",
       "target": "v7-statistics-classical-and-modern",
       "raw": "Statistics (Classical & Modern)"
@@ -23505,6 +25317,11 @@ window.RESEARCH_DATA = {
       "raw": "Law, Jurisprudence & Computational Law"
     },
     {
+      "source": "v8-social-choice-and-voting-theory",
+      "target": "v11-economics",
+      "raw": "Economics"
+    },
+    {
       "source": "v8-physics-of-information-and-the-thermodynamics-of-computation",
       "target": "v5-information-theory",
       "raw": "Information Theory"
@@ -23625,6 +25442,11 @@ window.RESEARCH_DATA = {
       "raw": "Scenario Planning & Futures Studies"
     },
     {
+      "source": "v8-extreme-value-theory-and-fat-tails",
+      "target": "v11-probability",
+      "raw": "Probability"
+    },
+    {
       "source": "v8-fluid-dynamics-and-turbulence",
       "target": "v5-dynamical-systems-and-bifurcation-theory",
       "raw": "Dynamical Systems & Bifurcation Theory"
@@ -23728,6 +25550,11 @@ window.RESEARCH_DATA = {
       "source": "v8-niche-construction-theory",
       "target": "v5-collective-intelligence-and-coordination-systems",
       "raw": "Collective Intelligence & Coordination Systems"
+    },
+    {
+      "source": "v8-niche-construction-theory",
+      "target": "v11-evolution",
+      "raw": "Evolution"
     },
     {
       "source": "v8-spatial-cognition-and-cognitive-maps",
@@ -23838,6 +25665,11 @@ window.RESEARCH_DATA = {
       "source": "v8-monetary-theory-and-the-history-of-money",
       "target": "v10-goodharts-law-and-the-limits-of-metrics",
       "raw": "Goodhart's Law & the Limits of Metrics"
+    },
+    {
+      "source": "v8-monetary-theory-and-the-history-of-money",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v8-classification-taxonomy-and-knowledge-organization",
@@ -24215,6 +26047,11 @@ window.RESEARCH_DATA = {
       "raw": "Gödel, Escher, Bach"
     },
     {
+      "source": "v9-recursion-and-self-reference",
+      "target": "v11-theory-of-computation",
+      "raw": "Theory of Computation"
+    },
+    {
       "source": "v9-charles-sanders-peirce",
       "target": "v5-semiotics-structuralism-and-the-science-of-signs",
       "raw": "Semiotics, Structuralism & The Science of Signs"
@@ -24313,6 +26150,11 @@ window.RESEARCH_DATA = {
       "source": "v9-henri-poincare",
       "target": "v10-spaceflight-and-orbital-mechanics",
       "raw": "Spaceflight & Orbital Mechanics"
+    },
+    {
+      "source": "v9-henri-poincare",
+      "target": "v11-relativity",
+      "raw": "Relativity"
     },
     {
       "source": "v9-benoit-mandelbrot",
@@ -24618,6 +26460,11 @@ window.RESEARCH_DATA = {
       "source": "v9-lynn-margulis",
       "target": "v6-astrobiology-and-origin-of-life",
       "raw": "Astrobiology & Origin of Life"
+    },
+    {
+      "source": "v9-lynn-margulis",
+      "target": "v11-evolution",
+      "raw": "Evolution"
     },
     {
       "source": "v9-joseph-needham",
@@ -25110,6 +26957,11 @@ window.RESEARCH_DATA = {
       "raw": "Horology & Mechanical Watchmaking"
     },
     {
+      "source": "v10-design-theory-and-industrial-design",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
       "source": "v10-classical-mechanics-and-electromagnetism",
       "target": "v5-mathematical-physics-and-symmetry",
       "raw": "Mathematical Physics & Symmetry"
@@ -25178,6 +27030,11 @@ window.RESEARCH_DATA = {
       "source": "v10-classical-mechanics-and-electromagnetism",
       "target": "v5-materials-science-metamaterials-and-programmable-matter",
       "raw": "Materials Science, Metamaterials & Programmable Matter"
+    },
+    {
+      "source": "v10-classical-mechanics-and-electromagnetism",
+      "target": "v11-relativity",
+      "raw": "Relativity"
     },
     {
       "source": "v10-tacit-knowledge-and-expertise",
@@ -25410,6 +27267,11 @@ window.RESEARCH_DATA = {
       "raw": "Demography & Population Dynamics"
     },
     {
+      "source": "v10-the-biology-of-aging",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
       "source": "v10-the-industrial-revolution-and-the-great-divergence",
       "target": "v9-joseph-needham",
       "raw": "Joseph Needham"
@@ -25448,6 +27310,11 @@ window.RESEARCH_DATA = {
       "source": "v10-the-industrial-revolution-and-the-great-divergence",
       "target": "v10-demography-and-population-dynamics",
       "raw": "Demography & Population Dynamics"
+    },
+    {
+      "source": "v10-the-industrial-revolution-and-the-great-divergence",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v10-rise-and-collapse-of-complex-societies",
@@ -25890,6 +27757,11 @@ window.RESEARCH_DATA = {
       "raw": "Memory, Mnemonic Systems & Externalized Knowledge"
     },
     {
+      "source": "v10-art-history",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
       "source": "v10-constructed-languages",
       "target": "v5-linguistics-and-natural-language-structure",
       "raw": "Linguistics & Natural Language Structure"
@@ -26040,6 +27912,11 @@ window.RESEARCH_DATA = {
       "raw": "Organizational Design"
     },
     {
+      "source": "v10-goodharts-law-and-the-limits-of-metrics",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "Genetic Algorithms & Genetic Programming"
+    },
+    {
       "source": "v10-modularity-and-near-decomposability",
       "target": "v5-complex-systems-and-chaos-theory",
       "raw": "Complex Systems & Chaos Theory"
@@ -26113,6 +27990,11 @@ window.RESEARCH_DATA = {
       "source": "v10-herbert-simon",
       "target": "v10-organizational-design",
       "raw": "Organizational Design"
+    },
+    {
+      "source": "v10-herbert-simon",
+      "target": "v11-economics",
+      "raw": "Economics"
     },
     {
       "source": "v10-polynesian-wayfinding",
@@ -26320,6 +28202,11 @@ window.RESEARCH_DATA = {
       "raw": "Classical Mechanics & Electromagnetism"
     },
     {
+      "source": "v10-the-structure-of-scientific-revolutions",
+      "target": "v11-relativity",
+      "raw": "Relativity"
+    },
+    {
       "source": "v10-the-death-and-life-of-great-american-cities",
       "target": "v6-urban-planning-and-urbanism",
       "raw": "Urban Planning & Urbanism"
@@ -26348,6 +28235,816 @@ window.RESEARCH_DATA = {
       "source": "v10-the-death-and-life-of-great-american-cities",
       "target": "v9-sociology-and-social-network-analysis",
       "raw": "Sociology & Social Network Analysis"
+    },
+    {
+      "source": "v10-the-death-and-life-of-great-american-cities",
+      "target": "v11-architecture",
+      "raw": "Architecture"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-generative-music-and-algorithmic-composition",
+      "raw": "Generative Music & Algorithmic Composition"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-computer-graphics-and-computational-imaging",
+      "raw": "Computer Graphics & Computational Imaging"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v6-fractal-geometry-and-self-similarity",
+      "raw": "Fractal Geometry & Self-Similarity"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-artificial-life-and-self-organization",
+      "raw": "Artificial Life & Self-Organization"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "Genetic Algorithms & Genetic Programming"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-color-science-and-theory",
+      "raw": "Color Science & Theory"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-aesthetics-and-philosophy-of-art",
+      "raw": "Aesthetics & Philosophy of Art"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-geometry-topology-and-spatial-computation",
+      "raw": "Geometry, Topology & Spatial Computation"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v6-islamic-geometric-patterns-and-ornament",
+      "raw": "Islamic Geometric Patterns & Ornament"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-typography-and-graphic-design-history",
+      "raw": "Typography & Graphic Design History"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-game-design-ludology-and-interactive-systems",
+      "raw": "Game Design, Ludology & Interactive Systems"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-morphogenesis-and-biological-pattern-formation",
+      "raw": "Morphogenesis & Biological Pattern Formation"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v5-mathematical-physics-and-symmetry",
+      "raw": "Mathematical Physics & Symmetry"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v6-origami-and-computational-folding",
+      "raw": "Origami & Computational Folding"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v7-brian-eno",
+      "raw": "Brian Eno"
+    },
+    {
+      "source": "v11-algorithmic-art-and-creative-coding",
+      "target": "v7-m-c-escher",
+      "raw": "M.C. Escher"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-pattern-languages-design-methods-and-morphological-analysis",
+      "raw": "Pattern Languages, Design Methods & Morphological Analysis"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v6-urban-planning-and-urbanism",
+      "raw": "Urban Planning & Urbanism"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v7-how-buildings-learn",
+      "raw": "How Buildings Learn"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v7-frank-lloyd-wright",
+      "raw": "Frank Lloyd Wright"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v7-louis-kahn",
+      "raw": "Louis Kahn"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v7-tadao-ando",
+      "raw": "Tadao Ando"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v10-the-death-and-life-of-great-american-cities",
+      "raw": "The Death and Life of Great American Cities"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v10-art-history",
+      "raw": "Art History"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v10-design-theory-and-industrial-design",
+      "raw": "Design Theory & Industrial Design"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-phenomenology-and-embodied-experience",
+      "raw": "Phenomenology & Embodied Experience"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-ecological-psychology-and-affordance-theory",
+      "raw": "Ecological Psychology & Affordance Theory"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-aesthetics-and-philosophy-of-art",
+      "raw": "Aesthetics & Philosophy of Art"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-rhetoric-narrative-theory-and-story-systems",
+      "raw": "Rhetoric, Narrative Theory & Story Systems"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-typography-and-graphic-design-history",
+      "raw": "Typography & Graphic Design History"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-geometry-topology-and-spatial-computation",
+      "raw": "Geometry, Topology & Spatial Computation"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-biomimicry-and-nature-inspired-design",
+      "raw": "Biomimicry & Nature-Inspired Design"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-morphogenesis-and-biological-pattern-formation",
+      "raw": "Morphogenesis & Biological Pattern Formation"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-musical-acoustics-and-psychoacoustics",
+      "raw": "Musical Acoustics & Psychoacoustics"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-mathematical-physics-and-symmetry",
+      "raw": "Mathematical Physics & Symmetry"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-materials-science-metamaterials-and-programmable-matter",
+      "raw": "Materials Science, Metamaterials & Programmable Matter"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v5-evolutionary-developmental-biology-evo-devo",
+      "raw": "Evolutionary Developmental Biology (Evo-Devo)"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v6-chronobiology-and-circadian-rhythms",
+      "raw": "Chronobiology & Circadian Rhythms"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v6-origami-and-computational-folding",
+      "raw": "Origami & Computational Folding"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v6-islamic-geometric-patterns-and-ornament",
+      "raw": "Islamic Geometric Patterns & Ornament"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v7-iannis-xenakis",
+      "raw": "Iannis Xenakis"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v7-italo-calvino",
+      "raw": "Italo Calvino"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v7-japanese-joinery-and-traditional-woodworking",
+      "raw": "Japanese Joinery & Traditional Woodworking"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v7-bonsai-and-japanese-gardening-karesansui",
+      "raw": "Bonsai & Japanese Gardening (Karesansui)"
+    },
+    {
+      "source": "v11-architecture",
+      "target": "v7-japanese-aesthetics",
+      "raw": "Japanese Aesthetics"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-game-theory-and-mechanism-design",
+      "raw": "Game Theory & Mechanism Design"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v6-complexity-economics-and-agent-based-modeling-in-economics",
+      "raw": "Complexity Economics & Agent-Based Modeling in Economics"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v8-monetary-theory-and-the-history-of-money",
+      "raw": "Monetary Theory & the History of Money"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-decision-theory-and-rationality",
+      "raw": "Decision Theory & Rationality"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v10-the-industrial-revolution-and-the-great-divergence",
+      "raw": "The Industrial Revolution & the Great Divergence"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-collective-intelligence-and-coordination-systems",
+      "raw": "Collective Intelligence & Coordination Systems"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v8-social-choice-and-voting-theory",
+      "raw": "Social Choice & Voting Theory"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-causal-inference-and-causal-models",
+      "raw": "Causal Inference & Causal Models"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v10-herbert-simon",
+      "raw": "Herbert Simon"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v7-political-philosophy",
+      "raw": "Political Philosophy"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-cybernetics-and-control-theory",
+      "raw": "Cybernetics & Control Theory"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-systems-thinking-and-system-dynamics",
+      "raw": "Systems Thinking & System Dynamics"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-anthropology-cultural-evolution-and-technology-studies",
+      "raw": "Anthropology, Cultural Evolution & Technology Studies"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-cartography-and-data-visualization",
+      "raw": "Cartography & Data Visualization"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-operations-research-and-optimization",
+      "raw": "Operations Research & Optimization"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
+      "raw": "Thermodynamics, Statistical Mechanics & Arrow of Time"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v6-ecology-and-ecosystem-dynamics",
+      "raw": "Ecology & Ecosystem Dynamics"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v6-stochastic-processes-and-random-walks",
+      "raw": "Stochastic Processes & Random Walks"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v6-behavioral-ecology-and-sociobiology",
+      "raw": "Behavioral Ecology & Sociobiology"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v6-cliodynamics-and-mathematical-history",
+      "raw": "Cliodynamics & Mathematical History"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v6-attention-studies-and-the-attention-economy",
+      "raw": "Attention Studies & The Attention Economy"
+    },
+    {
+      "source": "v11-economics",
+      "target": "v7-digital-commons-and-platform-economics",
+      "raw": "Digital Commons & Platform Economics"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v5-evolutionary-developmental-biology-evo-devo",
+      "raw": "Evolutionary Developmental Biology (Evo-Devo)"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v6-behavioral-ecology-and-sociobiology",
+      "raw": "Behavioral Ecology & Sociobiology"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v7-paleontology-and-deep-time",
+      "raw": "Paleontology & Deep Time"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v8-niche-construction-theory",
+      "raw": "Niche Construction Theory"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v6-astrobiology-and-origin-of-life",
+      "raw": "Astrobiology & Origin of Life"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v11-genetic-algorithms-and-genetic-programming",
+      "raw": "Genetic Algorithms & Genetic Programming"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v5-anthropology-cultural-evolution-and-technology-studies",
+      "raw": "Anthropology, Cultural Evolution & Technology Studies"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v9-lynn-margulis",
+      "raw": "Lynn Margulis"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v6-evolutionary-epistemology",
+      "raw": "Evolutionary Epistemology"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v10-the-biology-of-aging",
+      "raw": "The Biology of Aging"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v5-artificial-life-and-self-organization",
+      "raw": "Artificial Life & Self-Organization"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v5-biomimicry-and-nature-inspired-design",
+      "raw": "Biomimicry & Nature-Inspired Design"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v5-morphogenesis-and-biological-pattern-formation",
+      "raw": "Morphogenesis & Biological Pattern Formation"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v5-game-theory-and-mechanism-design",
+      "raw": "Game Theory & Mechanism Design"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v5-neuroscience-and-neural-computation",
+      "raw": "Neuroscience & Neural Computation"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v6-ecology-and-ecosystem-dynamics",
+      "raw": "Ecology & Ecosystem Dynamics"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v6-neuroethology",
+      "raw": "Neuroethology"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v6-chronobiology-and-circadian-rhythms",
+      "raw": "Chronobiology & Circadian Rhythms"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v7-on-growth-and-form",
+      "raw": "On Growth and Form"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v7-cell-and-molecular-biology",
+      "raw": "Cell & Molecular Biology"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v7-immunology",
+      "raw": "Immunology"
+    },
+    {
+      "source": "v11-evolution",
+      "target": "v7-synthetic-biology-and-crispr-era-genetics",
+      "raw": "Synthetic Biology & CRISPR-era Genetics"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v5-photography-and-optics",
+      "raw": "Photography & Optics"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v5-rhetoric-narrative-theory-and-story-systems",
+      "raw": "Rhetoric, Narrative Theory & Story Systems"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v7-andrei-tarkovsky",
+      "raw": "Andrei Tarkovsky"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v7-akira-kurosawa",
+      "raw": "Akira Kurosawa"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v7-hayao-miyazaki-studio-ghibli",
+      "raw": "Hayao Miyazaki / Studio Ghibli"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v5-semiotics-structuralism-and-the-science-of-signs",
+      "raw": "Semiotics, Structuralism & The Science of Signs"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v5-color-science-and-theory",
+      "raw": "Color Science & Theory"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v11-music-theory",
+      "raw": "Music Theory"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v5-computer-graphics-and-computational-imaging",
+      "raw": "Computer Graphics & Computational Imaging"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v5-aesthetics-and-philosophy-of-art",
+      "raw": "Aesthetics & Philosophy of Art"
+    },
+    {
+      "source": "v11-filmmaking-techniques",
+      "target": "v6-comparative-mythology-and-depth-psychology",
+      "raw": "Comparative Mythology & Depth Psychology"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v11-evolution",
+      "raw": "Evolution"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v5-operations-research-and-optimization",
+      "raw": "Operations Research & Optimization"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v5-artificial-life-and-self-organization",
+      "raw": "Artificial Life & Self-Organization"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v5-machine-learning-and-statistical-learning-theory",
+      "raw": "Machine Learning & Statistical Learning Theory"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v6-reinforcement-learning",
+      "raw": "Reinforcement Learning"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v5-complex-systems-and-chaos-theory",
+      "raw": "Complex Systems & Chaos Theory"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v5-biomimicry-and-nature-inspired-design",
+      "raw": "Biomimicry & Nature-Inspired Design"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v5-robotics-and-embodied-intelligence",
+      "raw": "Robotics & Embodied Intelligence"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v11-algorithmic-art-and-creative-coding",
+      "raw": "Algorithmic Art & Creative Coding"
+    },
+    {
+      "source": "v11-genetic-algorithms-and-genetic-programming",
+      "target": "v10-goodharts-law-and-the-limits-of-metrics",
+      "raw": "Goodhart's Law & the Limits of Metrics"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v5-musical-acoustics-and-psychoacoustics",
+      "raw": "Musical Acoustics & Psychoacoustics"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v5-generative-music-and-algorithmic-composition",
+      "raw": "Generative Music & Algorithmic Composition"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v7-iannis-xenakis",
+      "raw": "Iannis Xenakis"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v7-john-cage",
+      "raw": "John Cage"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v5-writing-systems-notation-and-symbolic-representation",
+      "raw": "Writing Systems, Notation & Symbolic Representation"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v5-cognitive-science-and-perception",
+      "raw": "Cognitive Science & Perception"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v5-linguistics-and-natural-language-structure",
+      "raw": "Linguistics & Natural Language Structure"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v5-digital-signal-processing-dsp",
+      "raw": "Digital Signal Processing (DSP)"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v11-filmmaking-techniques",
+      "raw": "Filmmaking Techniques"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v7-g-del-escher-bach-an-eternal-golden-braid",
+      "raw": "Gödel, Escher, Bach: An Eternal Golden Braid"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v5-semiotics-structuralism-and-the-science-of-signs",
+      "raw": "Semiotics, Structuralism & The Science of Signs"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v5-mathematical-physics-and-symmetry",
+      "raw": "Mathematical Physics & Symmetry"
+    },
+    {
+      "source": "v11-music-theory",
+      "target": "v6-chronobiology-and-circadian-rhythms",
+      "raw": "Chronobiology & Circadian Rhythms"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v7-statistics-classical-and-modern",
+      "raw": "Statistics (Classical & Modern)"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v6-stochastic-processes-and-random-walks",
+      "raw": "Stochastic Processes & Random Walks"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v6-probabilistic-programming-and-graphical-models",
+      "raw": "Probabilistic Programming & Graphical Models"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v5-information-theory",
+      "raw": "Information Theory"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v5-decision-theory-and-rationality",
+      "raw": "Decision Theory & Rationality"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v5-machine-learning-and-statistical-learning-theory",
+      "raw": "Machine Learning & Statistical Learning Theory"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v5-causal-inference-and-causal-models",
+      "raw": "Causal Inference & Causal Models"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v8-extreme-value-theory-and-fat-tails",
+      "raw": "Extreme Value Theory & Fat Tails"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v5-thermodynamics-statistical-mechanics-and-arrow-of-time",
+      "raw": "Thermodynamics, Statistical Mechanics & Arrow of Time"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v7-real-and-complex-analysis",
+      "raw": "Real & Complex Analysis"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v5-epistemology-and-philosophy-of-knowledge",
+      "raw": "Epistemology & Philosophy of Knowledge"
+    },
+    {
+      "source": "v11-probability",
+      "target": "v7-iannis-xenakis",
+      "raw": "Iannis Xenakis"
+    },
+    {
+      "source": "v11-relativity",
+      "target": "v10-classical-mechanics-and-electromagnetism",
+      "raw": "Classical Mechanics & Electromagnetism"
+    },
+    {
+      "source": "v11-relativity",
+      "target": "v5-mathematical-physics-and-symmetry",
+      "raw": "Mathematical Physics & Symmetry"
+    },
+    {
+      "source": "v11-relativity",
+      "target": "v7-cosmology-and-astrophysics",
+      "raw": "Cosmology & Astrophysics"
+    },
+    {
+      "source": "v11-relativity",
+      "target": "v7-quantum-mechanics-as-physics",
+      "raw": "Quantum Mechanics (as physics)"
+    },
+    {
+      "source": "v11-relativity",
+      "target": "v5-geometry-topology-and-spatial-computation",
+      "raw": "Geometry, Topology & Spatial Computation"
+    },
+    {
+      "source": "v11-relativity",
+      "target": "v9-henri-poincare",
+      "raw": "Henri Poincaré"
+    },
+    {
+      "source": "v11-relativity",
+      "target": "v6-philosophy-of-time",
+      "raw": "Philosophy of Time"
+    },
+    {
+      "source": "v11-relativity",
+      "target": "v7-the-road-to-reality",
+      "raw": "The Road to Reality"
+    },
+    {
+      "source": "v11-relativity",
+      "target": "v10-the-structure-of-scientific-revolutions",
+      "raw": "The Structure of Scientific Revolutions"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v8-computational-complexity-and-intractability",
+      "raw": "Computational Complexity & Intractability"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v5-logic-formal-semantics-and-model-theory",
+      "raw": "Logic, Formal Semantics & Model Theory"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v6-functional-programming-and-lambda-calculus",
+      "raw": "Functional Programming & Lambda Calculus"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v5-compiler-design-and-programming-language-theory",
+      "raw": "Compiler Design & Programming Language Theory"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v9-recursion-and-self-reference",
+      "raw": "Recursion & Self-Reference"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v6-type-theory-and-homotopy-type-theory",
+      "raw": "Type Theory & Homotopy Type Theory"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v5-philosophy-of-mathematics",
+      "raw": "Philosophy of Mathematics"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v5-linguistics-and-natural-language-structure",
+      "raw": "Linguistics & Natural Language Structure"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v5-history-of-computing-and-the-personal-computer-revolution",
+      "raw": "History of Computing & The Personal Computer Revolution"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v5-writing-systems-notation-and-symbolic-representation",
+      "raw": "Writing Systems, Notation & Symbolic Representation"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v5-quantum-computing-and-quantum-information",
+      "raw": "Quantum Computing & Quantum Information"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v6-formal-verification-and-model-checking",
+      "raw": "Formal Verification & Model Checking"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v6-concurrency-theory",
+      "raw": "Concurrency Theory"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v6-reservoir-computing-and-neuromorphic-computation",
+      "raw": "Reservoir Computing & Neuromorphic Computation"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v7-donald-knuth",
+      "raw": "Donald Knuth"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v7-g-del-escher-bach-an-eternal-golden-braid",
+      "raw": "Gödel, Escher, Bach: An Eternal Golden Braid"
+    },
+    {
+      "source": "v11-theory-of-computation",
+      "target": "v7-structure-and-interpretation-of-computer-programs-sicp",
+      "raw": "Structure and Interpretation of Computer Programs (SICP)"
     }
   ],
   "creators": [
@@ -26980,6 +29677,18 @@ window.RESEARCH_DATA = {
         {
           "raw": "The Death and Life of Great American Cities",
           "targetId": "v10-the-death-and-life-of-great-american-cities"
+        },
+        {
+          "raw": "Algorithmic Art & Creative Coding",
+          "targetId": "v11-algorithmic-art-and-creative-coding"
+        },
+        {
+          "raw": "Architecture",
+          "targetId": "v11-architecture"
+        },
+        {
+          "raw": "Filmmaking Techniques",
+          "targetId": "v11-filmmaking-techniques"
         }
       ]
     },
@@ -27087,6 +29796,10 @@ window.RESEARCH_DATA = {
         {
           "raw": "The Biology of Aging",
           "targetId": "v10-the-biology-of-aging"
+        },
+        {
+          "raw": "Evolution",
+          "targetId": "v11-evolution"
         }
       ]
     },
@@ -27182,6 +29895,18 @@ window.RESEARCH_DATA = {
         {
           "raw": "Herbert Simon",
           "targetId": "v10-herbert-simon"
+        },
+        {
+          "raw": "Economics",
+          "targetId": "v11-economics"
+        },
+        {
+          "raw": "Genetic Algorithms & Genetic Programming",
+          "targetId": "v11-genetic-algorithms-and-genetic-programming"
+        },
+        {
+          "raw": "Probability",
+          "targetId": "v11-probability"
         }
       ]
     },
@@ -27225,6 +29950,10 @@ window.RESEARCH_DATA = {
         {
           "raw": "Fluid Dynamics & Turbulence",
           "targetId": "v8-fluid-dynamics-and-turbulence"
+        },
+        {
+          "raw": "Music Theory",
+          "targetId": "v11-music-theory"
         }
       ]
     },
@@ -27412,6 +30141,14 @@ window.RESEARCH_DATA = {
         {
           "raw": "Electronics & the Semiconductor",
           "targetId": "v10-electronics-and-the-semiconductor"
+        },
+        {
+          "raw": "Relativity",
+          "targetId": "v11-relativity"
+        },
+        {
+          "raw": "Theory of Computation",
+          "targetId": "v11-theory-of-computation"
         }
       ]
     }
