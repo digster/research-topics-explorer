@@ -110,6 +110,34 @@ Searchable views (Catalog, Thinkers) build their chrome once (guarded by a
 `data-built` flag) and only re-render the results container, so the search caret
 survives typing.
 
+## Catalog search (`index.html`)
+
+`searchTopics(index, query)` returns `{ tokens, scores, loose }`: a score per
+matching topic, or `null` for a blank box. Two consumers read it through
+`currentSearch()`, which remembers the last answer because `isTopicVisible()`
+asks once per topic:
+
+- `isTopicVisible()` only checks membership, so search still filters **every**
+  view.
+- `renderCatalogResults()` also sorts by score ("best match") while a search is
+  active. `STATE.bestMatch` holds that choice apart from `STATE.cardsSort`, so
+  clearing the box restores the browsing sort.
+
+Why it is built this way:
+
+- **Fields are scored, not concatenated.** `SEARCH_FIELDS` weighs name (100) >
+  aliases (60) > key figures (40) > description (10), plus phrase and
+  title-coverage bonuses. The exact title gets +1000, more than anything else can
+  add up to. The earlier version searched one joined string and kept the
+  browsing sort, so a topic could sit below the ones that mention it.
+- **Aliases come from curated data.** `connects_to_raw` labels that resolve to a
+  topic are what the rest of the vault calls it ("AI" → Machine Learning). A
+  topic's *own* connection list is deliberately not searched: it would match
+  every neighbour of what you typed.
+- **Loose matching is a second pass**, run only when the strict one finds
+  nothing, so typo tolerance never adds noise to a search that works.
+- The index is built on the first search (~25 ms); a query then takes 2–6 ms.
+
 ## Theming (`index.html`)
 
 Two palettes, one set of rules. `:root` holds the light tokens and
@@ -190,7 +218,7 @@ view** (the graph keeps its layout, lists keep their scroll position).
 ## Workflows
 
 ```sh
-node --test                  # parser, theme + storage tests (node:test, no deps, no package.json)
+node --test                  # parser, theme, storage + search tests (node:test, no deps, no package.json)
 node parse.mjs               # CSV → data.js (prints per-version counts + ⚠ warnings)
 open index.html              # run the app — file:// works; data ships as JS, not fetched CSV
 ```

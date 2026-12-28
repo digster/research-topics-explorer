@@ -130,6 +130,21 @@ verifying in-browser, clear the search (and `STATE.selectedId`, which
 re-highlights and dims the graph on render) before concluding a view is
 broken.
 
+## Search: substring matching is noisy in this dataset
+
+Descriptions are dense prose that name-drops other topics, so a plain
+`includes()` matches far too much: `art` hit 106 of 238 topics ("p**art**icular"),
+`ai` hit 133 ("ch**ai**n"), and `geb` hit 8, none of them *Gödel, Escher, Bach*
+(they were "al**geb**ra"). Match from the start of a word, and rank by field.
+
+- About 20 topics are named in full inside another topic's description. Any
+  title search needs ranking, not just filtering.
+- Names carry accents and punctuation nobody types (`Pāṇini`, `M.C. Escher`,
+  `Goodhart's Law`). Compare folded words, never raw strings.
+- When tuning weights, run `search.test.mjs`: it checks every real title.
+- In tests, arrays built inside `vm` fail `deepEqual` with "same structure but
+  not reference-equal". Copy them with `Array.from` / spread first.
+
 ## Theme colours: use tokens, and mix inside CSS
 
 Colours computed in JS and written inline (`discTint` / `discInk`) only follow
